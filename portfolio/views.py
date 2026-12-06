@@ -34,42 +34,53 @@ def _contact_error(request, message, status=400):
 def get_default_skills():
     return {
         'programming': [
-            SimpleNamespace(name='Python', proficiency=90),
-            SimpleNamespace(name='JavaScript', proficiency=88),
-            SimpleNamespace(name='SQL', proficiency=82),
+            SimpleNamespace(name='Python'),
+            SimpleNamespace(name='SQL'),
+            SimpleNamespace(name='JavaScript'),
         ],
-        'framework': [
-            SimpleNamespace(name='Django', proficiency=88),
-            SimpleNamespace(name='Django REST Framework', proficiency=85),
-            SimpleNamespace(name='React.js', proficiency=84),
-            SimpleNamespace(name='Flask', proficiency=78),
-            SimpleNamespace(name='FastAPI', proficiency=75),
-        ],
-        'web': [
-            SimpleNamespace(name='HTML', proficiency=92),
-            SimpleNamespace(name='CSS', proficiency=90),
-            SimpleNamespace(name='JavaScript', proficiency=88),
-            SimpleNamespace(name='React.js', proficiency=84),
+        'backend': [
+            SimpleNamespace(name='Django'),
+            SimpleNamespace(name='Django REST Framework'),
+            SimpleNamespace(name='FastAPI'),
+            SimpleNamespace(name='REST APIs'),
         ],
         'database': [
-            SimpleNamespace(name='PostgreSQL', proficiency=82),
-            SimpleNamespace(name='MongoDB', proficiency=78),
-            SimpleNamespace(name='MySQL', proficiency=70),
+            SimpleNamespace(name='PostgreSQL'),
+            SimpleNamespace(name='Redis'),
+            SimpleNamespace(name='SQLite'),
+            SimpleNamespace(name='Query optimization'),
         ],
-        'tools': [
-            SimpleNamespace(name='Git', proficiency=85),
-            SimpleNamespace(name='Docker', proficiency=65),
-            SimpleNamespace(name='JWT Authentication', proficiency=75),
-            SimpleNamespace(name='REST APIs', proficiency=85),
-            SimpleNamespace(name='AI/ML Integration', proficiency=78),
-            SimpleNamespace(name='Chatbot Development', proficiency=78),
-            SimpleNamespace(name='OpenAI API', proficiency=75),
-            SimpleNamespace(name='Swagger', proficiency=70),
+        'security': [
+            SimpleNamespace(name='JWT'),
+            SimpleNamespace(name='RBAC'),
+            SimpleNamespace(name='Authentication and authorization'),
+            SimpleNamespace(name='Audit logging'),
+        ],
+        'devops': [
+            SimpleNamespace(name='Docker'),
+            SimpleNamespace(name='Docker Compose'),
+            SimpleNamespace(name='Nginx'),
+            SimpleNamespace(name='Gunicorn'),
+            SimpleNamespace(name='Git and GitHub'),
+        ],
+        'architecture': [
+            SimpleNamespace(name='Celery'),
+            SimpleNamespace(name='Asynchronous processing'),
+            SimpleNamespace(name='Microservices concepts'),
+        ],
+        'ai': [
+            SimpleNamespace(name='OpenAI API'),
+            SimpleNamespace(name='Ollama'),
+            SimpleNamespace(name='Groq API'),
+        ],
+        'frontend': [
+            SimpleNamespace(name='React.js'),
+            SimpleNamespace(name='Streamlit'),
         ],
     }
 
 
-def _project(title, description, technologies, featured=True, github_link='https://github.com/sartaj05', live_link=''):
+def _project(title, description, technologies, featured=True, github_link='', live_link=''):
     return SimpleNamespace(
         title=title,
         description=description,
@@ -84,17 +95,23 @@ def _project(title, description, technologies, featured=True, github_link='https
 
 def get_default_projects():
     return [
-        _project('IS CRM Platform', 'A current full-stack CRM project focused on organizing customer workflows and making day-to-day business operations easier to manage.', 'React.js, Django, Django REST Framework, PostgreSQL', github_link=''),
-        _project('School Portal', 'A full-stack school portal project bringing essential academic and administrative workflows into one clear digital experience.', 'React.js, Django, Django REST Framework, PostgreSQL', github_link=''),
-        _project('Cafe Management Platform', 'A café project built around practical management workflows, responsive interfaces, and a smoother experience for staff and customers.', 'React.js, Flask, MongoDB', github_link=''),
-        _project('Salon Management Platform', 'A salon project focused on turning service operations into a simple, approachable web experience.', 'React.js, Django, Django REST Framework, PostgreSQL', github_link=''),
-        _project('Chess Platform', 'A chess platform project combining an interactive frontend with a structured backend foundation for an engaging play experience.', 'React.js, Django, Django REST Framework, PostgreSQL', github_link=''),
-        _project('Document Image Summary Application', 'Built an AI-based app to extract and summarize text from PDFs/images using Streamlit and OpenAI. Deployed on Streamlit Cloud with support for batch document processing.', 'Python, Streamlit, OpenAI API, PDF Processing, Image Processing'),
-        _project('Article Management System', 'Developed an article management backend with role-based access and JWT authentication. Integrated Swagger for interactive API documentation.', 'Django, Django REST Framework, JWT, Swagger, PostgreSQL'),
-        _project('Library Management System', 'Designed a library system for book management, member tracking, late-fee calculations, borrowing transactions, and reporting.', 'Python, Flask, SQLite, Matplotlib, Data Visualization'),
-        _project('Power BI Dashboard', 'Developed a dynamic dashboard to visualize business performance and trends. Cleaned source data with Python and designed interactive reports for decision-making.', 'Power BI, Excel, CSV, Python, Data Analysis'),
-        _project('Tweet Application', 'Created a basic Tweet app supporting post creation, editing, and deletion with Django views, templates, and routing.', 'Django, Python, SQLite, HTML, CSS, JavaScript', featured=False),
-        _project('Portfolio Website', 'A responsive Django portfolio with modern UI, contact email delivery, SEO metadata, analytics hooks, and smooth animations.', 'Python, Django, HTML, CSS, JavaScript', featured=False),
+        _project(
+            'Ministry of Defence Examination Platform',
+            'Contributed backend modules for an examination management platform supporting thousands of users. Designed and deployed 25+ production APIs for candidate registration, examination workflows, evaluation, and reporting; added PostgreSQL query optimization, Redis caching, Celery tasks, RBAC, and audit logging.',
+            'Python, Django REST Framework, PostgreSQL, Redis, Celery, RBAC',
+        ),
+        _project(
+            'MindVerse AI - Learning Platform',
+            'Built an AI learning platform with quizzes, competitive battles, rewards, leaderboards, and performance analytics. Integrated Ollama and Groq question generation with fallback handling, reusable quiz APIs, JWT authentication, and achievement tracking.',
+            'Python, Django, Django REST Framework, PostgreSQL, JWT, Ollama, Groq API',
+            github_link='https://github.com/sartaj05/mindverse-ai',
+        ),
+        _project(
+            'Document Image Summary Application',
+            'Built an AI application to extract, process, and summarize PDF and image content. Developed FastAPI document services with validation, asynchronous processing, structured errors, OpenAI analysis, and Docker deployment.',
+            'Python, FastAPI, Streamlit, OpenAI API, Docker',
+            github_link='https://github.com/sartaj05/chat-with-docs-image',
+        ),
     ]
 
 
@@ -112,8 +129,22 @@ def _experience(company, position, duration, location, description, technologies
 
 def get_default_experiences():
     return [
-        _experience('Createch Software Pvt. Ltd.', 'Full Stack Developer', 'Feb 2024 - Present · 2+ years', 'Ministry of Defence (ASDC)', 'Building and contributing to full-stack products across React.js, HTML, CSS, JavaScript, Python, Django, Django REST Framework, Flask, and PostgreSQL. Also integrating AI/ML capabilities and chatbot-style experiences where they create real value.', 'React.js, HTML, CSS, JavaScript, Python, Django, Django REST Framework, Flask, PostgreSQL, MongoDB, AI/ML'),
-        _experience('Mobiloitte Technologies', 'Software Developer (Python/Django - AI/ML)', 'October 2024 - December 2024', 'Internship', 'Designed scalable backend solutions using Python, Django, and RESTful APIs. Collaborated with front-end teams and implemented secure JWT authentication.', 'Python, Django, REST API, JWT, AI/ML, PostgreSQL'),
+        _experience(
+            'Createch Software Pvt. Ltd.',
+            'Software Engineer - Python Backend',
+            'Jan 2025 - Present',
+            'Client: Ministry of Defence',
+            'Developing backend modules for an examination management platform supporting thousands of users. Delivered 25+ production-grade Django REST APIs for registration, examination workflows, evaluation, and reporting. Improved responsiveness through PostgreSQL query optimization and Redis caching; implemented Celery task processing, RBAC, and audit logging.',
+            'Python, Django REST Framework, PostgreSQL, Redis, Celery, JWT, RBAC',
+        ),
+        _experience(
+            'Mobiloitte Technologies',
+            'Software Developer - Python/Django/AI/ML',
+            'Oct 2024 - Dec 2024',
+            'Full-time role',
+            'Developed Python, Django, and FastAPI backend services and REST APIs. Implemented JWT authentication, role-based authorization, and relational models; optimized SQL queries and used Docker for deployment consistency.',
+            'Python, Django, FastAPI, REST APIs, JWT, Docker',
+        ),
     ]
 
 
