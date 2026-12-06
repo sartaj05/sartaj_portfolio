@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
         projectCards.forEach(card => {
             const tags = card.dataset.projectTags || '';
             const show = filter === 'all' || (filter === 'data'
-                ? /data|openai|ai\/ml|chatbot|streamlit/.test(tags)
+                ? /data|openai|ai\/ml|chatbot|streamlit|ollama|groq/.test(tags)
                 : tags.includes(filter));
             card.style.display = show ? '' : 'none';
             if (show) visible += 1;
