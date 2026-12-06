@@ -134,6 +134,8 @@ else:
     ENABLE_HTTPS = USE_HTTPS.lower() in ["true", "1", "yes"]
 
 if ENABLE_HTTPS:
+    # Trust the HTTPS scheme reported by the Render load balancer.
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     # HTTPS enabled - Production security settings
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
