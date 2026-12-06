@@ -80,13 +80,16 @@ def get_default_skills():
     }
 
 
-def _project(title, description, technologies, featured=True, github_link='', live_link=''):
+def _project(title, description, technologies, featured=True, github_link='', live_link='', role='', built='', result=''):
     return SimpleNamespace(
         title=title,
         description=description,
         technologies=technologies,
         github_link=github_link,
         live_link=live_link,
+        role=role,
+        built=built,
+        result=result,
         is_featured=featured,
         created_date=datetime.date.today(),
         tech_list=[item.strip() for item in technologies.split(',') if item.strip()],
@@ -97,20 +100,29 @@ def get_default_projects():
     return [
         _project(
             'Ministry of Defence Examination Platform',
-            'Contributed backend modules for an examination management platform supporting thousands of users. Designed and deployed 25+ production APIs for candidate registration, examination workflows, evaluation, and reporting; added PostgreSQL query optimization, Redis caching, Celery tasks, RBAC, and audit logging.',
+            'Backend systems for a large examination management platform with candidate, exam, evaluation, and reporting workflows.',
             'Python, Django REST Framework, PostgreSQL, Redis, Celery, RBAC',
+            role='Software Engineer - Python Backend',
+            built='25+ production APIs for registration, examination workflows, evaluation, and reporting, with query optimization, Redis caching, Celery tasks, RBAC, and audit logging.',
+            result='Delivered 25+ production APIs for a platform supporting thousands of users.',
         ),
         _project(
             'MindVerse AI - Learning Platform',
-            'Built an AI learning platform with quizzes, competitive battles, rewards, leaderboards, and performance analytics. Integrated Ollama and Groq question generation with fallback handling, reusable quiz APIs, JWT authentication, and achievement tracking.',
+            'An AI learning platform with quizzes, competitive battles, rewards, leaderboards, and performance analytics.',
             'Python, Django, Django REST Framework, PostgreSQL, JWT, Ollama, Groq API',
             github_link='https://github.com/sartaj05/mindverse-ai',
+            role='Backend developer',
+            built='A reusable quiz engine and REST APIs, JWT user management, achievement tracking, and Ollama/Groq question generation with fallback handling.',
+            result='Question generation and quiz APIs support multiple learning and competition workflows.',
         ),
         _project(
             'Document Image Summary Application',
-            'Built an AI application to extract, process, and summarize PDF and image content. Developed FastAPI document services with validation, asynchronous processing, structured errors, OpenAI analysis, and Docker deployment.',
+            'An AI application that extracts, processes, and summarizes content from PDFs and images.',
             'Python, FastAPI, Streamlit, OpenAI API, Docker',
             github_link='https://github.com/sartaj05/chat-with-docs-image',
+            role='Python backend developer',
+            built='FastAPI services for document validation, processing, and OpenAI-powered content analysis.',
+            result='Asynchronous processing, structured error handling, and Docker-based deployment.',
         ),
     ]
 
