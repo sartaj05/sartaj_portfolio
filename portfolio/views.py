@@ -1,13 +1,18 @@
 import datetime
 import logging
 import time
+from collections import defaultdict
 from types import SimpleNamespace
 
 from django.conf import settings
 from django.core.mail import BadHeaderError, send_mail
+from django.db import DatabaseError
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.text import slugify
+
+from .models import BlogPost, Experience, Project, Skill
 
 logger = logging.getLogger(__name__)
 
@@ -80,9 +85,38 @@ def get_default_skills():
     }
 
 
-def _project(title, description, technologies, featured=True, github_link='', live_link='', role='', built='', result=''):
+def _project(
+    title,
+    description,
+    technologies,
+    featured=True,
+    github_link='',
+    live_link='',
+    role='',
+    built='',
+    result='',
+    slug='',
+    problem='',
+    architecture='',
+    features=None,
+    challenges='',
+    outcomes='',
+    screenshot_urls=None,
+    architecture_nodes=None,
+):
+    tech_list = [item.strip() for item in technologies.split(',') if item.strip()]
+    feature_list = features if features is not None else ([built] if built else [])
+    node_list = architecture_nodes or [
+        {'label': tech, 'detail': 'Core project layer', 'node_type': 'service'}
+        for tech in tech_list[:4]
+    ]
+    screenshot_list = [
+        SimpleNamespace(image_url=item, alt_text=f'{title} project screenshot', caption='Project interface preview')
+        for item in (screenshot_urls or [])
+    ]
     return SimpleNamespace(
         title=title,
+        slug=slug or slugify(title),
         description=description,
         technologies=technologies,
         github_link=github_link,
@@ -92,7 +126,14 @@ def _project(title, description, technologies, featured=True, github_link='', li
         result=result,
         is_featured=featured,
         created_date=datetime.date.today(),
-        tech_list=[item.strip() for item in technologies.split(',') if item.strip()],
+        tech_list=tech_list,
+        problem=problem or description,
+        architecture=architecture or 'The system is split into clear client, service, data, and background-work boundaries.',
+        features_list=feature_list,
+        challenges=challenges or built,
+        outcomes=outcomes or result,
+        screenshots=screenshot_list,
+        architecture_nodes=[SimpleNamespace(**item) for item in node_list],
     )
 
 
@@ -106,6 +147,24 @@ def get_default_projects():
             role='Full-stack product engineer',
             built='Designed and developed workspace-level tenant isolation, role-based access for admin, sales, designer, workshop, installer, accountant, and customer users, quotation and approval workflows, production tracking, payments, cloud storage, PostgreSQL backups, an external worker service, and the mobile app foundation.',
             result='Built the main business platform, cloud backup system, external worker foundation, and mobile authentication foundation for active production hardening.',
+            problem='Furniture businesses need one operational view across product configuration, quotations, customer approvals, workshop execution, billing, and installation handoffs.',
+            architecture='React and Vite power the web workspace while Expo provides the mobile foundation. Flask APIs and SQLAlchemy sit in front of PostgreSQL, with JWT authentication, background workers, cloud storage, and payment providers connected through explicit service boundaries.',
+            features=[
+                'Multi-tenant workspace management with role-based access',
+                'Product catalog and furniture visual configurator',
+                'Quotation, approval, contract, invoice, payment, and refund workflows',
+                'Production jobs, workshop tasks, quality inspections, and handoffs',
+                'Cloud storage, PostgreSQL backup operations, and external workers',
+            ],
+            challenges='Keeping tenant data isolated while connecting long-running quotation, payment, production, and notification workflows.',
+            outcomes='A production-minded furniture operations foundation that brings sales, workshop, accounting, and customer workflows into one system.',
+            architecture_nodes=[
+                {'label': 'React + Expo', 'detail': 'Web workspace and mobile foundation', 'node_type': 'client'},
+                {'label': 'Flask APIs', 'detail': 'Tenant-aware business services', 'node_type': 'service'},
+                {'label': 'PostgreSQL', 'detail': 'Operational data and migrations', 'node_type': 'data'},
+                {'label': 'Worker service', 'detail': 'Notifications, backups, and long jobs', 'node_type': 'worker'},
+                {'label': 'Stripe / Razorpay', 'detail': 'Verified payment workflows', 'node_type': 'external'},
+            ],
         ),
         _project(
             'DocFlow AI Approval Platform',
@@ -115,6 +174,24 @@ def get_default_projects():
             role='Full-stack product engineer',
             built='Implemented role-based approval workflows, reminders, escalations, audit trails, AI OCR and risk analysis, secure document versioning, expiring public links, compliance tooling, notifications, integrations, data migration, and offline mobile workflows.',
             result='Delivered a backend test suite with 136 passing tests and a full platform foundation spanning Django, Flutter, PostgreSQL, Redis, Celery, and FastAPI.',
+            problem='Organizations need a reliable way to move documents through configurable approval workflows while preserving security, auditability, compliance evidence, and a usable mobile experience.',
+            architecture='Flutter clients communicate with Django REST APIs backed by PostgreSQL. Redis and Celery handle asynchronous work, while a FastAPI service supports AI processing. Firebase Cloud Messaging, Docker, and encrypted integration secrets complete the delivery boundary.',
+            features=[
+                'Requester, approver, auditor, and admin permissions',
+                'Approval reminders, escalation rules, and immutable audit trails',
+                'OCR, metadata extraction, privacy scanning, and risk assessment',
+                'Secure versioning, corrections, comparisons, downloads, and expiring shares',
+                'Compliance tools, integrations, data migration, and offline mobile drafts',
+            ],
+            challenges='Combining asynchronous AI processing with human approval, compliance evidence, secure sharing, and recoverable mobile uploads.',
+            outcomes='A tested full-stack workflow foundation that makes document decisions traceable from upload through approval, archive, and audit.',
+            architecture_nodes=[
+                {'label': 'Flutter / Dart', 'detail': 'Mobile experience and offline drafts', 'node_type': 'client'},
+                {'label': 'Django REST', 'detail': 'Auth, workflow, and compliance APIs', 'node_type': 'service'},
+                {'label': 'FastAPI AI service', 'detail': 'OCR, extraction, and risk analysis', 'node_type': 'service'},
+                {'label': 'Redis + Celery', 'detail': 'Async jobs and notifications', 'node_type': 'worker'},
+                {'label': 'PostgreSQL', 'detail': 'Documents, approvals, and audit data', 'node_type': 'data'},
+            ],
         ),
         _project(
             'Ministry of Defence Examination Platform',
@@ -143,6 +220,31 @@ def get_default_projects():
             result='Asynchronous processing, structured error handling, and Docker-based deployment.',
         ),
     ]
+
+
+def _content_database_enabled():
+    return getattr(settings, 'CONTENT_DB_ENABLED', False)
+
+
+def get_projects():
+    """Prefer published admin content, but never make the public site depend on it."""
+    if _content_database_enabled():
+        try:
+            records = list(Project.objects.all())
+            if records:
+                defaults = get_default_projects()
+                managed = {record.slug: record for record in records}
+                projects = [
+                    managed[project.slug] if project.slug in managed and managed[project.slug].published else project
+                    for project in defaults
+                    if project.slug not in managed or managed[project.slug].published
+                ]
+                default_slugs = {project.slug for project in defaults}
+                projects.extend(record for record in records if record.published and record.slug not in default_slugs)
+                return projects or defaults
+        except DatabaseError:
+            logger.info('Project content table unavailable; using code-backed projects.')
+    return get_default_projects()
 
 
 def _blog_post(slug, category, title, excerpt, read_time, tags, body):
@@ -205,6 +307,30 @@ def get_default_blog_posts():
     ]
 
 
+def get_blog_posts():
+    if _content_database_enabled():
+        try:
+            records = list(BlogPost.objects.all())
+            if records:
+                defaults = get_default_blog_posts()
+                managed = {post.slug: post for post in records}
+                posts = [
+                    managed[post.slug] if post.slug in managed and managed[post.slug].published else post
+                    for post in defaults
+                    if post.slug not in managed or managed[post.slug].published
+                ]
+                default_slugs = {post.slug for post in defaults}
+                posts.extend(post for post in records if post.published and post.slug not in default_slugs)
+                for post in posts:
+                    if isinstance(post, BlogPost):
+                        post.tags = post.tag_list
+                        post.body = post.body_paragraphs
+                return posts or defaults
+        except DatabaseError:
+            logger.info('Blog content table unavailable; using code-backed posts.')
+    return get_default_blog_posts()
+
+
 def _experience(company, position, duration, location, description, technologies):
     return SimpleNamespace(
         company=company,
@@ -238,12 +364,40 @@ def get_default_experiences():
     ]
 
 
+def get_experiences():
+    if _content_database_enabled():
+        try:
+            records = list(Experience.objects.all())
+            if records:
+                return [record for record in records if record.published] or get_default_experiences()
+        except DatabaseError:
+            logger.info('Experience content table unavailable; using code-backed experience.')
+    return get_default_experiences()
+
+
+def get_skills():
+    if _content_database_enabled():
+        try:
+            records = list(Skill.objects.all())
+            if records:
+                grouped = defaultdict(list)
+                for skill in records:
+                    if skill.published:
+                        grouped[skill.category].append(skill)
+                return dict(grouped) or get_default_skills()
+        except DatabaseError:
+            logger.info('Skill content table unavailable; using code-backed skills.')
+    return get_default_skills()
+
+
 def index(request):
+    projects_data = get_projects()
+    featured_projects = [project for project in projects_data if project.is_featured][:3] or projects_data[:3]
     context = {
-        'featured_projects': get_default_projects()[:3],
-        'recent_posts': get_default_blog_posts()[:3],
-        'recent_experience': get_default_experiences()[0],
-        'skills_by_category': get_default_skills(),
+        'featured_projects': featured_projects,
+        'recent_posts': get_blog_posts()[:3],
+        'recent_experience': get_experiences()[0],
+        'skills_by_category': get_skills(),
         'current_year': _current_year(),
     }
     return render(request, 'portfolio/index.html', context)
@@ -251,34 +405,46 @@ def index(request):
 
 def about(request):
     return render(request, 'portfolio/about.html', {
-        'skills_by_category': get_default_skills(),
+        'skills_by_category': get_skills(),
         'current_year': _current_year(),
     })
 
 
 def projects(request):
     return render(request, 'portfolio/projects.html', {
-        'projects': get_default_projects(),
+        'projects': get_projects(),
+        'current_year': _current_year(),
+    })
+
+
+def project_detail(request, slug):
+    project = next((item for item in get_projects() if item.slug == slug), None)
+    if project is None:
+        raise Http404('Project not found')
+    related_projects = [item for item in get_projects() if item.slug != slug][:3]
+    return render(request, 'portfolio/project_detail.html', {
+        'project': project,
+        'related_projects': related_projects,
         'current_year': _current_year(),
     })
 
 
 def experience(request):
     return render(request, 'portfolio/experience.html', {
-        'experiences': get_default_experiences(),
+        'experiences': get_experiences(),
         'current_year': _current_year(),
     })
 
 
 def blog(request):
     return render(request, 'portfolio/blog.html', {
-        'posts': get_default_blog_posts(),
+        'posts': get_blog_posts(),
         'current_year': _current_year(),
     })
 
 
 def blog_detail(request, slug):
-    post = next((item for item in get_default_blog_posts() if item.slug == slug), None)
+    post = next((item for item in get_blog_posts() if item.slug == slug), None)
     if post is None:
         raise Http404('Blog post not found')
     return render(request, 'portfolio/blog_detail.html', {

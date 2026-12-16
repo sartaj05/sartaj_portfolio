@@ -24,6 +24,11 @@ ALLOWED_HOSTS = [
 # Installed Apps
 # --------------------------------------------------
 INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
     "django.contrib.staticfiles",
     "portfolio",
 ]
@@ -34,8 +39,11 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
@@ -57,6 +65,8 @@ TEMPLATES = [
             "context_processors": [
                 "django.template.context_processors.debug",
                 "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
                 "portfolio.context_processors.site_metadata",
             ],
         },
@@ -64,9 +74,19 @@ TEMPLATES = [
 ]
 
 # --------------------------------------------------
-# No database: portfolio content is code-backed and contact submissions are emailed.
+# Content management uses SQLite by default. View loaders still fall back to
+# code-backed content when the database is disabled, empty, or not migrated.
 # --------------------------------------------------
-DATABASES = {}
+CONTENT_DB_ENABLED = config("CONTENT_DB_ENABLED", cast=bool, default=True)
+CONTENT_DB_PATH = config("CONTENT_DB_PATH", default=str(BASE_DIR / "db.sqlite3"))
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": CONTENT_DB_PATH,
+    }
+}
+
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # --------------------------------------------------
 # Internationalization

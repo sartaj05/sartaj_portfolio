@@ -12,6 +12,9 @@ A light, animated portfolio for Sartaj Ahamad, a full-stack developer working wi
 - SEO essentials: canonical URLs, Open Graph/Twitter preview metadata, an SVG social preview image, `robots.txt`, and `sitemap.xml`.
 - Optional privacy-friendly Plausible analytics, enabled with `PLAUSIBLE_DOMAIN`.
 - A custom branded 404 page for production deployments.
+- Project case-study pages with architecture diagrams and admin-managed screenshot slots.
+- Optional Django admin content management for projects, blog posts, experience, and skills.
+- Safe content fallback: if the database is empty, unavailable, disabled, or not migrated, the site uses the code-backed portfolio content.
 
 ## Run locally
 
@@ -24,6 +27,22 @@ python manage.py runserver
 ```
 
 The portfolio is available at `http://127.0.0.1:8000/`.
+
+## Content management and case studies
+
+Run migrations and create an admin account to manage content locally:
+
+```powershell
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py seed_portfolio
+```
+
+Open `http://127.0.0.1:8000/admin/` to manage projects, case-study architecture nodes, screenshot URLs, blog posts, experience, and skills. Project cards link to detail pages such as `/projects/furnivo-furniture-operations-quotation-saas/`.
+
+The public pages merge managed records with the existing code-backed content. A managed record with the same slug overrides its fallback entry; new managed records are added to the portfolio. If the content database cannot be reached, the site continues to render the fallback data.
+
+Set `CONTENT_DB_ENABLED=False` to force fallback mode. `CONTENT_DB_PATH` can point to a different SQLite file when needed.
 
 ## Contact email setup
 
