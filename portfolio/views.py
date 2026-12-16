@@ -99,6 +99,24 @@ def _project(title, description, technologies, featured=True, github_link='', li
 def get_default_projects():
     return [
         _project(
+            'Furnivo - Furniture Operations & Quotation SaaS',
+            'A multi-tenant SaaS platform for furniture businesses to manage products, customers, quotations, production, payments, invoices, notifications, and workshop operations from one system.',
+            'React, Vite, Flask, Python, SQLAlchemy, PostgreSQL, Alembic, JWT, Expo React Native, TypeScript, Cloudinary, S3-compatible storage, Stripe, Razorpay, Render, Gunicorn',
+            github_link='https://github.com/sartaj05/furnivo',
+            role='Full-stack product engineer',
+            built='Designed and developed workspace-level tenant isolation, role-based access for admin, sales, designer, workshop, installer, accountant, and customer users, quotation and approval workflows, production tracking, payments, cloud storage, PostgreSQL backups, an external worker service, and the mobile app foundation.',
+            result='Built the main business platform, cloud backup system, external worker foundation, and mobile authentication foundation for active production hardening.',
+        ),
+        _project(
+            'DocFlow AI Approval Platform',
+            'A multi-tenant document workflow system for creating, reviewing, approving, auditing, and securely managing documents across web and mobile experiences.',
+            'Flutter, Dart, Django, Django REST Framework, PostgreSQL, Redis, Celery, FastAPI, Firebase Cloud Messaging, Docker, GitHub Actions, JWT',
+            github_link='https://github.com/sartaj05/docflow-ai-approval-platform',
+            role='Full-stack product engineer',
+            built='Implemented role-based approval workflows, reminders, escalations, audit trails, AI OCR and risk analysis, secure document versioning, expiring public links, compliance tooling, notifications, integrations, data migration, and offline mobile workflows.',
+            result='Delivered a backend test suite with 136 passing tests and a full platform foundation spanning Django, Flutter, PostgreSQL, Redis, Celery, and FastAPI.',
+        ),
+        _project(
             'Ministry of Defence Examination Platform',
             'Backend systems for a large examination management platform with candidate, exam, evaluation, and reporting workflows.',
             'Python, Django REST Framework, PostgreSQL, Redis, Celery, RBAC',
