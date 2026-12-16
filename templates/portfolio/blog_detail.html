@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} - Sartaj Ahamad{% endblock %}
+{% block og_title %}{{ post.title }} - Sartaj Ahamad{% endblock %}
+
+{% block content %}
+<section class="page-hero lab-page-hero blog-detail-hero">
+    <div class="container">
+        <div class="blog-detail-heading" data-reveal>
+            <span class="section-number">{{ post.category }}</span>
+            <h1>{{ post.title }}</h1>
+            <p>{{ post.excerpt }}</p>
+            <div class="blog-detail-meta"><span>{{ post.read_time }}</span><span>Field note / {{ post.tags|length|stringformat:"02d" }} themes</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="section lab-section">
+    <div class="container blog-detail-layout">
+        <article class="surface blog-article" data-reveal>
+            {% for paragraph in post.body %}<p>{{ paragraph }}</p>{% endfor %}
+            <div class="blog-article-footer">
+                <div class="tag-row">{% for tag in post.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+                <a class="text-link" href="{% url 'blog' %}"><i class="fa-solid fa-arrow-left"></i> Back to all notes</a>
+            </div>
+        </article>
+        <aside class="blog-detail-aside" data-reveal>
+            <span class="section-number">NOTE / {{ post.tags|length|stringformat:"02d" }}</span>
+            <h2>Keep the system<br><em>easy to change.</em></h2>
+            <p>Reliable software comes from clear boundaries, useful measurements, and decisions that leave room for the next iteration.</p>
+            <a class="btn btn-secondary" href="{% url 'contact' %}">Talk through a project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </aside>
+    </div>
+</section>
+{% endblock %}

@@ -49,6 +49,7 @@
                 <a class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a>
                 <a class="{% if request.resolver_match.url_name == 'projects' %}active{% endif %}" href="{% url 'projects' %}">Work</a>
                 <a class="{% if request.resolver_match.url_name == 'experience' %}active{% endif %}" href="{% url 'experience' %}">Experience</a>
+                <a class="{% if request.resolver_match.url_name == 'blog' or request.resolver_match.url_name == 'blog_detail' %}active{% endif %}" href="{% url 'blog' %}">Blog</a>
                 <a class="nav-cta {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Let’s talk <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </nav>
         </div>
@@ -66,6 +67,7 @@
                 <span class="eyebrow">Explore</span>
                 <a href="{% url 'projects' %}">Selected work</a>
                 <a href="{% url 'about' %}">About me</a>
+                <a href="{% url 'blog' %}">Field notes</a>
                 <a href="{% url 'contact' %}">Start a conversation</a>
             </div>
             <div class="footer-links">

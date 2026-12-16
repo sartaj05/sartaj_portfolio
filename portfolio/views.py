@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 from django.conf import settings
 from django.core.mail import BadHeaderError, send_mail
-from django.http import HttpResponse, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 
@@ -127,6 +127,66 @@ def get_default_projects():
     ]
 
 
+def _blog_post(slug, category, title, excerpt, read_time, tags, body):
+    return SimpleNamespace(
+        slug=slug,
+        category=category,
+        title=title,
+        excerpt=excerpt,
+        read_time=read_time,
+        tags=tags,
+        body=body,
+    )
+
+
+def get_default_blog_posts():
+    """Code-backed field notes for the database-free portfolio mode."""
+    return [
+        _blog_post(
+            'designing-django-apis-that-age-well',
+            'Python / Django',
+            'Designing Django APIs that age well',
+            'A practical checklist for APIs that stay readable as workflows, permissions, and clients grow.',
+            '6 min read',
+            ['Django REST Framework', 'API design', 'Maintainability'],
+            [
+                'A good API is more than a collection of endpoints. It is a stable contract between the product workflow and every client that depends on it.',
+                'I start by naming the workflow before naming the route. That keeps serializers, permissions, and status transitions close to the business behaviour instead of letting the URL structure drive the design.',
+                'Consistency matters just as much. Predictable response shapes, explicit validation, useful error messages, and small focused views make an API easier to test and safer to extend.',
+                'The final check is operational: add logging around important state changes, protect sensitive actions with clear authorization rules, and document the decisions that future contributors will otherwise have to rediscover.',
+            ],
+        ),
+        _blog_post(
+            'where-postgresql-performance-actually-starts',
+            'Data / PostgreSQL',
+            'Where PostgreSQL performance actually starts',
+            'Before reaching for a cache, inspect the query plan, the access pattern, and the shape of the data being returned.',
+            '5 min read',
+            ['PostgreSQL', 'Query planning', 'Performance'],
+            [
+                'Performance work usually becomes clearer when the question is narrowed to one request and one query. Measure the slow path first; otherwise it is easy to optimize the wrong thing.',
+                'The biggest wins often come from reducing unnecessary rows, selecting only the fields a response needs, and adding indexes that match real filters and ordering. A query plan explains whether the database can use those decisions.',
+                'Caching still has an important role, especially for repeated read-heavy work. But it should be introduced with a clear invalidation rule and a known freshness trade-off, not as a substitute for understanding the query.',
+                'Small measurements after each change make the result durable. Record the before and after timings, keep representative data in the test environment, and watch for improvements that disappear at production scale.',
+            ],
+        ),
+        _blog_post(
+            'building-ai-features-with-a-reliable-fallback',
+            'AI / Product engineering',
+            'Building AI features with a reliable fallback',
+            'AI integrations feel much more useful when the surrounding product remains predictable when a model is slow, unavailable, or uncertain.',
+            '7 min read',
+            ['AI integration', 'Resilience', 'User experience'],
+            [
+                'An AI call is an external dependency, so it deserves the same timeout, error handling, and observability as any other service. The interface should never make a user guess whether work is still happening.',
+                'A useful fallback can be a smaller model, a cached result, a deterministic workflow, or a clear request to try again. The right choice depends on whether the feature is assisting, generating, or blocking the user.',
+                'I also prefer structured outputs and validation around model responses. It keeps downstream code boring, makes failures visible, and creates a clean place to add a second provider later.',
+                'The product promise should be simple: the intelligent path is helpful when it works, and the core workflow still makes sense when it does not.',
+            ],
+        ),
+    ]
+
+
 def _experience(company, position, duration, location, description, technologies):
     return SimpleNamespace(
         company=company,
@@ -163,6 +223,7 @@ def get_default_experiences():
 def index(request):
     context = {
         'featured_projects': get_default_projects()[:3],
+        'recent_posts': get_default_blog_posts()[:3],
         'recent_experience': get_default_experiences()[0],
         'skills_by_category': get_default_skills(),
         'current_year': _current_year(),
@@ -187,6 +248,23 @@ def projects(request):
 def experience(request):
     return render(request, 'portfolio/experience.html', {
         'experiences': get_default_experiences(),
+        'current_year': _current_year(),
+    })
+
+
+def blog(request):
+    return render(request, 'portfolio/blog.html', {
+        'posts': get_default_blog_posts(),
+        'current_year': _current_year(),
+    })
+
+
+def blog_detail(request, slug):
+    post = next((item for item in get_default_blog_posts() if item.slug == slug), None)
+    if post is None:
+        raise Http404('Blog post not found')
+    return render(request, 'portfolio/blog_detail.html', {
+        'post': post,
         'current_year': _current_year(),
     })
 
@@ -256,8 +334,12 @@ def robots_txt(request):
 
 
 def sitemap_xml(request):
-    page_names = ['index', 'about', 'projects', 'experience', 'contact']
+    page_names = ['index', 'about', 'projects', 'experience', 'blog', 'contact']
     urls = [f'  <url><loc>{settings.SITE_URL}{reverse(name)}</loc></url>' for name in page_names]
+    urls.extend(
+        f'  <url><loc>{settings.SITE_URL}{reverse("blog_detail", args=[post.slug])}</loc></url>'
+        for post in get_default_blog_posts()
+    )
     content = '<?xml version="1.0" encoding="UTF-8"?>\n'
     content += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     content += '\n'.join(urls)

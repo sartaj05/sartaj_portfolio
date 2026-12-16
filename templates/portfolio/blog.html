@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Blog - Sartaj Ahamad{% endblock %}
+{% block og_title %}Blog - Sartaj Ahamad{% endblock %}
+
+{% block content %}
+<section class="page-hero lab-page-hero blog-page-hero">
+    <div class="container page-hero-grid">
+        <div data-reveal>
+            <span class="section-number">01 / FIELD NOTES</span>
+            <h1>Ideas from the<br><em>backend workshop.</em></h1>
+            <p>Short, practical notes on Python, Django APIs, data performance, and the product decisions that make technical work last.</p>
+        </div>
+        <aside class="page-index-card" data-reveal>
+            <span>NOTES / 003</span>
+            <strong>PYTHON<br>DJANGO<br>AI SYSTEMS</strong>
+            <small>Build clearly. Ship thoughtfully.</small>
+        </aside>
+    </div>
+</section>
+
+<section class="section section-soft lab-section">
+    <div class="container">
+        <div class="blog-index-bar" data-reveal>
+            <div><span class="section-number">02 / NOTEBOOK</span><p>Writing about the choices behind reliable software.</p></div>
+            <span class="blog-count">{{ posts|length|stringformat:"02d" }} NOTES</span>
+        </div>
+        <div class="blog-grid blog-grid-page">
+            {% for post in posts %}
+            <article class="blog-card" data-reveal>
+                <div class="blog-card-top"><span>{{ post.category }}</span><span>{{ post.read_time }}</span></div>
+                <span class="blog-card-index">0{{ forloop.counter }}</span>
+                <h2><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h2>
+                <p>{{ post.excerpt }}</p>
+                <div class="tag-row">{% for tag in post.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
+                <a class="text-link blog-read-link" href="{% url 'blog_detail' post.slug %}">Read note <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section"><div class="container"><div class="cta-band cta-lab" data-reveal><div><span class="section-number">03 / KEEP BUILDING</span><h2>Have a problem worth writing about?</h2><p>Bring the workflow, the constraint, or the lesson. Good engineering stories start there.</p></div><a class="btn btn-light magnetic" href="{% url 'contact' %}">Start a conversation <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></section>
+{% endblock %}
