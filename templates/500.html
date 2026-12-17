@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Server error — Sartaj Ahamad{% endblock %}
+
+{% block content %}
+<section class="page-hero lab-page-hero">
+    <div class="container page-hero-grid">
+        <div data-reveal>
+            <span class="section-number">500 / SERVICE INTERRUPTED</span>
+            <h1>Something needs<br><em>another pass.</em></h1>
+            <p>The server hit an unexpected problem. The portfolio is still here—try the home page or selected work while the issue is being checked.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary magnetic" href="{% url 'index' %}">Back home <i class="fa-solid fa-arrow-right"></i></a>
+                <a class="btn btn-secondary magnetic" href="{% url 'projects' %}">View my work</a>
+            </div>
+        </div>
+        <aside class="page-index-card" data-reveal>
+            <span>ERROR / 500</span>
+            <strong>RETRY<br>THE<br>REQUEST</strong>
+            <small>Unexpected server response</small>
+        </aside>
+    </div>
+</section>
+{% endblock %}

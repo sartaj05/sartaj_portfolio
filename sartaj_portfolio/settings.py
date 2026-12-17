@@ -118,6 +118,7 @@ STORAGES = {
 # Public site metadata and optional analytics
 # --------------------------------------------------
 SITE_URL = config("SITE_URL", default="https://sartajportfolio5.onrender.com").rstrip("/")
+SITE_LASTMOD = config("SITE_LASTMOD", default="2026-12-17")
 PLAUSIBLE_DOMAIN = config("PLAUSIBLE_DOMAIN", default="")
 
 # --------------------------------------------------

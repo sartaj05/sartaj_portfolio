@@ -1,8 +1,10 @@
 import datetime
+import json
 import logging
 import time
 from collections import defaultdict
 from types import SimpleNamespace
+from xml.sax.saxutils import escape
 
 from django.conf import settings
 from django.core.mail import BadHeaderError, send_mail
@@ -19,6 +21,86 @@ logger = logging.getLogger(__name__)
 
 def _current_year():
     return datetime.datetime.now().year
+
+
+def _seo_description(value, limit=160):
+    """Return a compact description suitable for search and social snippets."""
+    description = ' '.join(str(value or '').split())
+    if len(description) <= limit:
+        return description
+    return f'{description[:limit - 3].rstrip()}...'
+
+
+def _json_ld(payload):
+    """Serialize JSON-LD safely for an inline script tag."""
+    return json.dumps(payload, separators=(',', ':')).replace('<', '\\u003c')
+
+
+PROJECT_OG_IMAGES = {
+    'furnivo-furniture-operations-quotation-saas': 'furnivo.svg',
+    'docflow-ai-approval-platform': 'docflow-ai.svg',
+    'ministry-of-defence-examination-platform': 'ministry-examination.svg',
+    'mindverse-ai-learning-platform': 'mindverse-ai.svg',
+    'document-image-summary-application': 'document-summary.svg',
+}
+
+
+def _project_seo(project):
+    project_url = f'{settings.SITE_URL}{reverse("project_detail", args=[project.slug])}'
+    image_name = PROJECT_OG_IMAGES.get(project.slug, 'og-preview.svg')
+    image_path = f'{settings.STATIC_URL}images/og/{image_name}' if image_name != 'og-preview.svg' else f'{settings.STATIC_URL}images/{image_name}'
+    schema = {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        '@id': f'{project_url}#software',
+        'name': project.title,
+        'description': project.description,
+        'url': project_url,
+        'applicationCategory': 'BusinessApplication',
+        'operatingSystem': 'Web, Android, iOS',
+        'programmingLanguage': project.tech_list,
+        'author': {'@id': f'{settings.SITE_URL}/#person'},
+    }
+    if project.github_link:
+        schema['codeRepository'] = project.github_link
+    if getattr(project, 'created_date', None):
+        schema['dateCreated'] = project.created_date.isoformat()
+    if getattr(project, 'updated_at', None):
+        schema['dateModified'] = project.updated_at.date().isoformat()
+    return {
+        'seo_title': f'{project.title} | Sartaj Ahamad',
+        'seo_description': _seo_description(project.description),
+        'seo_image': f'{settings.SITE_URL}{image_path}',
+        'seo_image_alt': f'{project.title} case study by Sartaj Ahamad',
+        'seo_type': 'article',
+        'structured_data': _json_ld(schema),
+    }
+
+
+def _blog_seo(post):
+    post_url = f'{settings.SITE_URL}{reverse("blog_detail", args=[post.slug])}'
+    schema = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        '@id': f'{post_url}#article',
+        'headline': post.title,
+        'description': post.excerpt,
+        'url': post_url,
+        'mainEntityOfPage': {'@type': 'WebPage', '@id': post_url},
+        'author': {'@id': f'{settings.SITE_URL}/#person'},
+        'publisher': {'@id': f'{settings.SITE_URL}/#person'},
+        'keywords': post.tags,
+    }
+    for field, schema_field in (('created_at', 'datePublished'), ('updated_at', 'dateModified')):
+        value = getattr(post, field, None)
+        if value:
+            schema[schema_field] = value.date().isoformat() if hasattr(value, 'date') else value.isoformat()
+    return {
+        'seo_title': f'{post.title} | Sartaj Ahamad',
+        'seo_description': _seo_description(post.excerpt),
+        'seo_type': 'article',
+        'structured_data': _json_ld(schema),
+    }
 
 
 def _contact_context(**extra):
@@ -399,6 +481,8 @@ def index(request):
         'recent_experience': get_experiences()[0],
         'skills_by_category': get_skills(),
         'current_year': _current_year(),
+        'seo_title': 'Sartaj Ahamad | Python Backend Engineer Portfolio',
+        'seo_description': 'Portfolio of Sartaj Ahamad, a Python backend engineer building Django APIs, PostgreSQL systems, async workflows, and AI products.',
     }
     return render(request, 'portfolio/index.html', context)
 
@@ -407,6 +491,8 @@ def about(request):
     return render(request, 'portfolio/about.html', {
         'skills_by_category': get_skills(),
         'current_year': _current_year(),
+        'seo_title': 'About Sartaj Ahamad | Python Backend Engineer',
+        'seo_description': 'Learn about Sartaj Ahamad, a Python backend engineer focused on secure APIs, reliable data systems, and thoughtful product engineering.',
     })
 
 
@@ -414,6 +500,8 @@ def projects(request):
     return render(request, 'portfolio/projects.html', {
         'projects': get_projects(),
         'current_year': _current_year(),
+        'seo_title': 'Projects | Sartaj Ahamad',
+        'seo_description': 'Explore Sartaj Ahamad\'s backend and full-stack projects, including Furnivo, DocFlow AI, Django APIs, AI integrations, and production systems.',
     })
 
 
@@ -422,17 +510,21 @@ def project_detail(request, slug):
     if project is None:
         raise Http404('Project not found')
     related_projects = [item for item in get_projects() if item.slug != slug][:3]
-    return render(request, 'portfolio/project_detail.html', {
+    context = {
         'project': project,
         'related_projects': related_projects,
         'current_year': _current_year(),
-    })
+    }
+    context.update(_project_seo(project))
+    return render(request, 'portfolio/project_detail.html', context)
 
 
 def experience(request):
     return render(request, 'portfolio/experience.html', {
         'experiences': get_experiences(),
         'current_year': _current_year(),
+        'seo_title': 'Experience | Sartaj Ahamad',
+        'seo_description': 'Professional experience building Python, Django, FastAPI, PostgreSQL, Redis, Celery, and AI-backed systems for real product workflows.',
     })
 
 
@@ -440,6 +532,8 @@ def blog(request):
     return render(request, 'portfolio/blog.html', {
         'posts': get_blog_posts(),
         'current_year': _current_year(),
+        'seo_title': 'Backend Engineering Blog | Sartaj Ahamad',
+        'seo_description': 'Practical field notes from Sartaj Ahamad on Python, Django APIs, PostgreSQL performance, AI integrations, and reliable software design.',
     })
 
 
@@ -447,10 +541,12 @@ def blog_detail(request, slug):
     post = next((item for item in get_blog_posts() if item.slug == slug), None)
     if post is None:
         raise Http404('Blog post not found')
-    return render(request, 'portfolio/blog_detail.html', {
+    context = {
         'post': post,
         'current_year': _current_year(),
-    })
+    }
+    context.update(_blog_seo(post))
+    return render(request, 'portfolio/blog_detail.html', context)
 
 
 def contact(request):
@@ -518,14 +614,31 @@ def robots_txt(request):
 
 
 def sitemap_xml(request):
+    def lastmod(value=None):
+        if value:
+            if isinstance(value, datetime.datetime):
+                return value.date().isoformat()
+            if isinstance(value, datetime.date):
+                return value.isoformat()
+        return getattr(settings, 'SITE_LASTMOD', '') or datetime.date.today().isoformat()
+
+    def sitemap_entry(url, modified=None):
+        return f'  <url><loc>{escape(url)}</loc><lastmod>{lastmod(modified)}</lastmod></url>'
+
     page_names = ['index', 'about', 'projects', 'experience', 'blog', 'contact']
-    urls = [f'  <url><loc>{settings.SITE_URL}{reverse(name)}</loc></url>' for name in page_names]
+    urls = [sitemap_entry(f'{settings.SITE_URL}{reverse(name)}') for name in page_names]
     urls.extend(
-        f'  <url><loc>{settings.SITE_URL}{reverse("project_detail", args=[project.slug])}</loc></url>'
+        sitemap_entry(
+            f'{settings.SITE_URL}{reverse("project_detail", args=[project.slug])}',
+            getattr(project, 'updated_at', None) if isinstance(project, Project) else None,
+        )
         for project in get_projects()
     )
     urls.extend(
-        f'  <url><loc>{settings.SITE_URL}{reverse("blog_detail", args=[post.slug])}</loc></url>'
+        sitemap_entry(
+            f'{settings.SITE_URL}{reverse("blog_detail", args=[post.slug])}',
+            getattr(post, 'updated_at', None) if isinstance(post, BlogPost) else None,
+        )
         for post in get_blog_posts()
     )
     content = '<?xml version="1.0" encoding="UTF-8"?>\n'

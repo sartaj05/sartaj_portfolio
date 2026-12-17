@@ -4,19 +4,23 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Sartaj Ahamad is a Python backend engineer with 2+ years of software development experience building Django REST APIs, secure data systems, and AI integrations.">
+    <meta name="description" content="{{ seo_description|default:default_description }}">
     <meta name="theme-color" content="#eaf7ff">
-    <link rel="canonical" href="{{ site_url }}{{ request.path }}">
+    <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+    <link rel="canonical" href="{{ canonical_url }}">
     <meta property="og:title" content="{% block og_title %}Sartaj Ahamad — Python Backend Engineer{% endblock %}">
-    <meta property="og:description" content="Python, Django REST Framework, PostgreSQL, Redis, Celery, and AI integrations.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ site_url }}{{ request.path }}">
-    <meta property="og:image" content="{{ site_url }}{% static 'images/og-preview.svg' %}">
+    <meta property="og:description" content="{{ seo_description|default:default_description }}">
+    <meta property="og:type" content="{{ seo_type|default:'website' }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:image" content="{{ seo_image|default:default_og_image }}">
+    <meta property="og:image:type" content="image/svg+xml">
     <meta property="og:image:alt" content="Sartaj Ahamad — Python Backend Engineer">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sartaj Ahamad — Python Backend Engineer">
-    <meta name="twitter:description" content="Python backend systems, Django REST APIs, and AI integrations.">
-    <meta name="twitter:image" content="{{ site_url }}{% static 'images/og-preview.svg' %}">
+    <meta name="twitter:description" content="{{ seo_description|default:default_description }}">
+    <meta name="twitter:image" content="{{ seo_image|default:default_og_image }}">
+    <meta name="twitter:image:alt" content="{{ seo_image_alt|default:default_title }}">
+    {% if structured_data %}<script type="application/ld+json">{{ structured_data|safe }}</script>{% endif %}
     <title>{% block title %}Sartaj Ahamad — Python Backend Engineer{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

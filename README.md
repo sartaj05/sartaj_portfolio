@@ -9,9 +9,9 @@ A light, animated portfolio for Sartaj Ahamad, a full-stack developer working wi
 - A database-free default mode: the public pages use fallback content from `portfolio/views.py`, so the site can run as a free Render web service without provisioning PostgreSQL.
 - Contact form email delivery through SMTP environment variables. Messages are sent to `CONTACT_RECIPIENT`.
 - Lightweight honeypot and minimum-time spam protection on the contact form.
-- SEO essentials: canonical URLs, Open Graph/Twitter preview metadata, an SVG social preview image, `robots.txt`, and `sitemap.xml`.
+- SEO essentials: canonical URLs, per-page descriptions, project-specific Open Graph images, favicon, JSON-LD schemas, `robots.txt`, and date-aware `sitemap.xml` entries.
 - Optional privacy-friendly Plausible analytics, enabled with `PLAUSIBLE_DOMAIN`.
-- A custom branded 404 page for production deployments.
+- Custom branded 404 and 500 pages for production deployments.
 - Project case-study pages with architecture diagrams and admin-managed screenshot slots.
 - Optional Django admin content management for projects, blog posts, experience, and skills.
 - Safe content fallback: if the database is empty, unavailable, disabled, or not migrated, the site uses the code-backed portfolio content.
@@ -54,11 +54,15 @@ EMAIL_HOST_PASSWORD=your-16-character-app-password
 CONTACT_RECIPIENT=sartaj.ahamad0502@gmail.com
 SITE_URL=https://your-domain.example
 PLAUSIBLE_DOMAIN=your-domain.example
+# Optional static-page sitemap fallback, update when the site content changes.
+SITE_LASTMOD=2026-12-17
 ```
 
 If SMTP variables are missing, the form intentionally reports that email delivery is not configured instead of claiming the message was sent.
 
 `PLAUSIBLE_DOMAIN` is optional. Leave it blank to keep analytics disabled. If enabled, create the site in Plausible and use the exact public hostname, without `https://`.
+
+`SITE_LASTMOD` is optional and sets the fallback modification date for static pages in the sitemap. Project and blog URLs use their managed database update timestamps when available.
 
 ## Free Render deployment
 
