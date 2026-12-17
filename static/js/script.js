@@ -28,6 +28,23 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, { passive: true });
     }
+
+    document.querySelectorAll('[data-spin-card]').forEach(card => {
+        const spin = () => {
+            if (card.classList.contains('is-spinning')) return;
+            card.classList.add('is-spinning');
+        };
+        card.addEventListener('click', spin);
+        card.addEventListener('keydown', event => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            spin();
+        });
+        card.addEventListener('animationend', event => {
+            if (event.animationName === 'terminalSpin') card.classList.remove('is-spinning');
+        });
+    });
+
     const scrollBehavior = () => document.documentElement.dataset.motion === 'full' ? 'smooth' : 'auto';
     if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
 

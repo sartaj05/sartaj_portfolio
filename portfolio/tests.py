@@ -22,6 +22,13 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'Design secure boundaries')
         self.assertContains(response, 'Ship, measure, and improve')
 
+    def test_home_has_one_rotating_terminal_card(self):
+        response = self.client.get('/')
+        html = response.content.decode()
+
+        self.assertEqual(html.count('data-spin-card'), 1)
+        self.assertContains(response, 'Rotate the portfolio terminal card 360 degrees')
+
     def test_project_case_study_page_renders_architecture(self):
         response = self.client.get('/projects/furnivo-furniture-operations-quotation-saas/')
 
