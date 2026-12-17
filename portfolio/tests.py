@@ -13,6 +13,15 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'Furnivo')
         self.assertContains(response, 'DocFlow AI')
 
+    def test_home_page_explains_how_i_work(self):
+        response = self.client.get('/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '03 / HOW I WORK')
+        self.assertContains(response, 'Understand the workflow')
+        self.assertContains(response, 'Design secure boundaries')
+        self.assertContains(response, 'Ship, measure, and improve')
+
     def test_project_case_study_page_renders_architecture(self):
         response = self.client.get('/projects/furnivo-furniture-operations-quotation-saas/')
 

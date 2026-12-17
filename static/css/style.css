@@ -342,3 +342,18 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
 .case-study-aside { position: sticky; top: 110px; }.case-study-facts { padding: 23px; border: 1px solid var(--ink); border-radius: 5px; background: rgba(255,255,255,.68); box-shadow: 5px 5px 0 rgba(16,42,67,.1); }.case-study-facts dl { margin: 25px 0 0; }.case-study-facts dl > div { padding: 17px 0; border-top: 1px solid var(--line); }.case-study-facts dt { color: var(--blue-deep); font-size: .62rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }.case-study-facts dd { margin: 9px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.65; }.case-study-facts .tag-row { margin-top: 0; }.case-study-facts .tag { border: 1px solid rgba(16,42,67,.15); border-radius: 3px; color: var(--ink); background: transparent; }.case-study-back-link { margin-top: 25px; }
 @media (max-width: 900px) { .case-study-layout { grid-template-columns: 1fr; gap: 25px; }.case-study-aside { position: static; max-width: 600px; }.case-study-index-card { width: 250px; } }
 @media (max-width: 680px) { .case-study-hero h1 { font-size: clamp(2.9rem, 13vw, 4.2rem); }.case-study-actions .btn { width: 100%; }.case-study-block { padding-bottom: 55px; }.architecture-diagram { display: grid; grid-template-columns: 1fr; overflow: visible; }.architecture-node { min-width: 0; min-height: 105px; }.architecture-connector { justify-self: center; transform: rotate(90deg); }.case-study-feature-grid, .case-study-screenshot-grid { grid-template-columns: 1fr; }.case-study-media-empty { padding: 23px; } }
+
+/* How I work */
+.process-section { padding-top: 130px; background: linear-gradient(180deg, rgba(216,240,255,.3), transparent); }
+.process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.process-card { position: relative; min-height: 285px; padding: 25px; overflow: hidden; border: 1px solid var(--ink); border-radius: 5px; background: rgba(255,255,255,.72); box-shadow: 5px 5px 0 rgba(16,42,67,.1); transition: transform .2s ease-out, box-shadow .25s ease, background .25s ease; }
+.process-card:hover { transform: translateY(-7px); background: #fff; box-shadow: 2px 2px 0 var(--ink); }
+.process-card:nth-child(2) { margin-top: 22px; background: #e8f9ff; }
+.process-card:nth-child(3) { background: #f7fadd; }
+.process-card-top { display: flex; align-items: center; justify-content: space-between; color: var(--blue); font-size: .7rem; font-weight: 900; letter-spacing: .14em; }
+.process-card-top i { display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid currentColor; border-radius: 50%; font-size: 1rem; }
+.process-card-label { display: block; margin-top: 46px; color: var(--blue-deep); font-size: .62rem; font-weight: 900; letter-spacing: .15em; }
+.process-card h3 { max-width: 230px; margin: 11px 0 12px; font-family: Manrope, sans-serif; font-size: 1.45rem; line-height: 1.02; letter-spacing: -.06em; }
+.process-card p { max-width: 310px; margin: 0; color: var(--muted); font-size: .87rem; line-height: 1.68; }
+@media (max-width: 900px) { .process-grid { grid-template-columns: repeat(2, 1fr); }.process-card:nth-child(3) { grid-column: 1 / -1; margin-top: 0; } }
+@media (max-width: 680px) { .process-section { padding-top: 90px; }.process-grid { grid-template-columns: 1fr; }.process-card, .process-card:nth-child(2), .process-card:nth-child(3) { min-height: 245px; margin-top: 0; }.process-card-label { margin-top: 35px; } }
