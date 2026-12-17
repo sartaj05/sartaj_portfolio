@@ -56,6 +56,38 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'projectLightbox')
         self.assertContains(response, 'data-case-study-nav')
 
+    @override_settings(CONTENT_DB_ENABLED=False)
+    def test_flagship_decisions_render_without_the_content_database(self):
+        cases = {
+            'furnivo-furniture-operations-quotation-saas': 'worker restores that context',
+            'docflow-ai-approval-platform': 'the attachment is marked failed',
+        }
+        for slug, detail in cases.items():
+            with self.subTest(slug=slug):
+                response = self.client.get(f'/projects/{slug}/')
+                self.assertContains(response, 'id="engineering-decision"')
+                self.assertContains(response, 'href="#engineering-decision"')
+                self.assertContains(response, 'What I built')
+                self.assertContains(response, detail)
+
+    @override_settings(CONTENT_DB_ENABLED=True)
+    def test_managed_decision_overrides_only_the_fields_that_are_filled(self):
+        project = Project.objects.create(
+            title='Managed DocFlow',
+            slug='docflow-ai-approval-platform',
+            short_description='Managed case study',
+            technologies='Django, Celery',
+            decision_title='Managed decision title',
+            decision_contribution='I implemented the review queue.',
+        )
+
+        response = self.client.get(f'/projects/{project.slug}/')
+
+        self.assertContains(response, 'Managed decision title')
+        self.assertContains(response, 'I implemented the review queue.')
+        self.assertContains(response, 'the attachment is marked failed')
+        self.assertNotContains(response, 'I built the role-based Django approval and audit workflows')
+
     def test_project_screenshot_renders_lightbox_gallery_trigger(self):
         project = Project.objects.create(
             title='Gallery project',
@@ -76,6 +108,7 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'case-study-screenshot-grid')
         self.assertContains(response, 'projectLightbox')
         self.assertContains(response, 'https://example.com/gallery.png')
+        self.assertNotContains(response, 'id="engineering-decision"')
 
     def test_managed_project_overrides_matching_fallback_project(self):
         Project.objects.create(

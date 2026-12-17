@@ -36,14 +36,37 @@
                     <p>{{ project.outcomes }}</p>
                 </div>
             </section>
-            <section class="case-study-block" data-reveal><span class="section-number">01 / THE PROBLEM</span><h2>What needed to<br><em>work better.</em></h2><p>{{ project.problem }}</p></section>
-            <section class="case-study-block" data-reveal><span class="section-number">02 / THE ARCHITECTURE</span><h2>Boundaries that<br><em>keep change safe.</em></h2><p>{{ project.architecture }}</p><div class="architecture-diagram" aria-label="{{ project.title }} architecture diagram">{% for node in project.architecture_nodes %}<div class="architecture-node architecture-node-{{ node.node_type|default:'service' }}"><span class="architecture-node-type">{{ node.node_type|default:'service' }}</span><strong>{{ node.label }}</strong>{% if node.detail %}<small>{{ node.detail }}</small>{% endif %}</div>{% if not forloop.last %}<span class="architecture-connector" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>{% endif %}{% endfor %}</div></section>
+            <section class="case-study-block" id="case-study-section-1" data-reveal><span class="section-number">01 / THE PROBLEM</span><h2>What needed to<br><em>work better.</em></h2><p>{{ project.problem }}</p></section>
+            <section class="case-study-block" id="case-study-section-2" data-reveal><span class="section-number">02 / THE ARCHITECTURE</span><h2>Boundaries that<br><em>keep change safe.</em></h2><p>{{ project.architecture }}</p><div class="architecture-diagram" aria-label="{{ project.title }} architecture diagram">{% for node in project.architecture_nodes %}<div class="architecture-node architecture-node-{{ node.node_type|default:'service' }}"><span class="architecture-node-type">{{ node.node_type|default:'service' }}</span><strong>{{ node.label }}</strong>{% if node.detail %}<small>{{ node.detail }}</small>{% endif %}</div>{% if not forloop.last %}<span class="architecture-connector" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>{% endif %}{% endfor %}</div></section>
+            {% if decision.summary %}
+            <section class="case-study-decision surface" id="engineering-decision" aria-labelledby="engineering-decision-title" data-reveal>
+                {% if decision.title %}<span class="section-number">Engineering decision</span>{% endif %}
+                <h2 id="engineering-decision-title">{{ decision.title|default:"Engineering decision" }}</h2>
+                <p>{{ decision.summary }}</p>
+                {% if decision.tradeoff or decision.contribution %}
+                <div class="case-study-decision-details">
+                    {% if decision.tradeoff %}
+                    <div>
+                        <h3>Trade-off and failure handling</h3>
+                        <p>{{ decision.tradeoff }}</p>
+                    </div>
+                    {% endif %}
+                    {% if decision.contribution %}
+                    <div>
+                        <h3>What I built</h3>
+                        <p>{{ decision.contribution }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </section>
+            {% endif %}
             <section class="case-study-stack-block" data-reveal>
                 <div class="case-study-stack-heading"><span class="section-number">03 / TECHNOLOGY STACK</span><p>Each layer has a job. The stack stays readable because responsibilities stay explicit.</p></div>
                 <div class="case-study-stack-timeline" aria-label="{{ project.title }} technology stack timeline">{% for tech in project.tech_list %}<div class="case-study-stack-step"><span>{{ forloop.counter|stringformat:"02d" }}</span><i class="fa-solid fa-code" aria-hidden="true"></i><strong>{{ tech }}</strong></div>{% endfor %}</div>
             </section>
-            <section class="case-study-block" data-reveal><span class="section-number">03 / WHAT I BUILT</span><h2>From workflow<br><em>to working product.</em></h2><div class="case-study-feature-grid">{% for feature in project.features_list %}<article><span>0{{ forloop.counter }}</span><p>{{ feature }}</p></article>{% endfor %}</div></section>
-            <section class="case-study-block" data-reveal><span class="section-number">04 / PROJECT VISUALS</span><h2>Show the system<br><em>in context.</em></h2>{% if project.screenshots %}<div class="case-study-screenshot-grid">{% for screenshot in project.screenshots %}<figure><img src="{{ screenshot.image_url }}" alt="{{ screenshot.alt_text }}"><figcaption>{{ screenshot.caption }}</figcaption></figure>{% endfor %}</div>{% else %}<div class="case-study-media-empty"><span class="eyebrow">SCREENSHOT SLOTS READY</span><h3>Add real product screens here.</h3><p>No screenshots are stored for this project yet. Add public image URLs from the Django admin and they will appear on this case study without changing the template.</p>{% if project.github_link %}<a class="text-link" href="{{ project.github_link }}" target="_blank" rel="noreferrer">Open the source repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>{% endif %}</div>{% endif %}</section>
+            <section class="case-study-block" id="case-study-section-3" data-reveal><span class="section-number">03 / WHAT I BUILT</span><h2>From workflow<br><em>to working product.</em></h2><div class="case-study-feature-grid">{% for feature in project.features_list %}<article><span>0{{ forloop.counter }}</span><p>{{ feature }}</p></article>{% endfor %}</div></section>
+            <section class="case-study-block" id="case-study-section-4" data-reveal><span class="section-number">04 / PROJECT VISUALS</span><h2>Show the system<br><em>in context.</em></h2>{% if project.screenshots %}<div class="case-study-screenshot-grid">{% for screenshot in project.screenshots %}<figure><img src="{{ screenshot.image_url }}" alt="{{ screenshot.alt_text }}"><figcaption>{{ screenshot.caption }}</figcaption></figure>{% endfor %}</div>{% else %}<div class="case-study-media-empty"><span class="eyebrow">SCREENSHOT SLOTS READY</span><h3>Add real product screens here.</h3><p>No screenshots are stored for this project yet. Add public image URLs from the Django admin and they will appear on this case study without changing the template.</p>{% if project.github_link %}<a class="text-link" href="{{ project.github_link }}" target="_blank" rel="noreferrer">Open the source repository <i class="fa-solid fa-arrow-up-right-from-square"></i></a>{% endif %}</div>{% endif %}</section>
         </article>
         <aside class="case-study-aside" data-reveal>
             <div class="case-study-facts surface"><span class="section-number">BUILD NOTES</span><dl><div><dt>Role</dt><dd>{{ project.role }}</dd></div><div><dt>Stack</dt><dd><div class="tag-row">{% for tech in project.tech_list %}<span class="tag">{{ tech }}</span>{% endfor %}</div></dd></div><div><dt>Challenge</dt><dd>{{ project.challenges }}</dd></div><div><dt>Outcome</dt><dd>{{ project.outcomes }}</dd></div></dl></div>
@@ -51,6 +74,7 @@
                 <span class="case-study-nav-label">JUMP TO / BUILD LOG</span>
                 <a href="#case-study-section-1">01 / Challenge</a>
                 <a href="#case-study-section-2">02 / Architecture</a>
+                {% if decision.summary %}<a href="#engineering-decision">Engineering decision</a>{% endif %}
                 <a href="#case-study-section-3">03 / Build</a>
                 <a href="#case-study-section-4">04 / Visuals</a>
             </nav>

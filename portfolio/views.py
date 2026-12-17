@@ -515,14 +515,63 @@ def projects(request):
     })
 
 
+PROJECT_ENGINEERING_DECISIONS = {
+    'furnivo-furniture-operations-quotation-saas': {
+        'title': 'Carry workspace scope into payments and background jobs',
+        'summary': (
+            'I enforced workspace scope in the shared SQLAlchemy session so the Flask API applies '
+            'a consistent boundary to workspace-owned records. A background job stores its workspace '
+            'ID, and the worker restores that context when it runs. Payment callbacks verify the '
+            'provider signature and find the workspace from the matching payment record before '
+            'updating billing state.'
+        ),
+        'tradeoff': (
+            'A separate worker keeps long-running operations off the request path. Once work moves '
+            'outside a request, it can arrive more than once. I record provider event IDs so '
+            'already-processed webhooks can be skipped, and persist job status so failed work '
+            'can be retried.'
+        ),
+        'contribution': (
+            'I built the workspace access checks and query scoping, the Stripe and Razorpay '
+            'payment workflows, and the worker service for notifications and database backups.'
+        ),
+    },
+    'docflow-ai-approval-platform': {
+        'title': 'Separate AI analysis from the approval decision',
+        'summary': (
+            'I moved attachment processing to Celery so an upload can finish while the worker '
+            'extracts text and calls the FastAPI analysis service. The worker saves the summary, '
+            'extracted fields, and risk findings. Django uses that information alongside its '
+            'approval workflow and policies.'
+        ),
+        'tradeoff': (
+            'Keeping analysis asynchronous means its status can change after upload. Low-confidence '
+            'results go to human review. If processing fails, Celery requeues the attachment and '
+            'retries with increasing delays. Once retries run out, the attachment is marked failed '
+            'and keeps the error so the failure can be investigated and the analysis rerun.'
+        ),
+        'contribution': (
+            'I built the role-based Django approval and audit workflows, the Celery attachment '
+            'processing pipeline, and the FastAPI integration for extraction and risk analysis.'
+        ),
+    },
+}
+
+
 def project_detail(request, slug):
-    project = next((item for item in get_projects() if item.slug == slug), None)
+    projects = get_projects()
+    project = next((item for item in projects if item.slug == slug), None)
     if project is None:
         raise Http404('Project not found')
-    related_projects = [item for item in get_projects() if item.slug != slug][:3]
+    defaults = PROJECT_ENGINEERING_DECISIONS.get(slug, {})
+    decision = {
+        field: getattr(project, f'decision_{field}', '').strip() or defaults.get(field, '')
+        for field in ('title', 'summary', 'tradeoff', 'contribution')
+    }
     context = {
         'project': project,
-        'related_projects': related_projects,
+        'decision': decision,
+        'related_projects': [item for item in projects if item.slug != slug][:3],
         'current_year': _current_year(),
     }
     context.update(_project_seo(project))

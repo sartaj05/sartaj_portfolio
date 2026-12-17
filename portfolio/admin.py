@@ -30,6 +30,10 @@ class ProjectAdmin(admin.ModelAdmin):
     fieldsets = (
         ("Portfolio card", {"fields": ("title", "slug", "short_description", "technologies", "github_link", "live_link", "role", "is_featured", "published", "created_date")}),
         ("Case study", {"fields": ("problem", "architecture", "features", "challenges", "built", "result", "outcomes")}),
+        ("Engineering decision", {
+            "fields": ("decision_title", "decision_summary", "decision_tradeoff", "decision_contribution"),
+            "description": "The summary enables this section. Blank fields on the Furnivo and DocFlow case studies use the portfolio defaults.",
+        }),
     )
 
 
