@@ -521,8 +521,12 @@ def sitemap_xml(request):
     page_names = ['index', 'about', 'projects', 'experience', 'blog', 'contact']
     urls = [f'  <url><loc>{settings.SITE_URL}{reverse(name)}</loc></url>' for name in page_names]
     urls.extend(
+        f'  <url><loc>{settings.SITE_URL}{reverse("project_detail", args=[project.slug])}</loc></url>'
+        for project in get_projects()
+    )
+    urls.extend(
         f'  <url><loc>{settings.SITE_URL}{reverse("blog_detail", args=[post.slug])}</loc></url>'
-        for post in get_default_blog_posts()
+        for post in get_blog_posts()
     )
     content = '<?xml version="1.0" encoding="UTF-8"?>\n'
     content += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
