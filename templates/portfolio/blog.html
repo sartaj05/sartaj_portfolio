@@ -27,7 +27,7 @@
         </div>
         <div class="blog-grid blog-grid-page">
             {% for post in posts %}
-            <article class="blog-card" data-reveal>
+            <article class="blog-card" data-reveal data-motion-tilt>
                 <div class="blog-card-top"><span>{{ post.category }}</span><span>{{ post.read_time }}</span></div>
                 <span class="blog-card-index">0{{ forloop.counter }}</span>
                 <h2><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h2>

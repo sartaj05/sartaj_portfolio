@@ -16,7 +16,7 @@
         const seen = new WeakSet();
         const headings = new WeakMap();
         const revealElements = [...document.querySelectorAll('[data-reveal]')];
-        const pointerTargets = [...document.querySelectorAll('.tilt-card, .magnetic')];
+        const pointerTargets = [...document.querySelectorAll('.tilt-card, .magnetic, [data-motion-tilt]')];
         const stage = document.querySelector('.hero-stage');
         const timelines = [...document.querySelectorAll('.lab-timeline')];
         const cards = [...document.querySelectorAll('[data-project-tags]')];
@@ -164,6 +164,8 @@
             pointer = null;
             pointerTargets.forEach(element => {
                 element.style.removeProperty('transform');
+                element.style.removeProperty('--shine-x');
+                element.style.removeProperty('--shine-y');
                 element.classList.remove('motion-hover');
             });
             hovered = null;
@@ -198,6 +200,8 @@
             });
             const leave = () => {
                 element.style.removeProperty('transform');
+                element.style.removeProperty('--shine-x');
+                element.style.removeProperty('--shine-y');
                 element.classList.remove('motion-hover');
                 if (hovered?.element === element) hovered = null;
             };

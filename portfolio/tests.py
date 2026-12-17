@@ -29,6 +29,13 @@ class PortfolioPageTests(TestCase):
         self.assertEqual(html.count('data-cursor-rotate-card'), 1)
         self.assertContains(response, 'Portfolio terminal card responds to cursor movement')
 
+    def test_home_exposes_software_motion_surfaces(self):
+        response = self.client.get('/')
+        html = response.content.decode()
+
+        self.assertEqual(response.status_code, 200)
+        self.assertGreaterEqual(html.count('data-motion-tilt'), 4)
+
     def test_project_case_study_page_renders_architecture(self):
         response = self.client.get('/projects/furnivo-furniture-operations-quotation-saas/')
 

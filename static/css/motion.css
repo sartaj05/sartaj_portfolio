@@ -214,3 +214,78 @@ html { scroll-padding-top: 100px; }
 @media (hover: hover) and (pointer: fine) {
     .terminal-window[data-cursor-rotate-card]:hover { box-shadow: 16px 18px 0 rgba(16,42,67,.12), 0 34px 78px rgba(14,134,201,.3); }
 }
+
+/* Software-lab surfaces: a shared visual language for cards, diagrams, and notes. */
+[data-motion-tilt] { transform-style: preserve-3d; will-change: transform; }
+:is(.project-grid-lab .project-card, .blog-card, .process-card, .lab-skill-section .skill-group, .lab-timeline-item .surface, .case-study-feature-grid article, .case-study-facts, .lab-profile-card, .lab-experience, .architecture-node, .lab-form-card) {
+    background-image: linear-gradient(rgba(14, 134, 201, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(14, 134, 201, .035) 1px, transparent 1px);
+    background-size: 100% 24px, 24px 100%;
+    background-position: 0 0, 0 0;
+    transition: border-color 260ms ease, box-shadow 300ms ease, background-position 700ms var(--motion-ease);
+}
+:is(.project-grid-lab .project-card, .blog-card, .process-card, .lab-skill-section .skill-group, .lab-timeline-item .surface, .case-study-feature-grid article, .case-study-facts, .lab-profile-card, .lab-experience, .architecture-node, .lab-form-card):is(:hover, :focus-within) {
+    border-color: var(--blue);
+    background-position: 9px 12px, 12px 9px;
+    box-shadow: 6px 6px 0 rgba(16, 42, 67, .12), 0 18px 42px rgba(14, 134, 201, .13);
+}
+[data-motion-tilt].motion-hover { animation: softwareSurfaceScan 4.5s linear infinite; }
+.architecture-node { transition: border-color 260ms ease, box-shadow 300ms ease, background-position 700ms var(--motion-ease), transform 220ms var(--motion-ease); }
+.architecture-node:is(:hover, :focus-within) { border-color: var(--cyan); box-shadow: 0 12px 25px rgba(0, 0, 0, .2); }
+
+/* The hero terminal gets a restrained scanline and light sweep, like a live build log. */
+.terminal-window { isolation: isolate; }
+.terminal-window::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .1;
+    background: repeating-linear-gradient(0deg, transparent 0 7px, rgba(147, 233, 255, .25) 8px, transparent 9px);
+    background-size: 100% 18px;
+    animation: terminalScan 11s linear infinite;
+}
+.terminal-window::after {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -24%;
+    z-index: 1;
+    width: 15%;
+    height: 170%;
+    pointer-events: none;
+    opacity: .2;
+    background: linear-gradient(90deg, transparent, rgba(147, 233, 255, .62), transparent);
+    transform: rotate(18deg) translateX(-260%);
+    animation: terminalSweep 9s 1.4s ease-in-out infinite;
+}
+.terminal-topbar, .terminal-content { position: relative; z-index: 2; }
+.terminal-topbar b { display: inline-flex; align-items: center; gap: 5px; }
+.terminal-topbar b::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 rgba(200, 241, 105, .35); animation: terminalLive 1.8s ease-in-out infinite; }
+
+/* The progress rail and controls now feel like part of the same developer console. */
+.scroll-progress { height: 4px; background: rgba(16, 42, 67, .08); box-shadow: 0 1px 0 rgba(255, 255, 255, .8); }
+.scroll-progress span { position: relative; transition: width 140ms linear; background: linear-gradient(90deg, var(--blue), var(--cyan) 58%, var(--lime)); box-shadow: 0 0 12px rgba(14, 134, 201, .35); }
+.scroll-progress span::after { content: ''; position: absolute; top: -2px; right: -1px; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(200, 241, 105, .18); }
+.motion-toggle { border-color: var(--blue); box-shadow: 4px 4px 0 rgba(16, 42, 67, .12); }
+.motion-toggle:hover { color: var(--blue-deep); border-color: var(--ink); box-shadow: 2px 2px 0 var(--ink); transform: translate(2px, 2px); }
+.back-to-top { border-radius: 5px; box-shadow: 4px 4px 0 rgba(16, 42, 67, .18); }
+.back-to-top:hover { box-shadow: 2px 2px 0 var(--ink); }
+.btn:active, .nav-cta:active { transform: translate(2px, 2px) !important; box-shadow: none !important; }
+
+@keyframes softwareSurfaceScan { from { background-position: 0 0, 0 0; } to { background-position: 0 24px, 24px 0; } }
+@keyframes terminalScan { to { background-position: 0 100%; } }
+@keyframes terminalSweep { 0%, 24% { transform: rotate(18deg) translateX(-260%); } 54%, 100% { transform: rotate(18deg) translateX(900%); } }
+@keyframes terminalLive { 0%, 100% { box-shadow: 0 0 0 0 rgba(200, 241, 105, .35); } 50% { box-shadow: 0 0 0 5px rgba(200, 241, 105, 0); } }
+
+@media (hover: none), (pointer: coarse) {
+    [data-motion-tilt] { transform: none !important; will-change: auto; }
+    :is(.project-grid-lab .project-card, .blog-card, .process-card, .lab-skill-section .skill-group, .lab-timeline-item .surface, .case-study-feature-grid article, .case-study-facts, .lab-profile-card, .lab-experience, .architecture-node, .lab-form-card):is(:hover, :focus-within) {
+        background-position: 0 0, 0 0;
+        box-shadow: revert;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .terminal-window::before, .terminal-window::after, .terminal-topbar b::before, .scroll-progress span::after { animation: none !important; }
+}
