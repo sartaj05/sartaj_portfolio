@@ -5,6 +5,7 @@
     const root = document.documentElement;
     const systemMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const wideLayout = window.matchMedia('(min-width: 901px)');
     let userPaused = false;
     try { userPaused = localStorage.getItem('portfolio-motion') === 'paused'; } catch (_) { /* Storage may be blocked. */ }
     const allowed = () => !systemMotion.matches && !userPaused;
@@ -13,13 +14,16 @@
     document.addEventListener('DOMContentLoaded', () => {
         const toggle = document.getElementById('motionToggle');
         const activeAnimations = new Set();
-        const seen = new WeakSet();
-        const revealElements = [...document.querySelectorAll('[data-reveal]')];
+        const entered = new WeakSet();
+        const revealElements = new Set(document.querySelectorAll(
+            '[data-reveal], .architecture-diagram, .project-grid-lab .project-card, .blog-related-section .blog-card, .site-footer'
+        ));
         const wordElements = new Set(
             [...document.querySelectorAll('#main-content :is(h1, h2, h3, h4, p, .page-index-card > strong), .site-footer .footer-copy')]
                 .filter(element => !element.closest('form, [aria-live], .terminal-window, .blog-article > p:first-of-type'))
         );
         const pointerSelector = '.tilt-card, .magnetic, [data-motion-tilt]';
+        const heroCopy = document.querySelector('main h1')?.closest('[data-reveal]');
         const stage = document.querySelector('.hero-stage');
         const terminal = stage?.querySelector('[data-cursor-rotate-card]');
         const replay = terminal?.querySelector('[data-terminal-replay]');
@@ -28,15 +32,15 @@
         const filterCardSelector = '[data-project-tags], [data-blog-card]';
         const cards = new Set(document.querySelectorAll(filterCardSelector));
         const visibleCards = () => [...cards].filter(card => !card.hidden && card.style.display !== 'none');
-        const motionSurfaces = [...document.querySelectorAll('.hero-stage, .page-index-card, .project-card, .signal-strip, .lab-timeline, .lab-experience, .profile-card, .contact-terminal-card'), ...diagrams];
+        const motionSurfaces = new Set([...document.querySelectorAll('.hero-stage, .page-index-card, .project-card, .signal-strip, .lab-timeline, .lab-experience, .profile-card, .contact-terminal-card'), ...diagrams]);
         const ease = 'cubic-bezier(.16, 1, .3, 1)';
         let scrollFrame = 0;
         let pointerFrame = 0;
         let pointer = null;
         let hovered = null;
         let beforeFilter = new Map();
-        let revealObserver;
         let terminalSequence = [];
+        let terminalBooted = false;
 
         // All content is visible without JS. Animations temporarily replace that resting state.
         const animate = (element, frames, options = {}) => {
@@ -56,8 +60,29 @@
             { opacity: 1, translate: '0 0' }
         ], { delay, duration });
 
-        const playTerminal = (isEntrance = false) => {
+        const arrive = (element, { origin = 'bottom', delay = 100, distance = 30, duration = 1350, scale = .96 } = {}) => {
+            if (!element || element.matches(':focus-within')) return;
+            const offsets = {
+                top: `0 -${distance}px`,
+                bottom: `0 ${distance}px`,
+                left: `-${distance}px 0`,
+                right: `${distance}px 0`
+            };
+            const direction = !wideLayout.matches && (origin === 'left' || origin === 'right') ? 'bottom' : origin;
+            const animation = animate(element, [
+                { opacity: 0, translate: offsets[direction], scale },
+                { opacity: 1, translate: '0 0', scale: 1 }
+            ], { delay, duration, easing: 'cubic-bezier(.2, .68, .28, 1)' });
+            if (!animation) return;
+            const showOnFocus = () => animation.cancel();
+            const detach = () => element.removeEventListener('focusin', showOnFocus);
+            element.addEventListener('focusin', showOnFocus, { once: true });
+            animation.finished.then(detach, detach);
+        };
+
+        const playTerminal = () => {
             if (!terminal || !allowed() || document.hidden) return;
+            terminalBooted = true;
             terminalSequence.forEach(animation => animation?.cancel());
             terminalSequence = [
                 animate(terminal.querySelector('.terminal-boot-sweep'), [
@@ -72,11 +97,6 @@
                     { scale: '1 1' }
                 ], { duration: 700, delay: 380 })
             ];
-            // The reveal uses individual transforms so it can run alongside pointer tilt.
-            if (isEntrance) terminalSequence.push(animate(terminal, [
-                { opacity: 0, translate: '0 22px', scale: .965 },
-                { opacity: 1, translate: '0 0', scale: 1 }
-            ], { duration: 620 }));
         };
         replay?.addEventListener('click', () => playTerminal());
 
@@ -135,33 +155,34 @@
         };
 
         const reveal = (element) => {
-            if (seen.has(element)) return;
-            seen.add(element);
             element.classList.add('is-visible');
+            if (element === heroCopy) {
+                arrive(element, { origin: 'top', distance: 52, duration: 1620, scale: 1 });
+                return;
+            }
             if (element === stage) {
-                enter(stage.querySelector('.stage-grid-label'), 120, '0 8px', 450);
-                playTerminal(true);
+                arrive(stage.querySelector('.stage-grid-label'), { origin: 'top', distance: 16 });
+                arrive(terminal, { origin: 'top', delay: 180, distance: 46, duration: 1550, scale: .98 });
+                if (!terminalBooted) playTerminal();
                 return;
             }
             if (element.classList.contains('architecture-diagram')) {
                 [...element.children].forEach((item, index) => {
-                    enter(item, Math.min(index * 65, 520), '0 14px', 510);
+                    arrive(item, { delay: Math.min(index * 55, 420), distance: 18, duration: 950 });
                 });
                 return;
             }
             if (element.classList.contains('case-study-overview')) {
-                [...element.children].forEach((item, index) => enter(item, index * 105, '0 25px', 650));
+                [...element.children].forEach((item, index) => arrive(item, { delay: index * 100 }));
                 return;
             }
-            const title = element.querySelector('h1, .section-heading-lab h2, .cta-lab h2');
-            if (title) {
-                const children = element.classList.contains('hero-copy') ? element.children : element.querySelectorAll('p, .section-number, .text-link, .btn');
-                [...children].filter(child => !wordElements.has(child)).forEach((child, i) => enter(child, 90 + Math.min(i * 85, 400)));
-            } else {
-                const siblings = [...element.parentElement.children].filter(child => child.hasAttribute('data-reveal'));
-                const delay = Math.min(Math.max(0, siblings.indexOf(element)) * 80, 240);
-                enter(element, delay, element.classList.contains('timeline-item') ? '28px 0' : '0 28px');
-            }
+            const siblings = [...element.parentElement.children].filter(child => revealElements.has(child));
+            const delay = 70 + Math.min(Math.max(0, siblings.indexOf(element)) * 85, 240);
+            let origin = 'bottom';
+            if (element.matches('.lab-profile-card, .contact-terminal-card, .lab-timeline-item')) origin = 'left';
+            if (element.matches('.lab-copy, .lab-form-card')) origin = 'right';
+            if (element.matches('.section-heading, .page-index-card')) origin = 'top';
+            arrive(element, { origin, delay });
             element.querySelectorAll('[data-width]').forEach((meter, index) => {
                 meter.style.width = meter.dataset.width;
                 animate(meter, [{ scale: '0 1' }, { scale: '1 1' }], { duration: 1100, delay: index * 65 });
@@ -169,19 +190,31 @@
         };
 
         if ('IntersectionObserver' in window) {
-            revealObserver = new IntersectionObserver(entries => {
+            const revealObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    const { target, isIntersecting } = entry;
+                    if (!isIntersecting || entered.has(target)) return;
+                    entered.add(target);
+                    reveal(target);
+                });
+            }, { rootMargin: '0px 0px -40px 0px' });
+            revealElements.forEach(element => revealObserver.observe(element));
+            const wordObserver = new IntersectionObserver(entries => {
                 entries.forEach(entry => {
                     if (!entry.isIntersecting) return;
-                    if (wordElements.has(entry.target)) revealWords(entry.target);
-                    else reveal(entry.target);
-                    revealObserver.unobserve(entry.target);
+                    revealWords(entry.target);
+                    wordObserver.unobserve(entry.target);
                 });
-            }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
-            [...revealElements, ...diagrams, ...wordElements].forEach(element => revealObserver.observe(element));
+            }, { rootMargin: '0px 0px -24px 0px' });
+            wordElements.forEach(element => wordObserver.observe(element));
             const surfaceObserver = new IntersectionObserver(entries => {
-                entries.forEach(entry => entry.target.classList.toggle('motion-in-view', entry.isIntersecting));
-            }, { rootMargin: '80px' });
-            motionSurfaces.forEach(element => surfaceObserver.observe(element));
+                entries.forEach(({ target, isIntersecting }) => {
+                    if (motionSurfaces.has(target)) target.classList.toggle('motion-in-view', isIntersecting);
+                    // Reset only after leaving the wider area so the animation itself cannot reset its entry.
+                    if (!isIntersecting) entered.delete(target);
+                });
+            }, { rootMargin: '100px' });
+            new Set([...motionSurfaces, ...revealElements]).forEach(element => surfaceObserver.observe(element));
         } else {
             revealElements.forEach(element => {
                 element.classList.add('is-visible');
@@ -288,12 +321,15 @@
         document.addEventListener('portfolio:filter-end', () => {
             visibleCards().forEach((card, i) => {
                 card.classList.add('is-visible');
-                seen.add(card);
-                revealObserver?.unobserve(card);
+                const rect = card.getBoundingClientRect();
+                if (rect.bottom <= 0 || rect.top >= window.innerHeight) {
+                    entered.delete(card);
+                    return;
+                }
+                entered.add(card);
                 if (!allowed() || document.hidden) return;
                 const previous = beforeFilter.get(card);
                 if (previous) {
-                    const rect = card.getBoundingClientRect();
                     const x = previous.left - rect.left;
                     const y = previous.top - rect.top;
                     if (Math.abs(x) + Math.abs(y) >= 1) {
