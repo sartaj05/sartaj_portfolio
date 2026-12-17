@@ -46,7 +46,7 @@ Set `CONTENT_DB_ENABLED=False` to force fallback mode. `CONTENT_DB_PATH` can poi
 
 ## Contact email setup
 
-For Gmail, enable 2-Step Verification and create a Google App Password. Do not use your normal Gmail password. Set these environment variables in your local `.env` file or in Render:
+For local development or a host that allows SMTP, enable Gmail 2-Step Verification and create a Google App Password. Do not use your normal Gmail password. Set these environment variables in your local `.env` file or in the host dashboard:
 
 ```text
 EMAIL_HOST_USER=your-gmail-address@gmail.com
@@ -58,7 +58,7 @@ PLAUSIBLE_DOMAIN=your-domain.example
 SITE_LASTMOD=2026-12-17
 ```
 
-If SMTP variables are missing, the form intentionally reports that email delivery is not configured instead of claiming the message was sent.
+If SMTP variables are missing, the form intentionally reports that email delivery is not configured instead of claiming the message was sent. Render Free blocks outbound SMTP on port 587, so the contact form cannot send through Gmail on that plan. Visitors can still use the direct email link on the Contact page.
 
 `PLAUSIBLE_DOMAIN` is optional. Leave it blank to keep analytics disabled. If enabled, create the site in Plausible and use the exact public hostname, without `https://`.
 
@@ -68,8 +68,7 @@ If SMTP variables are missing, the form intentionally reports that email deliver
 
 1. Push this repository to GitHub.
 2. In Render, choose **New → Blueprint** and select the repository.
-3. The included `render.yaml` creates one free web service and no database.
-4. Add `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD` as secret environment variables in the Render dashboard.
-5. Deploy. Render runs `build.sh`, collects static files, and starts Gunicorn.
+3. The included `render.yaml` creates one Free web service, disables database-managed content, and uses the code-backed portfolio content.
+4. Deploy the Blueprint. Render runs `build.sh`, collects static files, and starts Gunicorn.
 
 The free Render service may sleep after inactivity, but it is enough for a portfolio site. A custom domain is optional and is usually paid separately by the domain provider.

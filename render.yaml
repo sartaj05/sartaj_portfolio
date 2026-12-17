@@ -2,6 +2,7 @@ services:
   - type: web
     name: sartaj-portfolio
     runtime: python
+    plan: free
     buildCommand: "./build.sh"
     startCommand: "gunicorn sartaj_portfolio.wsgi:application --bind 0.0.0.0:$PORT"
     envVars:
@@ -10,15 +11,14 @@ services:
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DEBUG
-        value: False
+        value: "False"
       - key: ENV
         value: production
       - key: CONTACT_RECIPIENT
         value: sartaj.ahamad0502@gmail.com
+      - key: SITE_URL
+        value: https://sartaj-portfolio.onrender.com
       - key: PLAUSIBLE_DOMAIN
-        sync: false
-      # Add these in the Render dashboard using a Gmail app password.
-      - key: EMAIL_HOST_USER
-        sync: false
-      - key: EMAIL_HOST_PASSWORD
-        sync: false
+        value: ""
+      - key: CONTENT_DB_ENABLED
+        value: "False"
