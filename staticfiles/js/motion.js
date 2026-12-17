@@ -14,13 +14,21 @@
         const toggle = document.getElementById('motionToggle');
         const activeAnimations = new Set();
         const seen = new WeakSet();
-        const headings = new WeakMap();
         const revealElements = [...document.querySelectorAll('[data-reveal]')];
-        const pointerTargets = [...document.querySelectorAll('.tilt-card, .magnetic')];
+        const wordElements = new Set(
+            [...document.querySelectorAll('#main-content :is(h1, h2, h3, h4, p, .page-index-card > strong), .site-footer .footer-copy')]
+                .filter(element => !element.closest('form, [aria-live], .terminal-window, .blog-article > p:first-of-type'))
+        );
+        const pointerSelector = '.tilt-card, .magnetic, [data-motion-tilt]';
         const stage = document.querySelector('.hero-stage');
+        const terminal = stage?.querySelector('[data-cursor-rotate-card]');
+        const replay = terminal?.querySelector('[data-terminal-replay]');
+        const diagrams = [...document.querySelectorAll('.architecture-diagram')];
         const timelines = [...document.querySelectorAll('.lab-timeline')];
-        const cards = [...document.querySelectorAll('[data-project-tags]')];
-        const motionSurfaces = [...document.querySelectorAll('.hero-stage, .page-index-card, .project-card, .signal-strip, .lab-timeline, .lab-experience, .profile-card, .contact-terminal-card')];
+        const filterCardSelector = '[data-project-tags], [data-blog-card]';
+        const cards = new Set(document.querySelectorAll(filterCardSelector));
+        const visibleCards = () => [...cards].filter(card => !card.hidden && card.style.display !== 'none');
+        const motionSurfaces = [...document.querySelectorAll('.hero-stage, .page-index-card, .project-card, .signal-strip, .lab-timeline, .lab-experience, .profile-card, .contact-terminal-card'), ...diagrams];
         const ease = 'cubic-bezier(.16, 1, .3, 1)';
         let scrollFrame = 0;
         let pointerFrame = 0;
@@ -28,6 +36,7 @@
         let hovered = null;
         let beforeFilter = new Map();
         let revealObserver;
+        let terminalSequence = [];
 
         // All content is visible without JS. Animations temporarily replace that resting state.
         const animate = (element, frames, options = {}) => {
@@ -42,63 +51,116 @@
             return animation;
         };
 
-        const enter = (element, delay = 0, distance = '0 24px') => animate(element, [
+        const enter = (element, delay = 0, distance = '0 24px', duration = 800) => animate(element, [
             { opacity: 0, translate: distance },
             { opacity: 1, translate: '0 0' }
-        ], { delay });
+        ], { delay, duration });
 
-        // Keep the original heading for assistive technology; the visual copy is decorative.
-        document.querySelectorAll('h1, .section-heading-lab h2, .cta-lab h2').forEach(heading => {
-            const visual = document.createElement('span');
-            visual.className = 'motion-heading-visual';
-            visual.setAttribute('aria-hidden', 'true');
-            [...heading.childNodes].forEach(node => visual.appendChild(node.cloneNode(true)));
-            const walker = document.createTreeWalker(visual, NodeFilter.SHOW_TEXT);
-            const textNodes = [];
-            while (walker.nextNode()) textNodes.push(walker.currentNode);
+        const playTerminal = (isEntrance = false) => {
+            if (!terminal || !allowed() || document.hidden) return;
+            terminalSequence.forEach(animation => animation?.cancel());
+            terminalSequence = [
+                animate(terminal.querySelector('.terminal-boot-sweep'), [
+                    { opacity: 0, transform: 'translateY(-100%)' },
+                    { opacity: .9, offset: .32 },
+                    { opacity: 0, transform: 'translateY(450%)' }
+                ], { duration: 950, easing: 'ease-in-out' }),
+                ...[...terminal.querySelectorAll('.terminal-command, .terminal-output, .stack-node, .terminal-footer')]
+                    .map((line, index) => enter(line, 80 + index * 92, '0 9px', 400)),
+                animate(terminal.querySelector('.terminal-progress span'), [
+                    { scale: '0 1' },
+                    { scale: '1 1' }
+                ], { duration: 700, delay: 380 })
+            ];
+            // The reveal uses individual transforms so it can run alongside pointer tilt.
+            if (isEntrance) terminalSequence.push(animate(terminal, [
+                { opacity: 0, translate: '0 22px', scale: .965 },
+                { opacity: 1, translate: '0 0', scale: 1 }
+            ], { duration: 620 }));
+        };
+        replay?.addEventListener('click', () => playTerminal());
+
+        // Wrap text in place so links, emphasis, and accessible names keep their original DOM.
+        const revealWords = element => {
+            if (!allowed() || document.hidden || typeof element.animate !== 'function' || element.matches(':focus-within')) return;
+            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+            const runs = [];
+            let wordCount = 0;
+            while (walker.nextNode()) {
+                const source = walker.currentNode;
+                if (!source.textContent.trim() || source.parentElement?.closest('[aria-hidden="true"], code, svg')) continue;
+                const parts = source.textContent.split(/(\s+)/);
+                wordCount += parts.filter(part => part.trim()).length;
+                if (wordCount > 90) {
+                    enter(element, 0, '0 7px', 420);
+                    return;
+                }
+                runs.push({ source, parts, inserted: [] });
+            }
+            if (!wordCount) return;
+
             const words = [];
-            textNodes.forEach(node => {
+            runs.forEach(({ source, parts, inserted }) => {
                 const fragment = document.createDocumentFragment();
-                node.textContent.split(/(\s+)/).forEach(part => {
-                    if (!part.trim()) { fragment.appendChild(document.createTextNode(part)); return; }
-                    const mask = document.createElement('span');
-                    const word = document.createElement('span');
-                    mask.className = 'motion-word-mask';
-                    word.className = 'motion-word';
-                    word.textContent = part;
-                    mask.appendChild(word);
-                    fragment.appendChild(mask);
-                    words.push(word);
+                parts.forEach(part => {
+                    if (!part) return;
+                    const node = part.trim() ? document.createElement('span') : document.createTextNode(part);
+                    if (node.nodeType === Node.ELEMENT_NODE) {
+                        node.className = 'motion-word';
+                        node.textContent = part;
+                        words.push(node);
+                    }
+                    inserted.push(node);
+                    fragment.appendChild(node);
                 });
-                node.replaceWith(fragment);
+                source.replaceWith(fragment);
             });
-            const readable = document.createElement('span');
-            readable.className = 'motion-sr-only';
-            while (heading.firstChild) readable.appendChild(heading.firstChild);
-            heading.append(readable, visual);
-            headings.set(heading, words);
-        });
+
+            const headline = element.matches('h1, .section-heading h2, .cta-lab h2');
+            const stagger = Math.min(headline ? 65 : 24, (headline ? 430 : 275) / Math.max(words.length - 1, 1));
+            const animations = words.map((word, index) => animate(word, [
+                { opacity: 0, translate: headline ? '0 .62em' : '0 .28em', rotate: headline ? '-3deg' : '0deg' },
+                { opacity: 1, translate: '0 0', rotate: '0deg' }
+            ], { duration: headline ? 680 : 410, delay: index * stagger })).filter(Boolean);
+
+            const finishOnFocus = () => animations.forEach(animation => animation.cancel());
+            element.addEventListener('focusin', finishOnFocus, { once: true });
+            Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+                element.removeEventListener('focusin', finishOnFocus);
+                runs.forEach(({ source, inserted: [first, ...rest] }) => {
+                    first.replaceWith(source);
+                    rest.forEach(node => node.remove());
+                });
+            });
+        };
 
         const reveal = (element) => {
             if (seen.has(element)) return;
             seen.add(element);
             element.classList.add('is-visible');
+            if (element === stage) {
+                enter(stage.querySelector('.stage-grid-label'), 120, '0 8px', 450);
+                playTerminal(true);
+                return;
+            }
+            if (element.classList.contains('architecture-diagram')) {
+                [...element.children].forEach((item, index) => {
+                    enter(item, Math.min(index * 65, 520), '0 14px', 510);
+                });
+                return;
+            }
+            if (element.classList.contains('case-study-overview')) {
+                [...element.children].forEach((item, index) => enter(item, index * 105, '0 25px', 650));
+                return;
+            }
             const title = element.querySelector('h1, .section-heading-lab h2, .cta-lab h2');
-            if (title && headings.has(title)) {
-                headings.get(title).forEach((word, index) => animate(word, [
-                    { translate: '0 115%', rotate: '4deg', opacity: 0 },
-                    { translate: '0 0', rotate: '0deg', opacity: 1 }
-                ], { duration: 950, delay: Math.min(index * 65, 520) }));
+            if (title) {
                 const children = element.classList.contains('hero-copy') ? element.children : element.querySelectorAll('p, .section-number, .text-link, .btn');
-                [...children].filter(child => child !== title).forEach((child, i) => enter(child, 90 + Math.min(i * 85, 400)));
+                [...children].filter(child => !wordElements.has(child)).forEach((child, i) => enter(child, 90 + Math.min(i * 85, 400)));
             } else {
                 const siblings = [...element.parentElement.children].filter(child => child.hasAttribute('data-reveal'));
                 const delay = Math.min(Math.max(0, siblings.indexOf(element)) * 80, 240);
                 enter(element, delay, element.classList.contains('timeline-item') ? '28px 0' : '0 28px');
-            }
-            if (element.classList.contains('hero-stage')) {
-                element.querySelectorAll('.terminal-content > *, .stack-node').forEach((line, i) => enter(line, 280 + i * 90, '0 12px'));
-                element.querySelectorAll('.orbit-label').forEach((label, i) => enter(label, 850 + i * 100));
             }
             element.querySelectorAll('[data-width]').forEach((meter, index) => {
                 meter.style.width = meter.dataset.width;
@@ -110,11 +172,12 @@
             revealObserver = new IntersectionObserver(entries => {
                 entries.forEach(entry => {
                     if (!entry.isIntersecting) return;
-                    reveal(entry.target);
+                    if (wordElements.has(entry.target)) revealWords(entry.target);
+                    else reveal(entry.target);
                     revealObserver.unobserve(entry.target);
                 });
             }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
-            revealElements.forEach(element => revealObserver.observe(element));
+            [...revealElements, ...diagrams, ...wordElements].forEach(element => revealObserver.observe(element));
             const surfaceObserver = new IntersectionObserver(entries => {
                 entries.forEach(entry => entry.target.classList.toggle('motion-in-view', entry.isIntersecting));
             }, { rootMargin: '80px' });
@@ -158,15 +221,20 @@
         window.addEventListener('resize', scheduleScroll, { passive: true });
         scheduleScroll();
 
+        const clearHover = () => {
+            if (!hovered) return;
+            const { element } = hovered;
+            element.style.removeProperty('transform');
+            element.style.removeProperty('--shine-x');
+            element.style.removeProperty('--shine-y');
+            element.classList.remove('motion-hover');
+            hovered = null;
+        };
         const resetPointer = () => {
             if (pointerFrame) cancelAnimationFrame(pointerFrame);
             pointerFrame = 0;
             pointer = null;
-            pointerTargets.forEach(element => {
-                element.style.removeProperty('transform');
-                element.classList.remove('motion-hover');
-            });
-            hovered = null;
+            clearHover();
         };
         const paintPointer = () => {
             pointerFrame = 0;
@@ -181,58 +249,71 @@
             element.style.setProperty('--shine-y', `${(y + .5) * 100}%`);
             element.style.transform = element.classList.contains('magnetic')
                 ? `translate(${x * 10}px, ${y * 8}px)`
-                : element.classList.contains('terminal-window')
-                    ? `perspective(1100px) rotateX(${y * -2}deg) rotateY(${x * 3}deg) translateY(-2px)`
+                : element === terminal
+                    ? `perspective(950px) rotateX(${y * -20}deg) rotateY(${x * 30}deg) rotateZ(1deg) translateY(-6px)`
                     : `perspective(1100px) rotateX(${y * -7}deg) rotateY(${x * 9}deg) translateY(-4px)`;
         };
         window.addEventListener('pointermove', event => {
             if (!allowed() || !finePointer.matches || event.pointerType === 'touch') return;
+            const target = event.target instanceof Element ? event.target.closest(pointerSelector) : null;
+            const element = target?.disabled ? null : target;
+            if (element !== (hovered?.element ?? null)) {
+                clearHover();
+                if (element) {
+                    hovered = { element, rect: element.getBoundingClientRect() };
+                    element.classList.add('motion-hover');
+                }
+            }
             pointer = { x: event.clientX, y: event.clientY };
             if (!pointerFrame) pointerFrame = requestAnimationFrame(paintPointer);
         }, { passive: true });
-        pointerTargets.forEach(element => {
-            element.addEventListener('pointerenter', event => {
-                if (!allowed() || !finePointer.matches || event.pointerType === 'touch' || element.disabled) return;
-                hovered = { element, rect: element.getBoundingClientRect() };
-                element.classList.add('motion-hover');
-            });
-            const leave = () => {
-                element.style.removeProperty('transform');
-                element.classList.remove('motion-hover');
-                if (hovered?.element === element) hovered = null;
-            };
-            element.addEventListener('pointerleave', leave);
-            element.addEventListener('pointercancel', leave);
-        });
+        root.addEventListener('pointerleave', resetPointer);
+        window.addEventListener('pointercancel', resetPointer);
         window.addEventListener('scroll', resetPointer, { passive: true });
+        window.addEventListener('resize', resetPointer, { passive: true });
         window.addEventListener('blur', resetPointer);
         finePointer.addEventListener('change', resetPointer);
 
         // FLIP: preserve the old positions, then animate the new grid arrangement.
         document.addEventListener('portfolio:filter-start', () => {
-            activeAnimations.forEach(animation => animation.cancel());
             resetPointer();
-            beforeFilter = new Map(cards.filter(card => card.style.display !== 'none').map(card => [card, card.getBoundingClientRect()]));
+            beforeFilter = allowed() && !document.hidden
+                ? new Map(visibleCards().map(card => [card, card.getBoundingClientRect()]))
+                : new Map();
+            activeAnimations.forEach(animation => {
+                const target = animation.effect?.target;
+                if (cards.has(target) || target?.closest(filterCardSelector)) animation.cancel();
+            });
         });
         document.addEventListener('portfolio:filter-end', () => {
-            cards.filter(card => card.style.display !== 'none').forEach((card, i) => {
+            visibleCards().forEach((card, i) => {
                 card.classList.add('is-visible');
                 seen.add(card);
                 revealObserver?.unobserve(card);
+                if (!allowed() || document.hidden) return;
                 const previous = beforeFilter.get(card);
                 if (previous) {
                     const rect = card.getBoundingClientRect();
-                    animate(card, [{ translate: `${previous.left - rect.left}px ${previous.top - rect.top}px` }, { translate: '0 0' }], { duration: 550 });
+                    const x = previous.left - rect.left;
+                    const y = previous.top - rect.top;
+                    if (Math.abs(x) + Math.abs(y) >= 1) {
+                        animate(card, [{ translate: `${x}px ${y}px` }, { translate: '0 0' }], { duration: 550 });
+                    }
                 } else {
                     enter(card, Math.min(i * 40, 160), '0 18px');
                 }
             });
+            beforeFilter.clear();
             scheduleScroll();
         });
 
         const syncMotion = () => {
             root.dataset.motion = allowed() ? 'full' : 'reduced';
             resetPointer();
+            if (replay) {
+                replay.hidden = typeof terminal.animate !== 'function';
+                replay.disabled = !allowed();
+            }
             if (!allowed()) {
                 activeAnimations.forEach(animation => animation.cancel());
                 revealElements.forEach(element => {

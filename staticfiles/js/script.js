@@ -4,6 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const backToTop = document.getElementById('backToTop');
     const menuToggle = document.querySelector('.menu-toggle');
     const siteNav = document.getElementById('siteNav');
+    const blogArticle = document.getElementById('blogArticle');
+    const blogReadingProgress = document.querySelector('[data-blog-reading-progress] span');
+    const blogReadingLabel = document.querySelector('[data-blog-reading-label]');
 
     const updateScrollUI = () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -11,6 +14,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (progress) progress.style.width = `${percent}%`;
         if (header) header.classList.toggle('scrolled', window.scrollY > 24);
         if (backToTop) backToTop.classList.toggle('visible', window.scrollY > 450);
+        if (blogArticle && blogReadingProgress) {
+            const articleRect = blogArticle.getBoundingClientRect();
+            const start = articleRect.top + window.scrollY - window.innerHeight * .2;
+            const end = articleRect.bottom + window.scrollY - window.innerHeight * .65;
+            const readingPercent = end > start ? Math.max(0, Math.min(1, (window.scrollY - start) / (end - start))) : 0;
+            blogReadingProgress.style.width = `${readingPercent * 100}%`;
+            if (blogReadingLabel) blogReadingLabel.textContent = `READING / ${String(Math.round(readingPercent * 100)).padStart(2, '0')}%`;
+        }
     };
     window.addEventListener('scroll', updateScrollUI, { passive: true });
     updateScrollUI();
@@ -28,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, { passive: true });
     }
+
     const scrollBehavior = () => document.documentElement.dataset.motion === 'full' ? 'smooth' : 'auto';
     if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
 
@@ -66,6 +78,44 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
     filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item.classList.contains('active'))));
 
+    const blogCards = [...document.querySelectorAll('[data-blog-card]')];
+    const blogSearch = document.querySelector('[data-blog-search]');
+    const blogFilterButtons = [...document.querySelectorAll('[data-blog-filter]')];
+    const blogResults = document.querySelector('[data-blog-results]');
+    const blogEmpty = document.querySelector('[data-blog-empty]');
+    let activeBlogCategory = 'all';
+    const normalizeBlogText = value => (value || '').toLowerCase().trim();
+    const filterBlogCards = () => {
+        if (!blogCards.length) return;
+        const query = normalizeBlogText(blogSearch?.value);
+        const matches = blogCards.filter(card => {
+            const category = normalizeBlogText(card.dataset.blogCategory);
+            const content = normalizeBlogText(card.textContent);
+            const matchesCategory = activeBlogCategory === 'all' || category === activeBlogCategory;
+            return matchesCategory && content.includes(query);
+        });
+        const visible = matches.length;
+        const matchingCards = new Set(matches);
+        if (blogCards.some(card => card.hidden === matchingCards.has(card))) {
+            document.dispatchEvent(new CustomEvent('portfolio:filter-start'));
+            blogCards.forEach(card => { card.hidden = !matchingCards.has(card); });
+            document.dispatchEvent(new CustomEvent('portfolio:filter-end'));
+        }
+        if (blogResults) blogResults.textContent = `Showing ${visible} of ${blogCards.length} notes`;
+        if (blogEmpty) blogEmpty.hidden = visible !== 0;
+    };
+    blogFilterButtons.forEach(button => button.addEventListener('click', () => {
+        activeBlogCategory = normalizeBlogText(button.dataset.blogFilter);
+        blogFilterButtons.forEach(item => {
+            const active = item === button;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-pressed', String(active));
+        });
+        filterBlogCards();
+    }));
+    blogSearch?.addEventListener('input', filterBlogCards);
+    filterBlogCards();
+
     // Optional Plausible custom event: see which project links attract clicks.
     document.querySelectorAll('.project-links a').forEach(link => link.addEventListener('click', () => {
         if (typeof window.plausible !== 'function') return;
@@ -98,6 +148,61 @@ document.addEventListener('DOMContentLoaded', () => {
                 button.disabled = false;
                 button.innerHTML = original;
             }
+        });
+    }
+
+    const caseSections = [...document.querySelectorAll('.case-study-main .case-study-block')];
+    const caseNavLinks = [...document.querySelectorAll('[data-case-study-nav] a')];
+    caseSections.forEach((section, index) => { section.id = `case-study-section-${index + 1}`; });
+    if (caseSections.length && caseNavLinks.length && 'IntersectionObserver' in window) {
+        const caseSectionObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                caseNavLinks.forEach(link => link.classList.toggle('is-current', link.getAttribute('href') === `#${entry.target.id}`));
+            });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        caseSections.forEach(section => caseSectionObserver.observe(section));
+    }
+
+    const lightbox = document.getElementById('projectLightbox');
+    const lightboxImage = document.getElementById('projectLightboxImage');
+    const lightboxCaption = document.getElementById('projectLightboxCaption');
+    const lightboxPanel = lightbox?.querySelector('.project-lightbox-panel');
+    const lightboxFigures = [...document.querySelectorAll('.case-study-screenshot-grid figure')];
+    if (lightbox && lightboxImage && lightboxCaption && lightboxFigures.length) {
+        let previousFocus = null;
+        const closeLightbox = () => {
+            lightbox.hidden = true;
+            document.body.classList.remove('project-lightbox-open');
+            lightboxImage.removeAttribute('src');
+            previousFocus?.focus();
+        };
+        const openLightbox = figure => {
+            const image = figure.querySelector('img');
+            if (!image) return;
+            previousFocus = figure;
+            lightboxImage.src = image.currentSrc || image.src;
+            lightboxImage.alt = image.alt;
+            lightboxCaption.textContent = figure.querySelector('figcaption')?.textContent?.trim() || image.alt;
+            lightbox.hidden = false;
+            document.body.classList.add('project-lightbox-open');
+            lightboxPanel?.focus();
+        };
+        lightboxFigures.forEach(figure => {
+            const image = figure.querySelector('img');
+            figure.tabIndex = 0;
+            figure.setAttribute('role', 'button');
+            figure.setAttribute('aria-label', `Open ${image?.alt || 'project screenshot'} in a larger preview`);
+            figure.addEventListener('click', () => openLightbox(figure));
+            figure.addEventListener('keydown', event => {
+                if (event.key !== 'Enter' && event.key !== ' ') return;
+                event.preventDefault();
+                openLightbox(figure);
+            });
+        });
+        lightbox.querySelectorAll('[data-lightbox-close]').forEach(control => control.addEventListener('click', closeLightbox));
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !lightbox.hidden) closeLightbox();
         });
     }
 });
