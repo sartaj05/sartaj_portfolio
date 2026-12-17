@@ -211,6 +211,7 @@ html { scroll-padding-top: 100px; }
 
 /* The single hero card follows page scroll from 0 to 360 degrees. */
 .terminal-window[data-scroll-spin-card] { transform: rotateZ(1deg) rotateY(var(--card-scroll-rotation, 0deg)); transform-style: preserve-3d; will-change: transform; }
+.terminal-window[data-scroll-spin-card] > * { transform: rotateY(calc(0deg - var(--card-scroll-rotation, 0deg))); transform-origin: center; }
 @media (hover: hover) and (pointer: fine) {
     .terminal-window[data-scroll-spin-card]:hover { box-shadow: 16px 18px 0 rgba(16,42,67,.12), 0 34px 78px rgba(14,134,201,.3); }
 }
