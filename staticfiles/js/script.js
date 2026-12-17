@@ -151,9 +151,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    const caseSections = [...document.querySelectorAll('.case-study-main .case-study-block')];
+    const caseSections = document.querySelectorAll('.case-study-main :is(.case-study-block, .case-study-decision)[id]');
     const caseNavLinks = [...document.querySelectorAll('[data-case-study-nav] a')];
-    caseSections.forEach((section, index) => { section.id = `case-study-section-${index + 1}`; });
     if (caseSections.length && caseNavLinks.length && 'IntersectionObserver' in window) {
         const caseSectionObserver = new IntersectionObserver(entries => {
             entries.forEach(entry => {
