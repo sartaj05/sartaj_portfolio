@@ -28,6 +28,8 @@ class PortfolioPageTests(TestCase):
 
         self.assertEqual(html.count('data-cursor-rotate-card'), 1)
         self.assertContains(response, 'Portfolio terminal card responds to cursor movement')
+        self.assertContains(response, 'data-terminal-replay', count=1)
+        self.assertContains(response, 'aria-label="Replay terminal animation"')
 
     def test_home_exposes_software_motion_surfaces(self):
         response = self.client.get('/')

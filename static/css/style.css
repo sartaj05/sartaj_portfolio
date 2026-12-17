@@ -444,12 +444,6 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
 .case-study-stack-step:nth-child(3n) > i { color: var(--paper); background: var(--blue-deep); }
 .case-study-stack-step:nth-child(3n + 1) > i { background: var(--lime); }
 .case-study-stack-step strong { max-width: 128px; font-size: .76rem; line-height: 1.25; overflow-wrap: anywhere; }
-.architecture-diagram { position: relative; }
-.architecture-diagram.architecture-live .architecture-node { animation: architectureNodeIn .65s var(--motion-ease) both; animation-delay: calc(var(--node-index, 0) * 90ms); }
-.architecture-diagram.architecture-live .architecture-connector { animation: architectureConnectorIn .45s var(--motion-ease) both; animation-delay: calc(var(--connector-index, 0) * 90ms + 80ms); }
-.architecture-node { position: relative; overflow: hidden; }
-.architecture-node::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(120deg, transparent 20%, rgba(147,233,255,.2), transparent 70%); transform: translateX(-100%); }
-.architecture-diagram.architecture-live .architecture-node::after { opacity: 1; animation: architectureSweep 2.8s 1.2s ease-in-out infinite; animation-delay: calc(var(--node-index, 0) * 180ms + 1s); }
 .case-study-screenshot-grid figure { position: relative; cursor: zoom-in; transition: border-color .25s ease, box-shadow .3s ease, transform .3s var(--motion-ease); }
 .case-study-screenshot-grid figure::after { content: 'OPEN PREVIEW'; position: absolute; top: 12px; right: 12px; padding: 7px 9px; border: 1px solid var(--ink); border-radius: 3px; color: var(--ink); background: var(--lime); box-shadow: 3px 3px 0 var(--ink); font-size: .58rem; font-weight: 900; letter-spacing: .08em; opacity: 0; transform: translateY(-5px); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
 .case-study-screenshot-grid figure:is(:hover, :focus-visible) { border-color: var(--blue); box-shadow: 5px 5px 0 var(--ink); transform: translateY(-4px); }
@@ -472,12 +466,8 @@ body.project-lightbox-open { overflow: hidden; }
 .project-lightbox-panel figure { margin: 0; }
 .project-lightbox-panel img { display: block; width: 100%; max-height: 76vh; object-fit: contain; background: #d9f5ff; }
 .project-lightbox-panel figcaption { padding: 14px 17px 17px; color: #b6d3df; font-size: .8rem; line-height: 1.5; }
-@keyframes architectureNodeIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@keyframes architectureConnectorIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes architectureSweep { 0%, 35% { transform: translateX(-120%); } 70%, 100% { transform: translateX(120%); } }
 @media (max-width: 900px) { .case-study-overview { grid-template-columns: 1fr; }.case-study-story-card { min-height: 190px; }.case-study-story-card h2 { margin-top: 35px; }.case-study-stack-heading { display: block; }.case-study-stack-heading p { margin-top: 13px; }.case-study-aside { position: static; }.case-study-nav { max-width: 500px; } }
 @media (max-width: 680px) { .case-study-overview { margin-bottom: 52px; padding-bottom: 18px; }.case-study-story-card { min-height: 210px; padding: 21px; }.case-study-story-card h2 { font-size: 1.85rem; }.case-study-stack-block { padding-bottom: 48px; }.case-study-stack-timeline { margin-inline: -5px; }.case-study-stack-step { flex-basis: 116px; }.project-lightbox { padding: 12px; }.project-lightbox-panel { max-height: 94vh; box-shadow: 5px 5px 0 rgba(200,241,105,.7); }.project-lightbox-panel img { max-height: 72vh; } }
-@media (prefers-reduced-motion: reduce) { .case-study-screenshot-grid figure, .case-study-screenshot-grid figure img { transition: none; }.architecture-diagram.architecture-live .architecture-node, .architecture-diagram.architecture-live .architecture-connector, .architecture-diagram.architecture-live .architecture-node::after { animation: none; }.architecture-node::after { display: none; } }
 
 /* Blog upgrade: searchable notes, reading progress, related work, and code-first typography. */
 .blog-controls { display: grid; gap: 18px; margin: -5px 0 34px; padding: 18px; border: 1px solid var(--ink); border-radius: 5px; background: rgba(255,255,255,.58); box-shadow: 5px 5px 0 rgba(16,42,67,.08); }

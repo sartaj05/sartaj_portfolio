@@ -88,16 +88,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterBlogCards = () => {
         if (!blogCards.length) return;
         const query = normalizeBlogText(blogSearch?.value);
-        let visible = 0;
-        blogCards.forEach(card => {
+        const matches = blogCards.filter(card => {
             const category = normalizeBlogText(card.dataset.blogCategory);
-            const content = normalizeBlogText(`${card.dataset.blogSearch || ''} ${card.textContent}`);
+            const content = normalizeBlogText(card.textContent);
             const matchesCategory = activeBlogCategory === 'all' || category === activeBlogCategory;
-            const matchesQuery = !query || content.includes(query);
-            const show = matchesCategory && matchesQuery;
-            card.hidden = !show;
-            if (show) visible += 1;
+            return matchesCategory && content.includes(query);
         });
+        const visible = matches.length;
+        const matchingCards = new Set(matches);
+        if (blogCards.some(card => card.hidden === matchingCards.has(card))) {
+            document.dispatchEvent(new CustomEvent('portfolio:filter-start'));
+            blogCards.forEach(card => { card.hidden = !matchingCards.has(card); });
+            document.dispatchEvent(new CustomEvent('portfolio:filter-end'));
+        }
         if (blogResults) blogResults.textContent = `Showing ${visible} of ${blogCards.length} notes`;
         if (blogEmpty) blogEmpty.hidden = visible !== 0;
     };
@@ -146,26 +149,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 button.innerHTML = original;
             }
         });
-    }
-
-    const architectureDiagrams = document.querySelectorAll('.architecture-diagram');
-    const activateArchitecture = diagram => {
-        if (diagram.classList.contains('architecture-live')) return;
-        diagram.querySelectorAll('.architecture-node').forEach((node, index) => node.style.setProperty('--node-index', index));
-        diagram.querySelectorAll('.architecture-connector').forEach((connector, index) => connector.style.setProperty('--connector-index', index));
-        diagram.classList.add('architecture-live');
-    };
-    if ('IntersectionObserver' in window) {
-        const architectureObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                activateArchitecture(entry.target);
-                architectureObserver.unobserve(entry.target);
-            });
-        }, { threshold: .25 });
-        architectureDiagrams.forEach(diagram => architectureObserver.observe(diagram));
-    } else {
-        architectureDiagrams.forEach(activateArchitecture);
     }
 
     const caseSections = [...document.querySelectorAll('.case-study-main .case-study-block')];

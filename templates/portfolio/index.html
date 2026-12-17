@@ -25,7 +25,15 @@
         <div class="hero-stage" data-reveal>
             <div class="stage-grid-label">WORKSPACE / 001</div>
             <div class="terminal-window tilt-card" data-cursor-rotate-card aria-label="Portfolio terminal card responds to cursor movement">
-                <div class="terminal-topbar"><span class="terminal-lights"><i></i><i></i><i></i></span><span>~/sartaj/portfolio</span><b>● LIVE</b></div>
+                <div class="terminal-topbar">
+                    <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>~/sartaj/portfolio</span>
+                    <b>LIVE</b>
+                    <button class="terminal-replay" type="button" data-terminal-replay aria-label="Replay terminal animation" title="Replay terminal animation" hidden>
+                        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <span class="terminal-boot-sweep" aria-hidden="true"></span>
                 <div class="terminal-content">
                     <div class="terminal-command"><span class="prompt">➜</span> <span class="muted">whoami</span></div>
                     <div class="terminal-output"><strong>Sartaj Ahamad</strong><span>python backend engineer / product builder</span></div>
