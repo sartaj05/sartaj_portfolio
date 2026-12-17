@@ -4,6 +4,7 @@
 {% block og_title %}{{ post.title }} - Sartaj Ahamad{% endblock %}
 
 {% block content %}
+<div class="blog-reading-progress" data-blog-reading-progress aria-hidden="true"><span></span><b data-blog-reading-label>READING / 00%</b></div>
 <section class="page-hero lab-page-hero blog-detail-hero">
     <div class="container">
         <div class="blog-detail-heading" data-reveal>
@@ -17,8 +18,9 @@
 
 <section class="section lab-section">
     <div class="container blog-detail-layout">
-        <article class="surface blog-article" data-reveal>
+        <article class="surface blog-article" id="blogArticle" data-reveal>
             {% for paragraph in post.body %}<p>{{ paragraph }}</p>{% endfor %}
+            {% if post.code_sample %}<div class="blog-code-block"><div class="blog-code-topbar"><span><i class="fa-solid fa-code" aria-hidden="true"></i> RUNBOOK / {{ post.category }}</span><span>READY</span></div><pre><code>{{ post.code_sample }}</code></pre></div>{% endif %}
             <div class="blog-article-footer">
                 <div class="tag-row">{% for tag in post.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</div>
                 <a class="text-link" href="{% url 'blog' %}"><i class="fa-solid fa-arrow-left"></i> Back to all notes</a>
@@ -32,4 +34,5 @@
         </aside>
     </div>
 </section>
+{% if related_posts %}<section class="section blog-related-section"><div class="container"><div class="section-heading section-heading-lab"><div><span class="section-number">03 / RELATED NOTES</span><h2>Keep exploring<br><em>the workshop.</em></h2></div><a class="text-link" href="{% url 'blog' %}">View all notes <i class="fa-solid fa-arrow-right"></i></a></div><div class="blog-grid">{% for related in related_posts %}<article class="blog-card" data-motion-tilt><div class="blog-card-top"><span>{{ related.category }}</span><span>{{ related.read_time }}</span></div><span class="blog-card-index">0{{ forloop.counter }}</span><h3><a href="{% url 'blog_detail' related.slug %}">{{ related.title }}</a></h3><p>{{ related.excerpt }}</p><a class="text-link blog-read-link" href="{% url 'blog_detail' related.slug %}">Read note <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>{% endfor %}</div></div></section>{% endif %}
 {% endblock %}

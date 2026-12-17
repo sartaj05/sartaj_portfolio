@@ -4,6 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const backToTop = document.getElementById('backToTop');
     const menuToggle = document.querySelector('.menu-toggle');
     const siteNav = document.getElementById('siteNav');
+    const blogArticle = document.getElementById('blogArticle');
+    const blogReadingProgress = document.querySelector('[data-blog-reading-progress] span');
+    const blogReadingLabel = document.querySelector('[data-blog-reading-label]');
 
     const updateScrollUI = () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -11,6 +14,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (progress) progress.style.width = `${percent}%`;
         if (header) header.classList.toggle('scrolled', window.scrollY > 24);
         if (backToTop) backToTop.classList.toggle('visible', window.scrollY > 450);
+        if (blogArticle && blogReadingProgress) {
+            const articleRect = blogArticle.getBoundingClientRect();
+            const start = articleRect.top + window.scrollY - window.innerHeight * .2;
+            const end = articleRect.bottom + window.scrollY - window.innerHeight * .65;
+            const readingPercent = end > start ? Math.max(0, Math.min(1, (window.scrollY - start) / (end - start))) : 0;
+            blogReadingProgress.style.width = `${readingPercent * 100}%`;
+            if (blogReadingLabel) blogReadingLabel.textContent = `READING / ${String(Math.round(readingPercent * 100)).padStart(2, '0')}%`;
+        }
     };
     window.addEventListener('scroll', updateScrollUI, { passive: true });
     updateScrollUI();
@@ -66,6 +77,41 @@ document.addEventListener('DOMContentLoaded', () => {
         document.dispatchEvent(new CustomEvent('portfolio:filter-end'));
     }));
     filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item.classList.contains('active'))));
+
+    const blogCards = [...document.querySelectorAll('[data-blog-card]')];
+    const blogSearch = document.querySelector('[data-blog-search]');
+    const blogFilterButtons = [...document.querySelectorAll('[data-blog-filter]')];
+    const blogResults = document.querySelector('[data-blog-results]');
+    const blogEmpty = document.querySelector('[data-blog-empty]');
+    let activeBlogCategory = 'all';
+    const normalizeBlogText = value => (value || '').toLowerCase().trim();
+    const filterBlogCards = () => {
+        if (!blogCards.length) return;
+        const query = normalizeBlogText(blogSearch?.value);
+        let visible = 0;
+        blogCards.forEach(card => {
+            const category = normalizeBlogText(card.dataset.blogCategory);
+            const content = normalizeBlogText(`${card.dataset.blogSearch || ''} ${card.textContent}`);
+            const matchesCategory = activeBlogCategory === 'all' || category === activeBlogCategory;
+            const matchesQuery = !query || content.includes(query);
+            const show = matchesCategory && matchesQuery;
+            card.hidden = !show;
+            if (show) visible += 1;
+        });
+        if (blogResults) blogResults.textContent = `Showing ${visible} of ${blogCards.length} notes`;
+        if (blogEmpty) blogEmpty.hidden = visible !== 0;
+    };
+    blogFilterButtons.forEach(button => button.addEventListener('click', () => {
+        activeBlogCategory = normalizeBlogText(button.dataset.blogFilter);
+        blogFilterButtons.forEach(item => {
+            const active = item === button;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-pressed', String(active));
+        });
+        filterBlogCards();
+    }));
+    blogSearch?.addEventListener('input', filterBlogCards);
+    filterBlogCards();
 
     // Optional Plausible custom event: see which project links attract clicks.
     document.querySelectorAll('.project-links a').forEach(link => link.addEventListener('click', () => {

@@ -133,6 +133,23 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, '"@type":"Article"')
         self.assertContains(response, 'Designing Django APIs that age well - Sartaj Ahamad')
 
+    def test_blog_index_has_search_and_category_filters(self):
+        response = self.client.get('/blog/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'data-blog-search')
+        self.assertContains(response, 'data-blog-filter="python / django"')
+        self.assertContains(response, 'data-blog-results')
+
+    def test_blog_detail_has_reader_tools_and_related_notes(self):
+        response = self.client.get('/blog/designing-django-apis-that-age-well/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'data-blog-reading-progress')
+        self.assertContains(response, 'RUNBOOK / Python / Django')
+        self.assertContains(response, 'RELATED NOTES')
+        self.assertContains(response, 'Where PostgreSQL performance actually starts')
+
     @override_settings(DEBUG=False)
     def test_custom_not_found_page_is_rendered(self):
         response = self.client.get('/does-not-exist/')

@@ -329,7 +329,15 @@ def get_projects():
     return get_default_projects()
 
 
-def _blog_post(slug, category, title, excerpt, read_time, tags, body):
+def _blog_code_sample(category):
+    return {
+        'Python / Django': "serializer.is_valid(raise_exception=True)\nservice.transition(order, actor=request.user)",
+        'Data / PostgreSQL': "EXPLAIN (ANALYZE, BUFFERS)\nSELECT id, status FROM orders\nWHERE workspace_id = %s ORDER BY created_at DESC;",
+        'AI / Product engineering': "result = await provider.generate(request)\nreturn validate(result) or fallback_response()",
+    }.get(category, "measure_before_change()\nship_with_a_clear_fallback()")
+
+
+def _blog_post(slug, category, title, excerpt, read_time, tags, body, code_sample=''):
     return SimpleNamespace(
         slug=slug,
         category=category,
@@ -338,6 +346,7 @@ def _blog_post(slug, category, title, excerpt, read_time, tags, body):
         read_time=read_time,
         tags=tags,
         body=body,
+        code_sample=code_sample or _blog_code_sample(category),
     )
 
 
@@ -407,6 +416,7 @@ def get_blog_posts():
                     if isinstance(post, BlogPost):
                         post.tags = post.tag_list
                         post.body = post.body_paragraphs
+                        post.code_sample = _blog_code_sample(post.category)
                 return posts or defaults
         except DatabaseError:
             logger.info('Blog content table unavailable; using code-backed posts.')
@@ -529,8 +539,10 @@ def experience(request):
 
 
 def blog(request):
+    posts = get_blog_posts()
     return render(request, 'portfolio/blog.html', {
-        'posts': get_blog_posts(),
+        'posts': posts,
+        'blog_categories': sorted({post.category for post in posts}, key=str.casefold),
         'current_year': _current_year(),
         'seo_title': 'Backend Engineering Blog | Sartaj Ahamad',
         'seo_description': 'Practical field notes from Sartaj Ahamad on Python, Django APIs, PostgreSQL performance, AI integrations, and reliable software design.',
@@ -538,11 +550,15 @@ def blog(request):
 
 
 def blog_detail(request, slug):
-    post = next((item for item in get_blog_posts() if item.slug == slug), None)
+    posts = get_blog_posts()
+    post = next((item for item in posts if item.slug == slug), None)
     if post is None:
         raise Http404('Blog post not found')
+    related_posts = [item for item in posts if item.slug != slug and item.category == post.category]
+    related_posts += [item for item in posts if item.slug != slug and item.category != post.category]
     context = {
         'post': post,
+        'related_posts': related_posts[:3],
         'current_year': _current_year(),
     }
     context.update(_blog_seo(post))
