@@ -14,15 +14,19 @@
         const toggle = document.getElementById('motionToggle');
         const activeAnimations = new Set();
         const seen = new WeakSet();
-        const headings = new WeakMap();
         const revealElements = [...document.querySelectorAll('[data-reveal]')];
+        const wordElements = new Set(
+            [...document.querySelectorAll('#main-content :is(h1, h2, h3, h4, p, .page-index-card > strong), .site-footer .footer-copy')]
+                .filter(element => !element.closest('form, [aria-live], .terminal-window, .blog-article > p:first-of-type'))
+        );
         const pointerSelector = '.tilt-card, .magnetic, [data-motion-tilt]';
         const stage = document.querySelector('.hero-stage');
         const terminal = stage?.querySelector('[data-cursor-rotate-card]');
         const replay = terminal?.querySelector('[data-terminal-replay]');
         const diagrams = [...document.querySelectorAll('.architecture-diagram')];
         const timelines = [...document.querySelectorAll('.lab-timeline')];
-        const cards = new Set(document.querySelectorAll('[data-project-tags], [data-blog-card]'));
+        const filterCardSelector = '[data-project-tags], [data-blog-card]';
+        const cards = new Set(document.querySelectorAll(filterCardSelector));
         const visibleCards = () => [...cards].filter(card => !card.hidden && card.style.display !== 'none');
         const motionSurfaces = [...document.querySelectorAll('.hero-stage, .page-index-card, .project-card, .signal-strip, .lab-timeline, .lab-experience, .profile-card, .contact-terminal-card'), ...diagrams];
         const ease = 'cubic-bezier(.16, 1, .3, 1)';
@@ -76,37 +80,59 @@
         };
         replay?.addEventListener('click', () => playTerminal());
 
-        // Keep the original heading for assistive technology; the visual copy is decorative.
-        document.querySelectorAll('h1, .section-heading-lab h2, .cta-lab h2').forEach(heading => {
-            const visual = document.createElement('span');
-            visual.className = 'motion-heading-visual';
-            visual.setAttribute('aria-hidden', 'true');
-            [...heading.childNodes].forEach(node => visual.appendChild(node.cloneNode(true)));
-            const walker = document.createTreeWalker(visual, NodeFilter.SHOW_TEXT);
-            const textNodes = [];
-            while (walker.nextNode()) textNodes.push(walker.currentNode);
+        // Wrap text in place so links, emphasis, and accessible names keep their original DOM.
+        const revealWords = element => {
+            if (!allowed() || document.hidden || typeof element.animate !== 'function' || element.matches(':focus-within')) return;
+            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+            const runs = [];
+            let wordCount = 0;
+            while (walker.nextNode()) {
+                const source = walker.currentNode;
+                if (!source.textContent.trim() || source.parentElement?.closest('[aria-hidden="true"], code, svg')) continue;
+                const parts = source.textContent.split(/(\s+)/);
+                wordCount += parts.filter(part => part.trim()).length;
+                if (wordCount > 90) {
+                    enter(element, 0, '0 7px', 420);
+                    return;
+                }
+                runs.push({ source, parts, inserted: [] });
+            }
+            if (!wordCount) return;
+
             const words = [];
-            textNodes.forEach(node => {
+            runs.forEach(({ source, parts, inserted }) => {
                 const fragment = document.createDocumentFragment();
-                node.textContent.split(/(\s+)/).forEach(part => {
-                    if (!part.trim()) { fragment.appendChild(document.createTextNode(part)); return; }
-                    const mask = document.createElement('span');
-                    const word = document.createElement('span');
-                    mask.className = 'motion-word-mask';
-                    word.className = 'motion-word';
-                    word.textContent = part;
-                    mask.appendChild(word);
-                    fragment.appendChild(mask);
-                    words.push(word);
+                parts.forEach(part => {
+                    if (!part) return;
+                    const node = part.trim() ? document.createElement('span') : document.createTextNode(part);
+                    if (node.nodeType === Node.ELEMENT_NODE) {
+                        node.className = 'motion-word';
+                        node.textContent = part;
+                        words.push(node);
+                    }
+                    inserted.push(node);
+                    fragment.appendChild(node);
                 });
-                node.replaceWith(fragment);
+                source.replaceWith(fragment);
             });
-            const readable = document.createElement('span');
-            readable.className = 'motion-sr-only';
-            while (heading.firstChild) readable.appendChild(heading.firstChild);
-            heading.append(readable, visual);
-            headings.set(heading, words);
-        });
+
+            const headline = element.matches('h1, .section-heading h2, .cta-lab h2');
+            const stagger = Math.min(headline ? 65 : 24, (headline ? 430 : 275) / Math.max(words.length - 1, 1));
+            const animations = words.map((word, index) => animate(word, [
+                { opacity: 0, translate: headline ? '0 .62em' : '0 .28em', rotate: headline ? '-3deg' : '0deg' },
+                { opacity: 1, translate: '0 0', rotate: '0deg' }
+            ], { duration: headline ? 680 : 410, delay: index * stagger })).filter(Boolean);
+
+            const finishOnFocus = () => animations.forEach(animation => animation.cancel());
+            element.addEventListener('focusin', finishOnFocus, { once: true });
+            Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+                element.removeEventListener('focusin', finishOnFocus);
+                runs.forEach(({ source, inserted: [first, ...rest] }) => {
+                    first.replaceWith(source);
+                    rest.forEach(node => node.remove());
+                });
+            });
+        };
 
         const reveal = (element) => {
             if (seen.has(element)) return;
@@ -128,13 +154,9 @@
                 return;
             }
             const title = element.querySelector('h1, .section-heading-lab h2, .cta-lab h2');
-            if (title && headings.has(title)) {
-                headings.get(title).forEach((word, index) => animate(word, [
-                    { translate: '0 115%', rotate: '4deg', opacity: 0 },
-                    { translate: '0 0', rotate: '0deg', opacity: 1 }
-                ], { duration: 950, delay: Math.min(index * 65, 520) }));
+            if (title) {
                 const children = element.classList.contains('hero-copy') ? element.children : element.querySelectorAll('p, .section-number, .text-link, .btn');
-                [...children].filter(child => child !== title).forEach((child, i) => enter(child, 90 + Math.min(i * 85, 400)));
+                [...children].filter(child => !wordElements.has(child)).forEach((child, i) => enter(child, 90 + Math.min(i * 85, 400)));
             } else {
                 const siblings = [...element.parentElement.children].filter(child => child.hasAttribute('data-reveal'));
                 const delay = Math.min(Math.max(0, siblings.indexOf(element)) * 80, 240);
@@ -150,11 +172,12 @@
             revealObserver = new IntersectionObserver(entries => {
                 entries.forEach(entry => {
                     if (!entry.isIntersecting) return;
-                    reveal(entry.target);
+                    if (wordElements.has(entry.target)) revealWords(entry.target);
+                    else reveal(entry.target);
                     revealObserver.unobserve(entry.target);
                 });
             }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
-            [...revealElements, ...diagrams].forEach(element => revealObserver.observe(element));
+            [...revealElements, ...diagrams, ...wordElements].forEach(element => revealObserver.observe(element));
             const surfaceObserver = new IntersectionObserver(entries => {
                 entries.forEach(entry => entry.target.classList.toggle('motion-in-view', entry.isIntersecting));
             }, { rootMargin: '80px' });
@@ -258,7 +281,8 @@
                 ? new Map(visibleCards().map(card => [card, card.getBoundingClientRect()]))
                 : new Map();
             activeAnimations.forEach(animation => {
-                if (cards.has(animation.effect?.target)) animation.cancel();
+                const target = animation.effect?.target;
+                if (cards.has(target) || target?.closest(filterCardSelector)) animation.cancel();
             });
         });
         document.addEventListener('portfolio:filter-end', () => {

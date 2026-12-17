@@ -13,21 +13,17 @@
     white-space: nowrap;
     border: 0;
 }
-.motion-heading-visual { display: block; }
-.motion-word-mask {
+.motion-word {
     display: inline-block;
-    max-width: 100%;
-    overflow: hidden;
-    vertical-align: top;
-    padding-bottom: .18em;
-    margin-bottom: -.18em;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
 }
-.motion-word { display: inline-block; }
-.motion-heading-visual .accent-word { display: inline; }
-.motion-heading-visual .accent-word::after { display: none; }
-.motion-heading-visual .accent-word .motion-word {
+.hero-lab h1 .accent-word {
     background: linear-gradient(transparent 82%, rgba(147, 233, 255, .65) 82%, rgba(147, 233, 255, .65) 94%, transparent 94%);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
 }
+.hero-lab h1 .accent-word::after { display: none; }
 
 /* A live stack diagram inside the developer workspace. */
 .hero-stage { isolation: isolate; }
