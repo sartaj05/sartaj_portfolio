@@ -29,21 +29,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
-    document.querySelectorAll('[data-spin-card]').forEach(card => {
-        const spin = () => {
-            if (card.classList.contains('is-spinning')) return;
-            card.classList.add('is-spinning');
+    const scrollSpinCards = document.querySelectorAll('[data-scroll-spin-card]');
+    if (scrollSpinCards.length) {
+        const hero = document.querySelector('.hero-lab');
+        let spinFrame = 0;
+        const updateScrollRotation = () => {
+            spinFrame = 0;
+            if (!hero) return;
+            const scrollRange = Math.max(1, hero.offsetHeight - window.innerHeight);
+            const progress = Math.max(0, Math.min(1, window.scrollY / scrollRange));
+            const rotation = document.documentElement.dataset.motion === 'full' ? progress * 360 : 0;
+            scrollSpinCards.forEach(card => card.style.setProperty('--card-scroll-rotation', `${rotation}deg`));
         };
-        card.addEventListener('click', spin);
-        card.addEventListener('keydown', event => {
-            if (event.key !== 'Enter' && event.key !== ' ') return;
-            event.preventDefault();
-            spin();
-        });
-        card.addEventListener('animationend', event => {
-            if (event.animationName === 'terminalSpin') card.classList.remove('is-spinning');
-        });
-    });
+        const scheduleScrollRotation = () => {
+            if (!spinFrame) spinFrame = requestAnimationFrame(updateScrollRotation);
+        };
+        window.addEventListener('scroll', scheduleScrollRotation, { passive: true });
+        window.addEventListener('resize', scheduleScrollRotation, { passive: true });
+        updateScrollRotation();
+    }
 
     const scrollBehavior = () => document.documentElement.dataset.motion === 'full' ? 'smooth' : 'auto';
     if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
