@@ -1,4 +1,5 @@
 from django.test import TestCase, override_settings
+from django.template.loader import get_template
 
 from .models import BlogPost, Project
 
@@ -58,3 +59,34 @@ class PortfolioPageTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, '/projects/furnivo-furniture-operations-quotation-saas/')
+        self.assertRegex(response.content.decode(), r'<lastmod>\d{4}-\d{2}-\d{2}</lastmod>')
+
+    def test_project_page_has_project_seo_and_structured_data(self):
+        response = self.client.get('/projects/furnivo-furniture-operations-quotation-saas/')
+        html = response.content.decode()
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'name="description"')
+        self.assertContains(response, '/static/images/og/furnivo.svg')
+        self.assertContains(response, 'favicon.svg')
+        self.assertIn('"@type":"SoftwareApplication"', html)
+        self.assertIn('Furnivo - Furniture Operations &amp; Quotation SaaS - Sartaj Ahamad', html)
+
+    def test_blog_page_has_article_structured_data(self):
+        response = self.client.get('/blog/designing-django-apis-that-age-well/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '"@type":"Article"')
+        self.assertContains(response, 'Designing Django APIs that age well - Sartaj Ahamad')
+
+    @override_settings(DEBUG=False)
+    def test_custom_not_found_page_is_rendered(self):
+        response = self.client.get('/does-not-exist/')
+
+        self.assertEqual(response.status_code, 404)
+        self.assertContains(response, 'SIGNAL LOST', status_code=404)
+
+    def test_custom_server_error_template_is_available(self):
+        template = get_template('500.html')
+
+        self.assertIn('SERVICE INTERRUPTED', template.template.source)
