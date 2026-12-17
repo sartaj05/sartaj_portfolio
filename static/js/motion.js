@@ -182,7 +182,7 @@
             element.style.transform = element.classList.contains('magnetic')
                 ? `translate(${x * 10}px, ${y * 8}px)`
                 : element.classList.contains('terminal-window')
-                    ? `perspective(1100px) rotateX(${y * -2}deg) rotateY(${x * 3}deg) translateY(-2px)`
+                    ? `perspective(1100px) rotateX(${y * -9}deg) rotateY(${x * 12}deg) rotateZ(1deg) translateY(-4px)`
                     : `perspective(1100px) rotateX(${y * -7}deg) rotateY(${x * 9}deg) translateY(-4px)`;
         };
         window.addEventListener('pointermove', event => {

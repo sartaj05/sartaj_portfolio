@@ -209,9 +209,8 @@ html { scroll-padding-top: 100px; }
     *, *::before, *::after { animation: none !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
 
-/* The single hero card follows page scroll from 0 to 360 degrees. */
-.terminal-window[data-scroll-spin-card] { transform: rotateZ(1deg) rotateY(var(--card-scroll-rotation, 0deg)); transform-style: preserve-3d; will-change: transform; }
-.terminal-window[data-scroll-spin-card] > * { transform: rotateY(calc(0deg - var(--card-scroll-rotation, 0deg))); transform-origin: center; }
+/* The single hero card responds to the cursor with a controlled 3D tilt. */
+.terminal-window[data-cursor-rotate-card] { transform-style: preserve-3d; will-change: transform; }
 @media (hover: hover) and (pointer: fine) {
-    .terminal-window[data-scroll-spin-card]:hover { box-shadow: 16px 18px 0 rgba(16,42,67,.12), 0 34px 78px rgba(14,134,201,.3); }
+    .terminal-window[data-cursor-rotate-card]:hover { box-shadow: 16px 18px 0 rgba(16,42,67,.12), 0 34px 78px rgba(14,134,201,.3); }
 }
