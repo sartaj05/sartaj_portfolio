@@ -1,7 +1,7 @@
 from django.test import TestCase, override_settings
 from django.template.loader import get_template
 
-from .models import BlogPost, Project
+from .models import BlogPost, Project, ProjectScreenshot
 
 
 class PortfolioPageTests(TestCase):
@@ -43,6 +43,37 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'THE ARCHITECTURE')
         self.assertContains(response, 'React + Expo')
         self.assertContains(response, 'Add real product screens here.')
+
+    def test_project_case_study_has_build_log_upgrade(self):
+        response = self.client.get('/projects/furnivo-furniture-operations-quotation-saas/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '01 / CHALLENGE')
+        self.assertContains(response, '02 / SOLUTION')
+        self.assertContains(response, '03 / TECHNOLOGY STACK')
+        self.assertContains(response, 'projectLightbox')
+        self.assertContains(response, 'data-case-study-nav')
+
+    def test_project_screenshot_renders_lightbox_gallery_trigger(self):
+        project = Project.objects.create(
+            title='Gallery project',
+            slug='gallery-project',
+            short_description='Gallery case study',
+            technologies='Django, PostgreSQL',
+        )
+        ProjectScreenshot.objects.create(
+            project=project,
+            image_url='https://example.com/gallery.png',
+            alt_text='Gallery dashboard',
+            caption='Dashboard preview',
+        )
+
+        response = self.client.get('/projects/gallery-project/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'case-study-screenshot-grid')
+        self.assertContains(response, 'projectLightbox')
+        self.assertContains(response, 'https://example.com/gallery.png')
 
     def test_managed_project_overrides_matching_fallback_project(self):
         Project.objects.create(

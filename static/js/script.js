@@ -101,4 +101,79 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    const architectureDiagrams = document.querySelectorAll('.architecture-diagram');
+    const activateArchitecture = diagram => {
+        if (diagram.classList.contains('architecture-live')) return;
+        diagram.querySelectorAll('.architecture-node').forEach((node, index) => node.style.setProperty('--node-index', index));
+        diagram.querySelectorAll('.architecture-connector').forEach((connector, index) => connector.style.setProperty('--connector-index', index));
+        diagram.classList.add('architecture-live');
+    };
+    if ('IntersectionObserver' in window) {
+        const architectureObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                activateArchitecture(entry.target);
+                architectureObserver.unobserve(entry.target);
+            });
+        }, { threshold: .25 });
+        architectureDiagrams.forEach(diagram => architectureObserver.observe(diagram));
+    } else {
+        architectureDiagrams.forEach(activateArchitecture);
+    }
+
+    const caseSections = [...document.querySelectorAll('.case-study-main .case-study-block')];
+    const caseNavLinks = [...document.querySelectorAll('[data-case-study-nav] a')];
+    caseSections.forEach((section, index) => { section.id = `case-study-section-${index + 1}`; });
+    if (caseSections.length && caseNavLinks.length && 'IntersectionObserver' in window) {
+        const caseSectionObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                caseNavLinks.forEach(link => link.classList.toggle('is-current', link.getAttribute('href') === `#${entry.target.id}`));
+            });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        caseSections.forEach(section => caseSectionObserver.observe(section));
+    }
+
+    const lightbox = document.getElementById('projectLightbox');
+    const lightboxImage = document.getElementById('projectLightboxImage');
+    const lightboxCaption = document.getElementById('projectLightboxCaption');
+    const lightboxPanel = lightbox?.querySelector('.project-lightbox-panel');
+    const lightboxFigures = [...document.querySelectorAll('.case-study-screenshot-grid figure')];
+    if (lightbox && lightboxImage && lightboxCaption && lightboxFigures.length) {
+        let previousFocus = null;
+        const closeLightbox = () => {
+            lightbox.hidden = true;
+            document.body.classList.remove('project-lightbox-open');
+            lightboxImage.removeAttribute('src');
+            previousFocus?.focus();
+        };
+        const openLightbox = figure => {
+            const image = figure.querySelector('img');
+            if (!image) return;
+            previousFocus = figure;
+            lightboxImage.src = image.currentSrc || image.src;
+            lightboxImage.alt = image.alt;
+            lightboxCaption.textContent = figure.querySelector('figcaption')?.textContent?.trim() || image.alt;
+            lightbox.hidden = false;
+            document.body.classList.add('project-lightbox-open');
+            lightboxPanel?.focus();
+        };
+        lightboxFigures.forEach(figure => {
+            const image = figure.querySelector('img');
+            figure.tabIndex = 0;
+            figure.setAttribute('role', 'button');
+            figure.setAttribute('aria-label', `Open ${image?.alt || 'project screenshot'} in a larger preview`);
+            figure.addEventListener('click', () => openLightbox(figure));
+            figure.addEventListener('keydown', event => {
+                if (event.key !== 'Enter' && event.key !== ' ') return;
+                event.preventDefault();
+                openLightbox(figure);
+            });
+        });
+        lightbox.querySelectorAll('[data-lightbox-close]').forEach(control => control.addEventListener('click', closeLightbox));
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !lightbox.hidden) closeLightbox();
+        });
+    }
 });
