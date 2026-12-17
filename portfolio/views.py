@@ -228,7 +228,7 @@ def get_default_projects():
             github_link='https://github.com/sartaj05/furnivo',
             role='Full-stack product engineer',
             built='Designed and developed workspace-level tenant isolation, role-based access for admin, sales, designer, workshop, installer, accountant, and customer users, quotation and approval workflows, production tracking, payments, cloud storage, PostgreSQL backups, an external worker service, and the mobile app foundation.',
-            result='Built the main business platform, cloud backup system, external worker foundation, and mobile authentication foundation for active production hardening.',
+            result='Delivered a connected operations foundation spanning tenant-aware workflows, cloud backups, external workers, and mobile authentication, ready for production hardening.',
             problem='Furniture businesses need one operational view across product configuration, quotations, customer approvals, workshop execution, billing, and installation handoffs.',
             architecture='React and Vite power the web workspace while Expo provides the mobile foundation. Flask APIs and SQLAlchemy sit in front of PostgreSQL, with JWT authentication, background workers, cloud storage, and payment providers connected through explicit service boundaries.',
             features=[
@@ -255,7 +255,7 @@ def get_default_projects():
             github_link='https://github.com/sartaj05/docflow-ai-approval-platform',
             role='Full-stack product engineer',
             built='Implemented role-based approval workflows, reminders, escalations, audit trails, AI OCR and risk analysis, secure document versioning, expiring public links, compliance tooling, notifications, integrations, data migration, and offline mobile workflows.',
-            result='Delivered a backend test suite with 136 passing tests and a full platform foundation spanning Django, Flutter, PostgreSQL, Redis, Celery, and FastAPI.',
+            result='Added a backend test suite with 136 passing tests and delivered connected Django, Flutter, PostgreSQL, Redis, Celery, and FastAPI foundations for document workflows.',
             problem='Organizations need a reliable way to move documents through configurable approval workflows while preserving security, auditability, compliance evidence, and a usable mobile experience.',
             architecture='Flutter clients communicate with Django REST APIs backed by PostgreSQL. Redis and Celery handle asynchronous work, while a FastAPI service supports AI processing. Firebase Cloud Messaging, Docker, and encrypted integration secrets complete the delivery boundary.',
             features=[
@@ -281,7 +281,7 @@ def get_default_projects():
             'Python, Django REST Framework, PostgreSQL, Redis, Celery, RBAC',
             role='Software Engineer - Python Backend',
             built='25+ production APIs for registration, examination workflows, evaluation, and reporting, with query optimization, Redis caching, Celery tasks, RBAC, and audit logging.',
-            result='Delivered 25+ production APIs for a platform supporting thousands of users.',
+            result='Delivered 25+ production APIs for a platform supporting thousands of users. PostgreSQL query optimization and Redis caching improved responsiveness; Celery, role-based access, and audit logging support the workflows.',
         ),
         _project(
             'MindVerse AI - Learning Platform',
@@ -290,7 +290,7 @@ def get_default_projects():
             github_link='https://github.com/sartaj05/mindverse-ai',
             role='Backend developer',
             built='A reusable quiz engine and REST APIs, JWT user management, achievement tracking, and Ollama/Groq question generation with fallback handling.',
-            result='Question generation and quiz APIs support multiple learning and competition workflows.',
+            result='Built reusable quiz and question-generation APIs for learning, competitive quizzes, rewards, and performance tracking, with provider fallback handling.',
         ),
         _project(
             'Document Image Summary Application',
@@ -299,7 +299,7 @@ def get_default_projects():
             github_link='https://github.com/sartaj05/chat-with-docs-image',
             role='Python backend developer',
             built='FastAPI services for document validation, processing, and OpenAI-powered content analysis.',
-            result='Asynchronous processing, structured error handling, and Docker-based deployment.',
+            result='Delivered document processing and summarization with structured error handling and Docker-based deployment.',
         ),
     ]
 
