@@ -17,7 +17,7 @@ services:
       - key: CONTACT_RECIPIENT
         value: sartaj.ahamad0502@gmail.com
       - key: SITE_URL
-        value: https://sartaj-portfolio.onrender.com
+        value: https://sartaj-portfolio-2hb2.onrender.com
       - key: PLAUSIBLE_DOMAIN
         value: ""
       - key: CONTENT_DB_ENABLED

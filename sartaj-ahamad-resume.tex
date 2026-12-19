@@ -1,0 +1,263 @@
+\documentclass[a4paper,10pt]{article}
+
+%================ PACKAGES ================
+\usepackage[hidelinks]{hyperref}
+\usepackage[
+    top=0.35in,
+    bottom=0.35in,
+    left=0.5in,
+    right=0.5in
+]{geometry}
+
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+%================ ATS COMPATIBILITY ================
+\ifdefined\pdfglyphtounicode
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+
+%================ FORMATTING ================
+\pagestyle{empty}
+\urlstyle{same}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+
+\setlist[itemize]{
+    leftmargin=12pt,
+    itemsep=0pt,
+    topsep=1pt,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\titleformat{\section}
+{\large\bfseries\scshape}
+{}{0em}{}
+[\titlerule]
+
+\titlespacing*{\section}{0pt}{4pt}{3pt}
+
+\begin{document}
+
+\linespread{0.97}\selectfont
+
+%================ HEADER ================
+{\centering
+
+{\LARGE\textbf{SARTAJ AHAMAD}}\\[3pt]
+
+{\normalsize\textbf{
+Software Engineer -- Full Stack Developer
+}}\\[3pt]
+
+{\small
+Delhi NCR, India
+\textbar\
++91 8303036084
+\textbar\
+\href{mailto:sartaj.ahamad0502@gmail.com}
+{sartaj.ahamad0502@gmail.com}\\[2pt]
+
+\href{https://github.com/sartaj05}{GitHub}
+\textbar\
+\href{https://www.linkedin.com/in/sartaj-ahamad-243234215}
+{LinkedIn}
+\textbar\
+\href{https://sartaj-portfolio-2hb2.onrender.com/}
+{Portfolio: sartaj-portfolio-2hb2.onrender.com}
+\par
+}
+
+}
+
+%================ PROFESSIONAL SUMMARY ================
+\section*{Professional Summary}
+
+Software Engineer with \textbf{2+ years of software development
+experience}, working across backend and frontend development.
+Strong experience in Python, Django, Django REST Framework,
+PostgreSQL, Redis, Docker, and REST API development, with
+additional experience in HTML, CSS, JavaScript, and React.js.
+Currently contributing to a large-scale \textbf{Ministry of Defence
+examination management platform} supporting thousands of users.
+Experienced in full-stack feature development, database
+optimization, asynchronous processing, authentication,
+authorization, and AI/LLM integration. Focused on building
+secure, scalable, and maintainable enterprise applications.
+
+%================ TECHNICAL SKILLS ================
+\section*{Technical Skills}
+
+\begin{itemize}
+
+\item \textbf{Programming:}
+Python, SQL
+
+\item \textbf{Backend:}
+Django, Django REST Framework (DRF), FastAPI, REST APIs
+
+\item \textbf{Frontend:}
+HTML, CSS, JavaScript, React.js
+
+\item \textbf{Databases \& Caching:}
+PostgreSQL, Redis, Query Optimization
+
+\item \textbf{Security:}
+JWT, RBAC, Authentication, Authorization
+
+\item \textbf{Asynchronous Processing:}
+Celery
+
+\item \textbf{DevOps \& Tools:}
+Docker, Docker Compose, Git, GitHub
+
+\item \textbf{AI \& LLM Integration:}
+OpenAI API, Ollama, Groq API
+
+\end{itemize}
+
+%================ PROFESSIONAL EXPERIENCE ================
+\section*{Professional Experience}
+
+\textbf{Software Engineer -- Full Stack Developer}
+\hfill
+\textbf{Jan 2025 -- Present}
+
+\textbf{Createch Software Pvt. Ltd.}
+\textbar\
+New Delhi, India
+
+\textit{Client: Ministry of Defence}
+
+\begin{itemize}
+
+\item Developed and maintained full-stack features for a
+large-scale Ministry of Defence examination management platform
+supporting thousands of users.
+
+\item Designed and deployed \textbf{25+ production-grade REST APIs}
+using Django REST Framework for candidate registration,
+examination workflows, evaluation, and reporting.
+
+\item Developed and integrated frontend interfaces using
+HTML, CSS, JavaScript, and React.js for backend-driven
+application workflows.
+
+\item Optimized PostgreSQL queries and implemented Redis
+caching to improve API responsiveness and application scalability.
+
+\item Implemented Celery-based asynchronous task processing
+for report generation and background operations.
+
+\item Developed secure authentication and role-based access control
+(RBAC) for sensitive examination workflows.
+
+\item Collaborated with cross-functional teams to develop,
+integrate, test, and deploy production-ready features.
+
+\end{itemize}
+
+\vspace{2pt}
+
+\textbf{Software Developer}
+\hfill
+\textbf{Oct 2024 -- Dec 2024}
+
+\textbf{Mobiloitte Technologies}
+\textbar\
+New Delhi, India
+
+\begin{itemize}
+
+\item Developed backend services and REST APIs using
+Python, Django, and FastAPI.
+
+\item Implemented JWT authentication, role-based authorization,
+and relational database models.
+
+\item Optimized SQL queries and containerized backend
+applications using Docker for consistent deployment.
+
+\end{itemize}
+
+%================ PERSONAL PROJECTS ================
+\section*{Personal Projects}
+
+\textbf{MindVerse AI -- AI-Powered Learning Platform}
+\hfill
+\href{https://github.com/sartaj05/mindverse-ai}{GitHub}
+
+\textit{Python, Django, DRF, PostgreSQL, JWT, Ollama, Groq API}
+
+\begin{itemize}
+
+\item Developed an AI-powered learning platform featuring
+quizzes, competitive battles, rewards, leaderboards,
+and performance analytics.
+
+\item Integrated Ollama and Groq API for automated question
+generation with fallback mechanisms for improved reliability.
+
+\item Designed reusable quiz workflows and REST APIs supporting
+multiple learning and competition features.
+
+\item Implemented JWT authentication, user management,
+achievement tracking, and modular backend architecture.
+
+\end{itemize}
+
+\vspace{2pt}
+
+\textbf{Document Image Summary Application}
+\hfill
+\href{https://github.com/sartaj05/chat-with-docs-image}{GitHub}
+
+\textit{Python, FastAPI, OpenAI API, Docker}
+
+\begin{itemize}
+
+\item Built an AI-powered application for extracting,
+processing, and summarizing content from PDFs and images.
+
+\item Developed FastAPI services for document validation,
+processing, and LLM-powered content analysis.
+
+\item Implemented asynchronous processing, structured
+exception handling, and Docker-based deployment.
+
+\end{itemize}
+
+%================ CERTIFICATIONS ================
+\section*{Certifications}
+
+\textbf{Master DevSecOps on Ubuntu}
+-- Koenig Solutions
+\hfill Oct 2026
+
+\textbf{React Full Stack Developer with PostgreSQL}
+-- Koenig Solutions
+\hfill Sep 2026
+
+\textbf{Advanced Artificial Intelligence and Machine Learning}
+-- Koenig Solutions
+\hfill Aug 2026
+
+%================ EDUCATION ================
+\section*{Education}
+
+\textbf{B.Tech -- Information Technology}
+\hfill
+\textbf{2020 -- 2024}
+
+Chaudhary Charan Singh University, Meerut (SCRIET)
+\hfill
+CGPA: 7.45/10
+
+\end{document}
