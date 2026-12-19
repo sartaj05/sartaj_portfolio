@@ -22,3 +22,8 @@ services:
         value: ""
       - key: CONTENT_DB_ENABLED
         value: "False"
+      # Render Free blocks outbound SMTP; leave these empty to use the form's email-draft fallback.
+      - key: EMAIL_HOST_USER
+        value: ""
+      - key: EMAIL_HOST_PASSWORD
+        value: ""

@@ -618,6 +618,19 @@ def contact(request):
     if request.method != 'POST':
         return render(request, 'portfolio/contact.html', _contact_context())
 
+    try:
+        return _process_contact_submission(request)
+    except Exception:
+        logger.exception('Unexpected error while processing portfolio contact form')
+        return _contact_error(
+            request,
+            'The form could not be processed. Please use the email link to send your message.',
+            status=500,
+        )
+
+
+def _process_contact_submission(request):
+
     name = request.POST.get('name', '').strip()
     email = request.POST.get('email', '').strip()
     subject = request.POST.get('subject', '').strip()
@@ -634,7 +647,7 @@ def contact(request):
     if not all([name, email, subject, message]):
         return _contact_error(request, 'All fields are required.')
     if not settings.EMAIL_HOST_USER or not settings.EMAIL_HOST_PASSWORD:
-        return _contact_error(request, 'Email delivery is not configured yet. Please use the direct email link below, or configure SMTP before deploying.', status=503)
+        return _contact_error(request, 'This free deployment cannot send email directly. Use the email link or open the prefilled email draft below.', status=503)
 
     email_body = f'''New contact form submission from your portfolio website:
 

@@ -138,12 +138,41 @@ document.addEventListener('DOMContentLoaded', () => {
                     body: new FormData(form),
                     headers: { 'X-Requested-With': 'XMLHttpRequest' }
                 });
+                const contentType = response.headers.get('content-type') || '';
+                if (!contentType.includes('application/json')) {
+                    await response.text();
+                    throw new Error('The message could not be sent from the website. You can open a prefilled email draft instead.');
+                }
                 const data = await response.json();
                 if (!response.ok || !data.success) throw new Error(data.message || 'Please try again.');
-                alertBox.innerHTML = `<div class="alert alert-success">${data.message}</div>`;
+                const success = document.createElement('div');
+                success.className = 'alert alert-success';
+                success.setAttribute('role', 'status');
+                success.textContent = data.message || 'Your message was sent.';
+                alertBox.replaceChildren(success);
                 form.reset();
             } catch (error) {
-                alertBox.innerHTML = `<div class="alert alert-warning">${error.message || 'Something went wrong. Please email me directly.'}</div>`;
+                const warning = document.createElement('div');
+                warning.className = 'alert alert-warning';
+                warning.setAttribute('role', 'alert');
+                warning.textContent = error.message || 'Something went wrong. Please email me directly.';
+                const draftLink = document.createElement('a');
+                const formData = new FormData(form);
+                const senderName = String(formData.get('name') || '').trim();
+                const senderEmail = String(formData.get('email') || '').trim();
+                const subject = String(formData.get('subject') || 'Portfolio contact').trim();
+                const message = String(formData.get('message') || '').trim();
+                const body = [
+                    `Name: ${senderName}`,
+                    `Email: ${senderEmail}`,
+                    '',
+                    message,
+                ].join('\n');
+                draftLink.href = `mailto:sartaj.ahamad0502@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                draftLink.className = 'contact-email-fallback';
+                draftLink.textContent = 'Open a prefilled email draft';
+                warning.append(document.createElement('br'), draftLink);
+                alertBox.replaceChildren(warning);
             } finally {
                 button.disabled = false;
                 button.innerHTML = original;

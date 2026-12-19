@@ -533,3 +533,14 @@ body.project-lightbox-open { overflow: hidden; }
 .blog-related-section .blog-card { min-height: 285px; }
 @media (max-width: 680px) { .blog-controls { padding: 14px; }.blog-filter-row { gap: 6px; }.blog-filter-btn { font-size: .63rem; }.blog-reading-progress b { right: 12px; }.blog-article p:first-of-type::first-letter { font-size: 2.8em; }.blog-code-block { box-shadow: 4px 4px 0 var(--lime); }.blog-code-block pre, .blog-article pre { padding: 17px; font-size: .74rem; }.blog-related-section { padding-top: 65px; } }
 @media (prefers-reduced-motion: reduce) { .blog-reading-progress span, .blog-filter-btn { transition: none; } }
+
+/* Contact form layout: keep both columns and controls shrink-safe at every width. */
+.lab-contact-grid { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+.lab-contact-grid > *, .lab-form-card, .lab-form-card form, .lab-form-card .field { min-width: 0; }
+.lab-form-card { width: 100%; box-sizing: border-box; }
+.lab-form-card input, .lab-form-card textarea { box-sizing: border-box; max-width: 100%; }
+.lab-form-card .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.contact-email-fallback { display: inline-block; margin-top: 8px; color: var(--blue-deep); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .lab-contact-grid { grid-template-columns: minmax(0, 1fr); }.lab-contact-grid > * { width: 100%; } }
+@media (max-width: 600px) { .lab-form-card .form-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }.lab-contact-grid { gap: 20px; }.contact-copy, .form-card { padding: 22px; }.contact-item { align-items: flex-start; }.contact-item > div:last-child { min-width: 0; }.contact-item a { overflow-wrap: anywhere; }.form-submit-row .btn { width: 100%; } }
+@media (max-width: 360px) { .contact-copy, .form-card { padding: 18px; }.form-card-heading h2 { font-size: 1.45rem; }.form-note { line-height: 1.6; } }
