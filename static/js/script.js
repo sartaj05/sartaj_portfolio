@@ -125,6 +125,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const form = document.getElementById('contactForm');
     if (form) {
+        const inquiryType = document.getElementById('inquiryType');
+        const projectFields = document.getElementById('projectInquiryFields');
+        const subjectLabel = document.getElementById('subjectLabel');
+        const subjectInput = document.getElementById('subject');
+        const messageLabel = document.getElementById('messageLabel');
+        const messageInput = document.getElementById('message');
+        const updateInquiryFields = () => {
+            const isProjectInquiry = inquiryType?.value === 'project';
+            if (projectFields) {
+                projectFields.hidden = !isProjectInquiry;
+                projectFields.disabled = !isProjectInquiry;
+            }
+            if (subjectLabel) subjectLabel.textContent = isProjectInquiry ? 'Project name or short title' : 'Subject';
+            if (subjectInput) subjectInput.placeholder = isProjectInquiry ? 'e.g. Customer booking platform' : 'What would you like to ask?';
+            if (messageLabel) messageLabel.textContent = isProjectInquiry ? 'What do you need built?' : 'Your message';
+            if (messageInput) messageInput.placeholder = isProjectInquiry
+                ? 'Describe the goal, main features, and any important requirements...'
+                : 'Tell me what you would like to discuss...';
+        };
+        inquiryType?.addEventListener('change', updateInquiryFields);
+        updateInquiryFields();
+
         form.addEventListener('submit', async event => {
             event.preventDefault();
             const button = document.getElementById('submitBtn');
@@ -172,6 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 success.textContent = data.message || 'Your message was sent.';
                 alertBox.replaceChildren(success);
                 form.reset();
+                updateInquiryFields();
             } catch (error) {
                 const warning = document.createElement('div');
                 warning.className = 'alert alert-warning';
@@ -183,9 +206,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 const senderEmail = String(formData.get('email') || '').trim();
                 const subject = String(formData.get('subject') || 'Portfolio contact').trim();
                 const message = String(formData.get('message') || '').trim();
+                const details = [
+                    ['Inquiry type', formData.get('inquiry_type')],
+                    ['Project type', formData.get('project_type')],
+                    ['Estimated budget', formData.get('budget_range')],
+                    ['Preferred timeline', formData.get('timeline')],
+                ].filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`);
                 const body = [
                     `Name: ${senderName}`,
                     `Email: ${senderEmail}`,
+                    ...details,
                     '',
                     message,
                 ].join('\n');

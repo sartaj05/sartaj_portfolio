@@ -636,6 +636,10 @@ def _process_contact_submission(request):
     email = request.POST.get('email', '').strip()
     subject = request.POST.get('subject', '').strip()
     message = request.POST.get('message', '').strip()
+    inquiry_type = request.POST.get('inquiry_type', 'general').strip()
+    project_type = request.POST.get('project_type', '').strip()
+    budget_range = request.POST.get('budget_range', '').strip()
+    timeline = request.POST.get('timeline', '').strip()
 
     if request.POST.get('website', '').strip():
         return _contact_error(request, 'Your message could not be sent. Please try again.')
@@ -647,14 +651,26 @@ def _process_contact_submission(request):
         return _contact_error(request, 'Please take a moment to review your message and try again.')
     if not all([name, email, subject, message]):
         return _contact_error(request, 'All fields are required.')
+    if inquiry_type not in {'general', 'project'}:
+        return _contact_error(request, 'Please choose a valid inquiry type.')
+    if inquiry_type == 'project' and not all([project_type, timeline]):
+        return _contact_error(request, 'Please select a project type and preferred timeline.')
     if not settings.EMAIL_HOST_USER or not settings.EMAIL_HOST_PASSWORD:
         return _contact_error(request, 'This free deployment cannot send email directly. Use the email link or open the prefilled email draft below.', status=503)
 
+    project_details = ''
+    if inquiry_type == 'project':
+        project_details = f'''Project type: {project_type}
+Estimated budget: {budget_range or 'Not provided'}
+Preferred timeline: {timeline}
+'''
     email_body = f'''New contact form submission from your portfolio website:
 
+Inquiry type: {'Project inquiry' if inquiry_type == 'project' else 'General message'}
 Name: {name}
 Email: {email}
 Subject: {subject}
+{project_details}
 
 Message:
 {message}

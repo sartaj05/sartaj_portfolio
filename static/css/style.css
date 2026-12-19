@@ -538,7 +538,13 @@ body.project-lightbox-open { overflow: hidden; }
 .lab-contact-grid { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
 .lab-contact-grid > *, .lab-form-card, .lab-form-card form, .lab-form-card .field { min-width: 0; }
 .lab-form-card { width: 100%; box-sizing: border-box; }
-.lab-form-card input, .lab-form-card textarea { box-sizing: border-box; max-width: 100%; }
+.lab-form-card input, .lab-form-card textarea, .lab-form-card select { box-sizing: border-box; max-width: 100%; }
+.lab-form-card select { width: 100%; border: 1px solid #cde6f1; border-radius: 12px; padding: 13px 14px; color: var(--ink); outline: 0; background: #f9fdff; font: inherit; transition: .25s ease; }
+.lab-form-card select:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(45,156,219,.11); background: #fff; }
+.project-inquiry-fields { min-width: 0; margin: 2px 0 20px; padding: 18px 16px 0; border: 1px solid rgba(14,134,201,.2); border-radius: 12px; background: rgba(232,249,255,.45); }
+.project-inquiry-fields[hidden] { display: none !important; }
+.project-inquiry-fields legend { padding: 0 7px; color: var(--blue-deep); font-size: .8rem; font-weight: 800; }
+.project-inquiry-fields > .form-note { margin: 0 0 16px; line-height: 1.6; }
 .lab-form-card .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .contact-email-fallback { display: inline-block; margin-top: 8px; color: var(--blue-deep); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) { .lab-contact-grid { grid-template-columns: minmax(0, 1fr); }.lab-contact-grid > * { width: 100%; } }
