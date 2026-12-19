@@ -107,6 +107,7 @@ def _contact_context(**extra):
     context = {
         'current_year': _current_year(),
         'form_started': int(time.time()),
+        'web3forms_access_key': settings.WEB3FORMS_ACCESS_KEY,
     }
     context.update(extra)
     return context

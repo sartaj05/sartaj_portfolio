@@ -132,6 +132,7 @@ EMAIL_HOST_USER = config("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
 DEFAULT_FROM_EMAIL = config("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER or "noreply@example.com")
 CONTACT_RECIPIENT = config("CONTACT_RECIPIENT", default="sartaj.ahamad0502@gmail.com")
+WEB3FORMS_ACCESS_KEY = config("WEB3FORMS_ACCESS_KEY", default="")
 
 # For development/testing without email credentials
 if not EMAIL_HOST_USER or not EMAIL_HOST_PASSWORD:

@@ -133,11 +133,32 @@ document.addEventListener('DOMContentLoaded', () => {
             button.disabled = true;
             button.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending...';
             try {
-                const response = await fetch(form.action, {
-                    method: 'POST',
-                    body: new FormData(form),
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
-                });
+                const formData = new FormData(form);
+                if (formData.get('website')) throw new Error('Your message could not be sent. Please email me directly.');
+
+                const accessKey = form.dataset.web3formsAccessKey;
+                let response;
+                if (accessKey) {
+                    const payload = Object.fromEntries(formData.entries());
+                    delete payload.csrfmiddlewaretoken;
+                    delete payload.form_started;
+                    delete payload.website;
+                    payload.access_key = accessKey;
+                    payload.from_name = 'Sartaj Ahamad Portfolio';
+                    payload.replyto = String(formData.get('email') || '').trim();
+                    payload.botcheck = '';
+                    response = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                } else {
+                    response = await fetch(form.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    });
+                }
                 const contentType = response.headers.get('content-type') || '';
                 if (!contentType.includes('application/json')) {
                     await response.text();
