@@ -279,8 +279,8 @@ def get_default_projects():
             'Ministry of Defence Examination Platform',
             'Backend systems for a large examination management platform with candidate, exam, evaluation, and reporting workflows.',
             'Python, Django REST Framework, PostgreSQL, Redis, Celery, RBAC',
-            role='Software Engineer - Python Backend',
-            built='25+ production APIs for registration, examination workflows, evaluation, and reporting, with query optimization, Redis caching, Celery tasks, RBAC, and audit logging.',
+            role='Software Engineer - Full Stack Developer',
+            built='Full-stack examination features, including React interfaces and 25+ production APIs for registration, examination workflows, evaluation, and reporting. PostgreSQL query optimization, Redis caching, Celery tasks, RBAC, and audit logging support the platform.',
             result='Delivered 25+ production APIs for a platform supporting thousands of users. PostgreSQL query optimization and Redis caching improved responsiveness; Celery, role-based access, and audit logging support the workflows.',
         ),
         _project(
@@ -439,10 +439,10 @@ def get_default_experiences():
     return [
         _experience(
             'Createch Software Pvt. Ltd.',
-            'Software Engineer - Python Backend',
+            'Software Engineer - Full Stack Developer',
             'Jan 2025 - Present',
             'Client: Ministry of Defence',
-            'Developing backend modules for an examination management platform supporting thousands of users. Delivered 25+ production-grade Django REST APIs for registration, examination workflows, evaluation, and reporting. Improved responsiveness through PostgreSQL query optimization and Redis caching; implemented Celery task processing, RBAC, and audit logging.',
+            'Developing and maintaining full-stack features for an examination management platform supporting thousands of users. Delivered 25+ production-grade Django REST APIs for registration, examination workflows, evaluation, and reporting, and developed React interfaces for backend-driven workflows. Improved responsiveness through PostgreSQL query optimization and Redis caching; implemented Celery task processing, RBAC, and audit logging.',
             'Python, Django REST Framework, PostgreSQL, Redis, Celery, JWT, RBAC',
         ),
         _experience(
@@ -491,8 +491,8 @@ def index(request):
         'recent_experience': get_experiences()[0],
         'skills_by_category': get_skills(),
         'current_year': _current_year(),
-        'seo_title': 'Sartaj Ahamad | Python Backend Engineer Portfolio',
-        'seo_description': 'Portfolio of Sartaj Ahamad, a Python backend engineer building Django APIs, PostgreSQL systems, async workflows, and AI products.',
+        'seo_title': 'Sartaj Ahamad | Full-Stack Software Engineer Portfolio',
+        'seo_description': 'Portfolio of Sartaj Ahamad, a full-stack software engineer building React interfaces, Python APIs, PostgreSQL systems, and AI-assisted products.',
     }
     return render(request, 'portfolio/index.html', context)
 
@@ -501,8 +501,8 @@ def about(request):
     return render(request, 'portfolio/about.html', {
         'skills_by_category': get_skills(),
         'current_year': _current_year(),
-        'seo_title': 'About Sartaj Ahamad | Python Backend Engineer',
-        'seo_description': 'Learn about Sartaj Ahamad, a Python backend engineer focused on secure APIs, reliable data systems, and thoughtful product engineering.',
+        'seo_title': 'About Sartaj Ahamad | Full-Stack Software Engineer',
+        'seo_description': 'Learn about Sartaj Ahamad, a full-stack software engineer building React interfaces, secure Python APIs, and reliable data systems.',
     })
 
 

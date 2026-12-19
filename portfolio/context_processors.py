@@ -3,10 +3,10 @@ import json
 from django.conf import settings
 
 
-DEFAULT_TITLE = "Sartaj Ahamad | Python Backend Engineer"
+DEFAULT_TITLE = "Sartaj Ahamad | Full-Stack Software Engineer"
 DEFAULT_DESCRIPTION = (
-    "Sartaj Ahamad is a Python backend engineer building secure Django REST APIs, "
-    "PostgreSQL systems, async workflows, and practical AI integrations."
+    "Sartaj Ahamad is a full-stack software engineer building React interfaces, "
+    "secure Python APIs, PostgreSQL systems, and practical AI integrations."
 )
 
 
@@ -33,13 +33,14 @@ def site_metadata(request):
                     "@id": person_id,
                     "name": "Sartaj Ahamad",
                     "url": site_url,
-                    "jobTitle": "Python Backend Engineer",
+                    "jobTitle": "Software Engineer - Full Stack Developer",
                     "sameAs": [
                         "https://github.com/sartaj05",
                         "https://www.linkedin.com/in/sartaj-ahamad-243234215/",
                     ],
                     "knowsAbout": [
                         "Python",
+                        "React.js",
                         "Django REST Framework",
                         "PostgreSQL",
                         "Distributed systems",
