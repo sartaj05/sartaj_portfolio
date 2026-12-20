@@ -262,6 +262,47 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const caseShareButton = document.querySelector('[data-case-share]');
+    const caseCopyButton = document.querySelector('[data-case-copy]');
+    const caseShareStatus = document.querySelector('[data-case-share-status]');
+    const copyCaseStudyUrl = async () => {
+        let copied = false;
+        try {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(window.location.href);
+                copied = true;
+            } else {
+                const field = document.createElement('textarea');
+                field.value = window.location.href;
+                field.setAttribute('readonly', '');
+                field.style.position = 'fixed';
+                field.style.opacity = '0';
+                document.body.append(field);
+                field.select();
+                copied = document.execCommand('copy');
+                field.remove();
+            }
+        } catch (_) {
+            copied = false;
+        }
+        if (caseShareStatus) caseShareStatus.textContent = copied ? 'Case study link copied.' : 'Copy failed. Select the page address to share it.';
+        return copied;
+    };
+    caseShareButton?.addEventListener('click', async () => {
+        if (!navigator.share) {
+            await copyCaseStudyUrl();
+            return;
+        }
+        try {
+            await navigator.share({ title: document.title, url: window.location.href });
+            if (caseShareStatus) caseShareStatus.textContent = 'Share sheet opened.';
+        } catch (error) {
+            if (error?.name === 'AbortError') return;
+            await copyCaseStudyUrl();
+        }
+    });
+    caseCopyButton?.addEventListener('click', copyCaseStudyUrl);
+
     const caseSections = document.querySelectorAll('.case-study-main :is(.case-study-block, .case-study-decision)[id]');
     const caseNavLinks = [...document.querySelectorAll('[data-case-study-nav] a')];
     const caseStudyMain = document.querySelector('.case-study-main');
