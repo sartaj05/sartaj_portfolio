@@ -204,7 +204,11 @@ def _project(
         for tech in tech_list[:4]
     ]
     screenshot_list = [
-        SimpleNamespace(image_url=item, alt_text=f'{title} project screenshot', caption='Project interface preview')
+        SimpleNamespace(
+            image_url=item['url'] if isinstance(item, dict) else item,
+            alt_text=item.get('alt', f'{title} project screenshot') if isinstance(item, dict) else f'{title} project screenshot',
+            caption=item.get('caption', 'Project interface preview') if isinstance(item, dict) else 'Project interface preview',
+        )
         for item in (screenshot_urls or [])
     ]
     return SimpleNamespace(
@@ -375,6 +379,18 @@ def get_default_projects():
                 {'label': 'PostgreSQL', 'detail': 'Platform and school schemas', 'node_type': 'data'},
                 {'label': 'Redis / worker', 'detail': 'Notifications and operations', 'node_type': 'worker'},
                 {'label': 'Provider services', 'detail': 'Payments, messaging, storage, Firebase', 'node_type': 'external'},
+            ],
+            screenshot_urls=[
+                {
+                    'url': '/static/images/projects/eduflow-school-admin-dashboard.png',
+                    'alt': 'EduFlow school administrator dashboard showing school navigation, student and employee totals, attendance, and quick links',
+                    'caption': 'School admin workspace — school overview, people, academics, fees, exams, and attendance at a glance.',
+                },
+                {
+                    'url': '/static/images/projects/eduflow-student-portal.png',
+                    'alt': 'EduFlow student portal showing attendance, assignments, fee balance, library loans, and learning navigation',
+                    'caption': 'Student portal — a role-specific view of attendance, assignments, fees, library, documents, and messages.',
+                },
             ],
         ),
     ]
