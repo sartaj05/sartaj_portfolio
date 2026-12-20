@@ -292,9 +292,45 @@
 .experience-inspector-done { padding: 11px 15px; border: 1px solid var(--lime); border-radius: 5px; color: var(--ink); background: var(--lime); cursor: pointer; font: 800 .72rem/1 'DM Sans', sans-serif; }
 .experience-inspector-done:hover, .experience-inspector-done:focus-visible { color: var(--ink); background: #dcff91; }
 
+/* A cinematic case-study spotlight for the project index. */
+.project-focus-button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: 20px; padding: 12px 13px; border: 1px solid var(--ink); border-radius: 4px; color: #fff; background: linear-gradient(110deg, #12364e, #0a2033 70%, #1b5b74); box-shadow: 4px 4px 0 var(--lime); cursor: pointer; font: 800 .72rem/1 'DM Sans', sans-serif; text-align: left; transition: translate .22s ease, box-shadow .22s ease, color .22s ease; }
+.project-focus-button i { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid rgba(147, 233, 255, .42); border-radius: 50%; color: var(--cyan); }
+.project-focus-button:hover, .project-focus-button:focus-visible { color: var(--lime); translate: 2px 2px; box-shadow: 2px 2px 0 var(--ink); }
+.project-focus-button[hidden] { display: none; }
+.project-spotlight { position: fixed; inset: 50% auto auto 50%; width: min(1000px, calc(100% - 32px)); max-width: none; max-height: min(84vh, 780px); margin: 0; padding: 0; overflow: auto; transform: translate(-50%, -50%); border: 1px solid rgba(147, 233, 255, .6); border-radius: 12px; color: #eaf7ff; background: #081b2c; box-shadow: 0 30px 110px rgba(2, 19, 32, .55), 8px 8px 0 rgba(200, 241, 105, .9); }
+.project-spotlight[open] { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); animation: projectSpotlightArrival 440ms cubic-bezier(.16, 1, .3, 1) both; }
+.project-spotlight::backdrop { background: rgba(4, 20, 33, .76); backdrop-filter: blur(10px) saturate(.75); }
+.project-spotlight-top { position: absolute; z-index: 3; top: 16px; left: 18px; right: 18px; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--cyan); font: 900 .62rem/1 'DM Sans', sans-serif; letter-spacing: .14em; pointer-events: none; }
+.project-spotlight-close { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(147, 233, 255, .42); border-radius: 50%; color: #fff; background: rgba(7, 29, 47, .78); cursor: pointer; font-size: 1.15rem; pointer-events: auto; transition: rotate .24s ease, color .24s ease, background .24s ease; }
+.project-spotlight-close:hover, .project-spotlight-close:focus-visible { rotate: 90deg; color: var(--ink); background: var(--lime); }
+.project-spotlight-visual { position: relative; display: grid; place-items: center; min-height: 100%; padding: 78px 28px 32px; overflow: hidden; isolation: isolate; background: radial-gradient(circle at 50% 48%, rgba(53, 161, 204, .28), transparent 48%), linear-gradient(150deg, #153b54, #071a2b 75%); }
+.project-spotlight-visual::before { content: ''; position: absolute; z-index: -1; inset: 0; opacity: .35; background-image: linear-gradient(rgba(147, 233, 255, .12) 1px, transparent 1px), linear-gradient(90deg, rgba(147, 233, 255, .12) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(transparent, #000 18%, #000 85%, transparent); }
+.project-spotlight-visual img { position: relative; z-index: 1; display: block; width: 100%; max-height: 440px; aspect-ratio: 1.25; object-fit: contain; border: 1px solid rgba(147, 233, 255, .35); border-radius: 6px; background: rgba(255, 255, 255, .94); box-shadow: 0 20px 60px rgba(0, 0, 0, .35); animation: spotlightImageArrival 620ms cubic-bezier(.16, 1, .3, 1) both; }
+.project-spotlight-scan { position: absolute; z-index: 2; inset: 0 0 auto; height: 30%; opacity: .5; pointer-events: none; background: linear-gradient(transparent, rgba(147, 233, 255, .12), transparent); animation: spotlightScan 4.5s ease-in-out infinite; }
+.project-spotlight-orbit { position: absolute; z-index: 0; width: 82%; aspect-ratio: 1; border: 1px dashed rgba(147, 233, 255, .36); border-radius: 50%; animation: rotateSlow 28s linear infinite; }
+.project-spotlight-body { min-width: 0; padding: clamp(26px, 4vw, 42px); background: radial-gradient(circle at 100% 0, rgba(72, 184, 237, .16), transparent 38%), linear-gradient(145deg, #102f47, #081b2c 80%); }
+.project-spotlight-body > .section-number { color: var(--lime); font-size: .57rem; }
+.project-spotlight-body h2 { margin: 17px 0 12px; color: #fff; font: 800 clamp(1.65rem, 3.2vw, 2.55rem)/1.03 Manrope, sans-serif; letter-spacing: -.065em; overflow-wrap: anywhere; }
+.project-spotlight-description { margin: 0 0 23px; color: #b9d3e0; font-size: .9rem; line-height: 1.68; }
+.project-spotlight-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.project-spotlight-facts > div { min-width: 0; padding: 12px; border: 1px solid rgba(147, 233, 255, .18); border-radius: 5px; background: rgba(147, 233, 255, .045); }
+.project-spotlight-facts span { display: block; margin-bottom: 7px; color: var(--cyan); font-size: .53rem; font-weight: 900; letter-spacing: .12em; }
+.project-spotlight-facts strong { display: block; color: #eaf7ff; font-size: .73rem; line-height: 1.5; overflow-wrap: anywhere; }
+.project-spotlight-outcome { grid-column: 1 / -1; }
+.project-spotlight .tag-row { margin-top: 16px; }
+.project-spotlight .tag { color: #d9f4ff; border-color: rgba(147, 233, 255, .22); background: rgba(147, 233, 255, .07); }
+.project-spotlight-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 24px; padding-top: 19px; border-top: 1px solid rgba(147, 233, 255, .17); }
+.project-spotlight-actions .btn { padding: 12px 14px; border-radius: 5px; font-size: .74rem; }
+.project-spotlight-external { display: inline-flex; align-items: center; gap: 7px; color: var(--cyan); font-size: .74rem; font-weight: 800; text-decoration: underline; text-decoration-color: rgba(147, 233, 255, .4); text-underline-offset: 4px; }
+.project-spotlight-external:hover { color: var(--lime); }
+.project-spotlight-external[hidden] { display: none; }
+
 @keyframes profileRingOrbit { to { rotate: 360deg; } }
 @keyframes profileScan { 0%, 100% { translate: 0 -40%; opacity: .1; } 50% { translate: 0 260%; opacity: .7; } }
 @keyframes inspectorArrival { from { opacity: 0; translate: 0 16px; scale: .94; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes projectSpotlightArrival { from { opacity: 0; translate: 0 18px; scale: .96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes spotlightImageArrival { from { opacity: 0; transform: perspective(850px) rotateY(-12deg) translateX(-12px) scale(.97); } to { opacity: 1; transform: perspective(850px) rotateY(0) translateX(0) scale(1); } }
+@keyframes spotlightScan { 0%, 100% { translate: 0 -40%; opacity: .1; } 50% { translate: 0 360%; opacity: .6; } }
 
 @media (max-width: 900px) {
     .hero-lab { padding-top: 128px; }
@@ -320,6 +356,11 @@
     .profile-orbit-controls { margin-bottom: 18px; }
     .experience-inspector { max-height: min(88vh, 760px); border-radius: 8px; box-shadow: 5px 5px 0 var(--lime); }
     .experience-inspector-footer { align-items: flex-start; flex-direction: column; }
+    .project-spotlight[open] { grid-template-columns: minmax(0, 1fr); }
+    .project-spotlight-visual { min-height: 250px; padding: 68px 22px 20px; }
+    .project-spotlight-visual img { max-height: 280px; aspect-ratio: 1.4; }
+    .project-spotlight-orbit { width: 68%; }
+    .project-spotlight-body { padding: 24px; }
 }
 @media (max-width: 420px) {
     .hero-lab h1 { font-size: clamp(2.65rem, 11.5vw, 3.2rem); letter-spacing: -.075em; }
@@ -327,6 +368,12 @@
     .hero-stage .terminal-window { width: calc(100% - 8px); }
     .assembly-toggle { right: 0; bottom: 0; }
     .terminal-orbit-hint { bottom: 41px; }
+    .project-spotlight { width: calc(100% - 18px); max-height: 90vh; }
+    .project-spotlight-visual { min-height: 220px; }
+    .project-spotlight-body { padding: 20px; }
+    .project-spotlight-facts { grid-template-columns: minmax(0, 1fr); }
+    .project-spotlight-outcome { grid-column: auto; }
+    .project-spotlight-actions { align-items: flex-start; flex-direction: column; }
 }
 @media (min-width: 1600px) {
     .hero-lab .hero-grid { gap: 46px; }
@@ -336,4 +383,6 @@
 @media (prefers-reduced-motion: reduce) {
     .profile-orbit-ring-one, .profile-orbit-ring-two, .profile-face-scan { animation: none !important; }
     .experience-inspector[open] { animation: none; }
+    .project-spotlight[open], .project-spotlight-visual img { animation: none; }
+    .project-spotlight-orbit { animation: none; }
 }

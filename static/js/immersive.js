@@ -6,6 +6,7 @@
         initializeParticleAssembly();
         initializeProfileOrbit();
         initializeTerminalOrbit();
+        initializeProjectSpotlight();
         initializeExperienceInspector();
     });
 
@@ -354,6 +355,65 @@
             });
         });
         dialog.querySelector('[data-experience-close]')?.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+        });
+    }
+
+    function initializeProjectSpotlight() {
+        const dialog = document.querySelector('[data-project-spotlight]');
+        if (!dialog || typeof dialog.showModal !== 'function') return;
+
+        const fields = {
+            index: dialog.querySelector('[data-spotlight-index]'),
+            image: dialog.querySelector('[data-spotlight-image]'),
+            title: dialog.querySelector('[data-spotlight-title]'),
+            description: dialog.querySelector('[data-spotlight-description]'),
+            role: dialog.querySelector('[data-spotlight-role]'),
+            built: dialog.querySelector('[data-spotlight-built]'),
+            result: dialog.querySelector('[data-spotlight-result]'),
+            tech: dialog.querySelector('[data-spotlight-tech]'),
+            caseStudy: dialog.querySelector('[data-spotlight-case-study]'),
+            code: dialog.querySelector('[data-spotlight-code]'),
+            live: dialog.querySelector('[data-spotlight-live]')
+        };
+
+        document.querySelectorAll('[data-project-focus]').forEach(button => {
+            button.hidden = false;
+            button.addEventListener('click', () => {
+                const card = button.closest('.project-spotlight-card');
+                if (!card) return;
+                const title = card.querySelector('.project-content h2')?.textContent.trim() || 'Selected project';
+                const facts = [...card.querySelectorAll('.case-study-details > div')];
+                const getFact = label => facts.find(fact => fact.querySelector('strong')?.textContent.trim().toLowerCase() === label)?.querySelector('p')?.textContent.trim() || '';
+                const caseStudy = card.querySelector('[data-project-link="case-study"]');
+                const code = card.querySelector('[data-project-link="code"]');
+                const live = card.querySelector('[data-project-link="live"]');
+
+                fields.index.textContent = card.querySelector('.project-card-top > span')?.textContent.trim() || 'PROJECT / SELECTED';
+                fields.title.textContent = title;
+                fields.description.textContent = card.querySelector('.project-content > p')?.textContent.trim() || '';
+                fields.role.textContent = getFact('role');
+                fields.built.textContent = getFact('built');
+                fields.result.textContent = getFact('result');
+                fields.image.src = card.dataset.previewImage || '';
+                fields.image.alt = `${title} project preview`;
+                fields.caseStudy.href = caseStudy?.href || '#';
+                [[fields.code, code], [fields.live, live]].forEach(([target, source]) => {
+                    target.hidden = !source;
+                    if (source) target.href = source.href;
+                });
+                fields.tech.replaceChildren(...[...card.querySelectorAll('.project-content .tag-row .tag')].map(source => {
+                    const tag = document.createElement('span');
+                    tag.className = 'tag';
+                    tag.textContent = source.textContent.trim();
+                    return tag;
+                }));
+                dialog.showModal();
+            });
+        });
+
+        dialog.querySelector('[data-spotlight-close]')?.addEventListener('click', () => dialog.close());
         dialog.addEventListener('click', event => {
             if (event.target === dialog) dialog.close();
         });
