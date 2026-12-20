@@ -25,13 +25,16 @@
         <div class="hero-stage" data-reveal>
             <div class="stage-grid-label">WORKSPACE / 001</div>
             <canvas class="hero-assembly-canvas" data-assembly-canvas aria-hidden="true"></canvas>
-            <div class="terminal-window tilt-card" data-cursor-rotate-card aria-label="Portfolio terminal card responds to cursor movement">
+            <div class="terminal-window" data-cursor-rotate-card data-terminal-rotator tabindex="0" role="group" aria-label="Interactive portfolio terminal card. Move the pointer or drag to rotate it 360 degrees, scroll to zoom, or use arrow keys.">
                 <div class="terminal-topbar">
                     <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
                     <span>~/sartaj/portfolio</span>
                     <b>LIVE</b>
                     <button class="terminal-replay" type="button" data-terminal-replay aria-label="Replay terminal animation" title="Replay terminal animation" hidden>
                         <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                    </button>
+                    <button class="terminal-orbit-reset" type="button" data-terminal-reset aria-label="Reset terminal card rotation" title="Reset card view">
+                        <i class="fa-solid fa-cube" aria-hidden="true"></i>
                     </button>
                 </div>
                 <span class="terminal-boot-sweep" aria-hidden="true"></span>
@@ -58,6 +61,7 @@
                 <span data-assembly-label>Replay particle assembly</span>
                 <i class="fa-solid fa-atom" aria-hidden="true"></i>
             </button>
+            <span class="terminal-orbit-hint">MOVE POINTER OR DRAG · SCROLL TO ZOOM</span>
         </div>
     </div>
     <div class="container hero-bottom"><span class="scroll-cue"><i class="fa-solid fa-arrow-down"></i> Scroll to inspect the work</span><span class="hero-index">01 — 05</span></div>

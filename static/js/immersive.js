@@ -5,6 +5,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         initializeParticleAssembly();
         initializeProfileOrbit();
+        initializeTerminalOrbit();
         initializeExperienceInspector();
     });
 
@@ -204,9 +205,18 @@
             orbit.classList.add('is-dragging');
         });
         orbit.addEventListener('pointermove', event => {
-            if (!drag) return;
-            yaw = drag.yaw + (event.clientX - drag.x) * .58;
-            pitch = Math.max(-70, Math.min(70, drag.pitch - (event.clientY - drag.y) * .42));
+            if (drag) {
+                yaw = drag.yaw + (event.clientX - drag.x) * .58;
+                pitch = Math.max(-70, Math.min(70, drag.pitch - (event.clientY - drag.y) * .42));
+                render();
+                return;
+            }
+            if (event.pointerType === 'touch') return;
+            const rect = orbit.getBoundingClientRect();
+            const horizontal = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+            const vertical = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+            yaw = (horizontal - .5) * 360;
+            pitch = (.5 - vertical) * 115;
             render();
         });
         const release = event => {
@@ -231,6 +241,79 @@
                 render(true);
             } else if (event.key === '+' || event.key === '=') {
                 event.preventDefault(); zoom = Math.min(1.28, zoom + .08); render(true);
+            } else if (event.key === '-') {
+                event.preventDefault(); zoom = Math.max(.78, zoom - .08); render(true);
+            } else if (event.key === 'Home') {
+                event.preventDefault(); reset();
+            }
+        });
+        resetButton?.addEventListener('click', reset);
+        render();
+    }
+
+    function initializeTerminalOrbit() {
+        const terminal = document.querySelector('[data-terminal-rotator]');
+        const resetButton = document.querySelector('[data-terminal-reset]');
+        if (!terminal) return;
+
+        let yaw = -5;
+        let pitch = -3;
+        let zoom = 1;
+        let drag = null;
+        const render = (animate = false) => {
+            if (animate) terminal.classList.add('terminal-card-settling');
+            else terminal.classList.remove('terminal-card-settling');
+            terminal.style.transform = `perspective(1100px) rotateX(${pitch}deg) rotateY(${yaw}deg) rotateZ(1deg) scale(${zoom})`;
+            if (animate) window.setTimeout(() => terminal.classList.remove('terminal-card-settling'), 430);
+        };
+        const reset = () => { yaw = -5; pitch = -3; zoom = 1; render(true); };
+        const onControl = target => target instanceof Element && Boolean(target.closest('button, a, input, select, textarea'));
+
+        terminal.addEventListener('pointermove', event => {
+            if (drag) {
+                yaw = drag.yaw + (event.clientX - drag.x) * .72;
+                pitch = Math.max(-72, Math.min(72, drag.pitch - (event.clientY - drag.y) * .48));
+                render();
+                return;
+            }
+            if (event.pointerType === 'touch' || onControl(event.target)) return;
+            const rect = terminal.getBoundingClientRect();
+            const baseLeft = rect.left + (rect.width - terminal.offsetWidth) / 2;
+            const baseTop = rect.top + (rect.height - terminal.offsetHeight) / 2;
+            const horizontal = Math.max(0, Math.min(1, (event.clientX - baseLeft) / terminal.offsetWidth));
+            const vertical = Math.max(0, Math.min(1, (event.clientY - baseTop) / terminal.offsetHeight));
+            yaw = (horizontal - .5) * 360;
+            pitch = (.5 - vertical) * 92;
+            render();
+        });
+        terminal.addEventListener('pointerdown', event => {
+            if (onControl(event.target) || (event.button !== 0 && event.pointerType === 'mouse')) return;
+            drag = { x: event.clientX, y: event.clientY, yaw, pitch };
+            terminal.setPointerCapture(event.pointerId);
+            terminal.classList.add('is-orbit-dragging');
+        });
+        const release = event => {
+            if (!drag) return;
+            drag = null;
+            terminal.classList.remove('is-orbit-dragging');
+            if (terminal.hasPointerCapture(event.pointerId)) terminal.releasePointerCapture(event.pointerId);
+        };
+        terminal.addEventListener('pointerup', release);
+        terminal.addEventListener('pointercancel', release);
+        terminal.addEventListener('wheel', event => {
+            event.preventDefault();
+            zoom = Math.max(.78, Math.min(1.24, zoom + (event.deltaY < 0 ? .045 : -.045)));
+            render();
+        }, { passive: false });
+        terminal.addEventListener('keydown', event => {
+            const moves = { ArrowLeft: [-18, 0], ArrowRight: [18, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] };
+            if (moves[event.key]) {
+                event.preventDefault();
+                yaw += moves[event.key][0];
+                pitch = Math.max(-72, Math.min(72, pitch + moves[event.key][1]));
+                render(true);
+            } else if (event.key === '+' || event.key === '=') {
+                event.preventDefault(); zoom = Math.min(1.24, zoom + .08); render(true);
             } else if (event.key === '-') {
                 event.preventDefault(); zoom = Math.max(.78, zoom - .08); render(true);
             } else if (event.key === 'Home') {
