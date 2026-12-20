@@ -411,6 +411,21 @@
                 }));
                 dialog.showModal();
             });
+
+            const card = button.closest('.project-spotlight-card');
+            const visual = card?.querySelector('.project-visual');
+            const preview = card?.dataset.previewImage;
+            if (visual && preview && !visual.querySelector('.project-card-preview-image')) {
+                const image = document.createElement('img');
+                image.className = 'project-card-preview-image';
+                image.src = preview;
+                image.alt = '';
+                image.setAttribute('aria-hidden', 'true');
+                image.loading = 'lazy';
+                image.decoding = 'async';
+                visual.classList.add('has-preview');
+                visual.prepend(image);
+            }
         });
 
         dialog.querySelector('[data-spotlight-close]')?.addEventListener('click', () => dialog.close());
