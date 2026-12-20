@@ -62,6 +62,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const tags = card.dataset.projectTags || '';
         return filter === 'all' || (filter === 'data'
             ? /data|openai|ai\/ml|chatbot|streamlit|ollama|groq/.test(tags)
+            : filter === 'client'
+                ? /react|flutter|vite|expo|typescript/.test(tags)
             : tags.includes(filter));
     };
     const filterProjectCards = filter => {
