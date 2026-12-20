@@ -312,6 +312,12 @@
 .portfolio-share-status { display: block; min-height: 1.25em; margin-top: 8px; color: var(--blue-deep); font-size: .68rem; font-weight: 700; }
 .project-results-status { display: flex; align-items: center; gap: 8px; margin: -13px 0 18px; color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .03em; }
 .project-results-status::before { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(200, 241, 105, .18); content: ''; }
+.project-browser-controls { display: grid; justify-items: end; gap: 10px; width: min(100%, 650px); }
+.project-search-field { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 7px 10px; width: min(100%, 340px); }
+.project-search-field > span { grid-column: 1 / -1; color: var(--blue-deep); font-size: .62rem; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
+.project-search-field > i { color: var(--blue); font-size: .8rem; }
+.project-search-field input { min-width: 0; width: 100%; height: 39px; padding: 8px 11px; border: 1px solid rgba(16, 42, 67, .24); border-radius: 4px; color: var(--ink); background: rgba(255, 255, 255, .78); font: 600 .72rem/1.3 'DM Sans', sans-serif; transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+.project-search-field input:focus { outline: none; border-color: var(--blue); background: #fff; box-shadow: 0 0 0 3px rgba(45, 156, 219, .14); }
 .filter-btn small { display: inline-grid; place-items: center; min-width: 21px; height: 20px; margin-left: 4px; padding-inline: 4px; border: 1px solid rgba(16, 42, 67, .14); border-radius: 3px; color: var(--blue-deep); background: rgba(16, 42, 67, .06); font-size: .55rem; font-weight: 900; line-height: 1; transition: color .25s ease, background .25s ease, border-color .25s ease; }
 .filter-btn:hover small, .filter-btn.active small { border-color: rgba(255, 255, 255, .2); color: var(--lime); background: rgba(255, 255, 255, .1); }
 .case-study-progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; margin: 6px 0 10px; }
@@ -412,6 +418,8 @@
     .project-spotlight-body { padding: 24px; }
     .case-study-hero-preview { justify-self: start; width: min(100%, 520px); margin: 8px 4px 0; }
     .case-study-verification { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .project-browser-controls { justify-items: start; width: 100%; margin-top: 16px; }
+    .project-search-field { width: 100%; }
 }
 @media (max-width: 420px) {
     .hero-lab h1 { font-size: clamp(2.65rem, 11.5vw, 3.2rem); letter-spacing: -.075em; }

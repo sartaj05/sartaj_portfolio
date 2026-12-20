@@ -58,44 +58,67 @@ document.addEventListener('DOMContentLoaded', () => {
     const projectCards = document.querySelectorAll('[data-project-tags]');
     const emptyFilter = document.querySelector('.empty-filter');
     const projectResults = document.querySelector('[data-project-results]');
-    const projectMatchesFilter = (card, filter) => {
+    const projectSearch = document.querySelector('[data-project-search]');
+    let activeProjectFilter = 'all';
+    const normalizeProjectSearch = value => (value || '').toLowerCase().trim();
+    const projectMatchesFilter = (card, filter, query = '') => {
         const tags = card.dataset.projectTags || '';
-        return filter === 'all' || (filter === 'data'
+        const matchesCategory = filter === 'all' || (filter === 'data'
             ? /data|openai|ai\/ml|chatbot|streamlit|ollama|groq/.test(tags)
             : filter === 'client'
                 ? /react|flutter|vite|expo|typescript/.test(tags)
-            : tags.includes(filter));
+                : tags.includes(filter));
+        const searchableText = `${card.textContent || ''} ${tags}`.toLowerCase();
+        return matchesCategory && searchableText.includes(query);
     };
     const filterProjectCards = filter => {
+        const query = normalizeProjectSearch(projectSearch?.value);
         let visible = 0;
         projectCards.forEach(card => {
-            const show = projectMatchesFilter(card, filter);
+            const show = projectMatchesFilter(card, filter, query);
             card.style.display = show ? '' : 'none';
             if (show) visible += 1;
         });
         const activeButton = [...filterButtons].find(button => button.dataset.filter === filter);
         const category = activeButton?.textContent.replace(/\s+\d+\s*$/, '').trim() || 'projects';
+        filterButtons.forEach(button => {
+            const count = [...projectCards].filter(card => projectMatchesFilter(card, button.dataset.filter, query)).length;
+            const countLabel = button.querySelector('[data-filter-count]');
+            if (countLabel) countLabel.textContent = String(count).padStart(2, '0');
+        });
         if (projectResults) {
-            projectResults.textContent = filter === 'all'
-                ? `Showing all ${visible} projects`
-                : `Showing ${visible} ${visible === 1 ? 'project' : 'projects'} in ${category}`;
+            if (query && filter === 'all') {
+                projectResults.textContent = `Showing ${visible} of ${projectCards.length} projects for “${query}”`;
+            } else if (query) {
+                projectResults.textContent = `Showing ${visible} ${visible === 1 ? 'project' : 'projects'} in ${category} for “${query}”`;
+            } else {
+                projectResults.textContent = filter === 'all'
+                    ? `Showing all ${visible} projects`
+                    : `Showing ${visible} ${visible === 1 ? 'project' : 'projects'} in ${category}`;
+            }
         }
-        if (emptyFilter) emptyFilter.hidden = visible !== 0;
+        if (emptyFilter) {
+            emptyFilter.textContent = query
+                ? `No projects matched “${query}”. Try a different search.`
+                : 'No projects in this category yet - more are on the way.';
+            emptyFilter.hidden = visible !== 0;
+        }
     };
-    filterButtons.forEach(button => {
-        const count = [...projectCards].filter(card => projectMatchesFilter(card, button.dataset.filter)).length;
-        const countLabel = button.querySelector('[data-filter-count]');
-        if (countLabel) countLabel.textContent = String(count).padStart(2, '0');
-    });
-    filterProjectCards('all');
+    filterProjectCards(activeProjectFilter);
     filterButtons.forEach(button => button.addEventListener('click', () => {
         // Capture positions before the grid changes so the motion layer can animate reflow.
         document.dispatchEvent(new CustomEvent('portfolio:filter-start'));
+        activeProjectFilter = button.dataset.filter;
         filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
         filterButtons.forEach(item => item.classList.toggle('active', item === button));
-        filterProjectCards(button.dataset.filter);
+        filterProjectCards(activeProjectFilter);
         document.dispatchEvent(new CustomEvent('portfolio:filter-end'));
     }));
+    projectSearch?.addEventListener('input', () => {
+        document.dispatchEvent(new CustomEvent('portfolio:filter-start'));
+        filterProjectCards(activeProjectFilter);
+        document.dispatchEvent(new CustomEvent('portfolio:filter-end'));
+    });
     filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item.classList.contains('active'))));
 
     const blogCards = [...document.querySelectorAll('[data-blog-card]')];
