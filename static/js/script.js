@@ -149,6 +149,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const subjectInput = document.getElementById('subject');
         const messageLabel = document.getElementById('messageLabel');
         const messageInput = document.getElementById('message');
+        const briefType = document.querySelector('[data-brief-type]');
+        const briefBudget = document.querySelector('[data-brief-budget]');
+        const briefTimeline = document.querySelector('[data-brief-timeline]');
+        const updateProjectBrief = () => {
+            const projectType = document.getElementById('projectType');
+            const budgetRange = document.getElementById('budgetRange');
+            const timeline = document.getElementById('timeline');
+            if (briefType) briefType.textContent = projectType?.value || 'Choose a project type';
+            if (briefBudget) briefBudget.textContent = budgetRange?.value || 'Budget range not selected';
+            if (briefTimeline) briefTimeline.textContent = timeline?.value || 'Timeline not selected';
+        };
         const updateInquiryFields = () => {
             const isProjectInquiry = inquiryType?.value === 'project';
             if (projectFields) {
@@ -161,8 +172,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (messageInput) messageInput.placeholder = isProjectInquiry
                 ? 'Describe the goal, main features, and any important requirements...'
                 : 'Tell me what you would like to discuss...';
+            updateProjectBrief();
         };
         inquiryType?.addEventListener('change', updateInquiryFields);
+        ['projectType', 'budgetRange', 'timeline'].forEach(id => document.getElementById(id)?.addEventListener('change', updateProjectBrief));
         updateInquiryFields();
 
         form.addEventListener('submit', async event => {
