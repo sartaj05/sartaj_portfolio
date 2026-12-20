@@ -195,6 +195,7 @@ def _project(
     outcomes='',
     screenshot_urls=None,
     architecture_nodes=None,
+    workflow_steps=None,
     verification='',
 ):
     tech_list = [item.strip() for item in technologies.split(',') if item.strip()]
@@ -232,6 +233,7 @@ def _project(
         outcomes=outcomes or result,
         verification=verification,
         screenshots=screenshot_list,
+        workflow_steps=[SimpleNamespace(**item) for item in (workflow_steps or [])],
         architecture_nodes=[SimpleNamespace(**item) for item in node_list],
     )
 
@@ -346,6 +348,13 @@ def get_default_projects():
                 {'label': 'Django', 'detail': 'Accounts, shops, catalog, and orders', 'node_type': 'service'},
                 {'label': 'PostgreSQL', 'detail': 'Production data and shop scope', 'node_type': 'data'},
                 {'label': 'Provider integrations', 'detail': 'Razorpay, WhatsApp, and OTP', 'node_type': 'external'},
+            ],
+            workflow_steps=[
+                {'title': 'Browse a shop', 'detail': 'Explore a shop-branded catalog, search products, and build a cart.', 'icon': 'fa-store'},
+                {'title': 'Place the order', 'detail': 'Validate checkout details and save the order before an external handoff.', 'icon': 'fa-bag-shopping'},
+                {'title': 'Open WhatsApp', 'detail': 'Prepare an order summary for the customer to send to the shop.', 'icon': 'fa-comment-dots'},
+                {'title': 'Manage the order', 'detail': 'Shop owners and staff review orders and update their status in the dashboard.', 'icon': 'fa-list-check'},
+                {'title': 'Keep the customer updated', 'detail': 'Customers can track activity; opted-in customers can receive status updates.', 'icon': 'fa-bell'},
             ],
         ),
         _project(
