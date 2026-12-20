@@ -14,7 +14,9 @@
                 <a class="btn btn-primary magnetic" href="#work">View selected work <i class="fa-solid fa-arrow-down"></i></a>
                 <a class="btn btn-secondary magnetic" href="{% url 'experience' %}">View experience <i class="fa-solid fa-arrow-right"></i></a>
                 <a class="btn btn-secondary magnetic" href="{% static 'documents/sartaj-ahamad-resume.pdf' %}" download>Download résumé <i class="fa-solid fa-download"></i></a>
+                <button class="btn btn-secondary magnetic" type="button" data-share-page><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share portfolio</button>
             </div>
+            <span class="portfolio-share-status" data-share-status role="status" aria-live="polite"></span>
             <div class="hero-specs">
                 <div><span>ROLE</span><strong>Full-stack software engineer</strong></div>
                 <div><span>PRODUCTION WORK</span><strong>25+ Django REST APIs</strong></div>

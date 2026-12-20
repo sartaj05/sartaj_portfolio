@@ -262,9 +262,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    const caseShareButton = document.querySelector('[data-case-share]');
-    const caseCopyButton = document.querySelector('[data-case-copy]');
-    const caseShareStatus = document.querySelector('[data-case-share-status]');
+    const caseShareButton = document.querySelector('[data-share-page]');
+    const caseCopyButton = document.querySelector('[data-copy-page]');
+    const caseShareStatus = document.querySelector('[data-share-status]');
     const copyCaseStudyUrl = async () => {
         let copied = false;
         try {
@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (_) {
             copied = false;
         }
-        if (caseShareStatus) caseShareStatus.textContent = copied ? 'Case study link copied.' : 'Copy failed. Select the page address to share it.';
+        if (caseShareStatus) caseShareStatus.textContent = copied ? 'Link copied. Share it anywhere.' : 'Copy failed. Select the page address to share it.';
         return copied;
     };
     caseShareButton?.addEventListener('click', async () => {
