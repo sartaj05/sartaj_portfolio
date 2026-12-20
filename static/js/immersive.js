@@ -427,6 +427,7 @@
             tech: dialog.querySelector('[data-spotlight-tech]'),
             caseStudy: dialog.querySelector('[data-spotlight-case-study]'),
             code: dialog.querySelector('[data-spotlight-code]'),
+            frontend: dialog.querySelector('[data-spotlight-frontend]'),
             live: dialog.querySelector('[data-spotlight-live]'),
             count: dialog.querySelector('[data-spotlight-count]')
         };
@@ -441,6 +442,7 @@
             const getFact = label => facts.find(fact => fact.querySelector('strong')?.textContent.trim().toLowerCase() === label)?.querySelector('p')?.textContent.trim() || '';
             const caseStudy = card.querySelector('[data-project-link="case-study"]');
             const code = card.querySelector('[data-project-link="code"]');
+            const frontend = card.querySelector('[data-project-link="frontend"]');
             const live = card.querySelector('[data-project-link="live"]');
 
             fields.index.textContent = card.querySelector('.project-card-top > span')?.textContent.trim() || 'PROJECT / SELECTED';
@@ -452,7 +454,7 @@
             fields.image.src = card.dataset.previewImage || '';
             fields.image.alt = `${title} project preview`;
             fields.caseStudy.href = caseStudy?.href || '#';
-            [[fields.code, code], [fields.live, live]].forEach(([target, source]) => {
+            [[fields.code, code], [fields.frontend, frontend], [fields.live, live]].forEach(([target, source]) => {
                 target.hidden = !source;
                 if (source) target.href = source.href;
             });
