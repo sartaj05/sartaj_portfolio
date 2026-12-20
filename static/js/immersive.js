@@ -3,12 +3,49 @@
     'use strict';
 
     document.addEventListener('DOMContentLoaded', () => {
+        initializeProofCounters();
         initializeParticleAssembly();
         initializeProfileOrbit();
         initializeTerminalOrbit();
         initializeProjectSpotlight();
         initializeExperienceInspector();
     });
+
+    function initializeProofCounters() {
+        const counters = [...document.querySelectorAll('[data-proof-counter]')];
+        if (!counters.length) return;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const animateCounter = counter => {
+            const target = Number(counter.dataset.target);
+            const suffix = counter.dataset.suffix || '';
+            if (!Number.isFinite(target)) return;
+            if (reducedMotion) {
+                counter.textContent = `${target}${suffix}`;
+                return;
+            }
+            const startedAt = performance.now();
+            const duration = 850;
+            const frame = now => {
+                const progress = Math.min(1, (now - startedAt) / duration);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                counter.textContent = `${Math.round(target * eased)}${suffix}`;
+                if (progress < 1) window.requestAnimationFrame(frame);
+            };
+            window.requestAnimationFrame(frame);
+        };
+        if (!('IntersectionObserver' in window)) {
+            counters.forEach(animateCounter);
+            return;
+        }
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                observer.unobserve(entry.target);
+                animateCounter(entry.target);
+            });
+        }, { threshold: .6 });
+        counters.forEach(counter => observer.observe(counter));
+    }
 
     function initializeParticleAssembly() {
         const canvas = document.querySelector('[data-assembly-canvas]');
