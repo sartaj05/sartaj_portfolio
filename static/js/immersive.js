@@ -390,7 +390,47 @@
             tech: dialog.querySelector('[data-spotlight-tech]'),
             caseStudy: dialog.querySelector('[data-spotlight-case-study]'),
             code: dialog.querySelector('[data-spotlight-code]'),
-            live: dialog.querySelector('[data-spotlight-live]')
+            live: dialog.querySelector('[data-spotlight-live]'),
+            count: dialog.querySelector('[data-spotlight-count]')
+        };
+        let currentCards = [];
+        let currentIndex = 0;
+
+        const showProject = () => {
+            const card = currentCards[currentIndex];
+            if (!card) return;
+            const title = card.querySelector('.project-content h2')?.textContent.trim() || 'Selected project';
+            const facts = [...card.querySelectorAll('.case-study-details > div')];
+            const getFact = label => facts.find(fact => fact.querySelector('strong')?.textContent.trim().toLowerCase() === label)?.querySelector('p')?.textContent.trim() || '';
+            const caseStudy = card.querySelector('[data-project-link="case-study"]');
+            const code = card.querySelector('[data-project-link="code"]');
+            const live = card.querySelector('[data-project-link="live"]');
+
+            fields.index.textContent = card.querySelector('.project-card-top > span')?.textContent.trim() || 'PROJECT / SELECTED';
+            fields.title.textContent = title;
+            fields.description.textContent = card.querySelector('.project-content > p')?.textContent.trim() || '';
+            fields.role.textContent = getFact('role');
+            fields.built.textContent = getFact('built');
+            fields.result.textContent = getFact('result');
+            fields.image.src = card.dataset.previewImage || '';
+            fields.image.alt = `${title} project preview`;
+            fields.caseStudy.href = caseStudy?.href || '#';
+            [[fields.code, code], [fields.live, live]].forEach(([target, source]) => {
+                target.hidden = !source;
+                if (source) target.href = source.href;
+            });
+            fields.tech.replaceChildren(...[...card.querySelectorAll('.project-content .tag-row .tag')].map(source => {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = source.textContent.trim();
+                return tag;
+            }));
+            fields.count.textContent = `PROJECT / ${String(currentIndex + 1).padStart(2, '0')} OF ${String(currentCards.length).padStart(2, '0')}`;
+        };
+        const moveProject = step => {
+            if (currentCards.length < 2) return;
+            currentIndex = (currentIndex + step + currentCards.length) % currentCards.length;
+            showProject();
         };
 
         document.querySelectorAll('[data-project-focus]').forEach(button => {
@@ -398,36 +438,20 @@
             button.addEventListener('click', () => {
                 const card = button.closest('.project-spotlight-card');
                 if (!card) return;
-                const title = card.querySelector('.project-content h2')?.textContent.trim() || 'Selected project';
-                const facts = [...card.querySelectorAll('.case-study-details > div')];
-                const getFact = label => facts.find(fact => fact.querySelector('strong')?.textContent.trim().toLowerCase() === label)?.querySelector('p')?.textContent.trim() || '';
-                const caseStudy = card.querySelector('[data-project-link="case-study"]');
-                const code = card.querySelector('[data-project-link="code"]');
-                const live = card.querySelector('[data-project-link="live"]');
-
-                fields.index.textContent = card.querySelector('.project-card-top > span')?.textContent.trim() || 'PROJECT / SELECTED';
-                fields.title.textContent = title;
-                fields.description.textContent = card.querySelector('.project-content > p')?.textContent.trim() || '';
-                fields.role.textContent = getFact('role');
-                fields.built.textContent = getFact('built');
-                fields.result.textContent = getFact('result');
-                fields.image.src = card.dataset.previewImage || '';
-                fields.image.alt = `${title} project preview`;
-                fields.caseStudy.href = caseStudy?.href || '#';
-                [[fields.code, code], [fields.live, live]].forEach(([target, source]) => {
-                    target.hidden = !source;
-                    if (source) target.href = source.href;
-                });
-                fields.tech.replaceChildren(...[...card.querySelectorAll('.project-content .tag-row .tag')].map(source => {
-                    const tag = document.createElement('span');
-                    tag.className = 'tag';
-                    tag.textContent = source.textContent.trim();
-                    return tag;
-                }));
+                currentCards = [...document.querySelectorAll('.project-spotlight-card')].filter(item => !item.hidden && item.style.display !== 'none');
+                currentIndex = Math.max(0, currentCards.indexOf(card));
+                showProject();
                 dialog.showModal();
             });
         });
 
+        dialog.querySelector('[data-spotlight-previous]')?.addEventListener('click', () => moveProject(-1));
+        dialog.querySelector('[data-spotlight-next]')?.addEventListener('click', () => moveProject(1));
+        dialog.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            moveProject(event.key === 'ArrowRight' ? 1 : -1);
+        });
         dialog.querySelector('[data-spotlight-close]')?.addEventListener('click', () => dialog.close());
         dialog.addEventListener('click', event => {
             if (event.target === dialog) dialog.close();

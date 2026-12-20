@@ -347,6 +347,11 @@
 .project-spotlight-outcome { grid-column: 1 / -1; }
 .project-spotlight .tag-row { margin-top: 16px; }
 .project-spotlight .tag { color: #d9f4ff; border-color: rgba(147, 233, 255, .22); background: rgba(147, 233, 255, .07); }
+.project-spotlight-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin-top: 22px; padding-top: 13px; border-top: 1px solid rgba(147, 233, 255, .14); }
+.project-spotlight-nav button { display: inline-flex; align-items: center; justify-self: start; gap: 8px; min-height: 36px; padding: 7px 10px; border: 1px solid rgba(147, 233, 255, .24); border-radius: 4px; color: #d5f4ff; background: rgba(147, 233, 255, .06); cursor: pointer; font: 800 .66rem/1 'DM Sans', sans-serif; transition: color .2s ease, border-color .2s ease, background .2s ease, translate .2s ease; }
+.project-spotlight-nav button:last-child { justify-self: end; }
+.project-spotlight-nav button:hover, .project-spotlight-nav button:focus-visible { translate: 0 -2px; border-color: var(--cyan); color: var(--lime); background: rgba(147, 233, 255, .12); }
+.project-spotlight-nav > span { color: var(--cyan); font-size: .52rem; font-weight: 900; letter-spacing: .08em; text-align: center; white-space: nowrap; }
 .project-spotlight-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 24px; padding-top: 19px; border-top: 1px solid rgba(147, 233, 255, .17); }
 .project-spotlight-actions .btn { padding: 12px 14px; border-radius: 5px; font-size: .74rem; }
 .project-spotlight-external { display: inline-flex; align-items: center; gap: 7px; color: var(--cyan); font-size: .74rem; font-weight: 800; text-decoration: underline; text-decoration-color: rgba(147, 233, 255, .4); text-underline-offset: 4px; }
@@ -403,6 +408,9 @@
     .project-spotlight-body { padding: 20px; }
     .project-spotlight-facts { grid-template-columns: minmax(0, 1fr); }
     .project-spotlight-outcome { grid-column: auto; }
+    .project-spotlight-nav { gap: 5px; }
+    .project-spotlight-nav button { gap: 5px; padding-inline: 7px; font-size: .61rem; }
+    .project-spotlight-nav > span { font-size: .46rem; }
     .project-spotlight-actions { align-items: flex-start; flex-direction: column; }
     .case-study-hero-preview { margin-inline: 0; }
     .case-study-hero-preview-caption { align-items: flex-start; flex-direction: column; }
@@ -418,6 +426,7 @@
     .experience-inspector[open] { animation: none; }
     .project-spotlight[open], .project-spotlight-visual img { animation: none; }
     .project-spotlight-orbit { animation: none; }
+    .project-spotlight-nav button { transition: none; }
     .case-study-hero-preview-scan, .case-study-hero-preview-orbit { animation: none; }
     .case-study-progress-track > span { transition: none; }
 }
