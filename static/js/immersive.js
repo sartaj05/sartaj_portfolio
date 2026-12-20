@@ -533,6 +533,13 @@
             showScreenshot();
         });
         fields.image?.addEventListener('pointercancel', () => { screenshotTouchStart = null; });
+        fields.image?.addEventListener('keydown', event => {
+            if ((event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') || currentScreenshots.length < 2) return;
+            event.preventDefault();
+            event.stopPropagation();
+            currentScreenshotIndex = (currentScreenshotIndex + (event.key === 'ArrowRight' ? 1 : -1) + currentScreenshots.length) % currentScreenshots.length;
+            showScreenshot();
+        });
         dialog.addEventListener('keydown', event => {
             if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
             event.preventDefault();
