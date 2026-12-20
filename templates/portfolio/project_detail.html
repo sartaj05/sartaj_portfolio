@@ -76,6 +76,7 @@
             <div class="case-study-facts surface"><span class="section-number">BUILD NOTES</span><dl><div><dt>Role</dt><dd>{{ project.role }}</dd></div><div><dt>Stack</dt><dd><div class="tag-row">{% for tech in project.tech_list %}<span class="tag">{{ tech }}</span>{% endfor %}</div></dd></div><div><dt>Challenge</dt><dd>{{ project.challenges }}</dd></div><div><dt>Outcome</dt><dd>{{ project.outcomes }}</dd></div></dl></div>
             <nav class="case-study-nav" data-case-study-nav aria-label="Case study sections">
                 <span class="case-study-nav-label">JUMP TO / BUILD LOG</span>
+                <div class="case-study-progress" data-case-reading-progress role="progressbar" aria-label="Case study reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="case-study-progress-track"><span data-case-reading-fill></span></span><strong data-case-reading-label>00%</strong></div>
                 <a href="#case-study-section-1">01 / Challenge</a>
                 <a href="#case-study-section-2">02 / Architecture</a>
                 {% if decision.summary %}<a href="#engineering-decision">Engineering decision</a>{% endif %}

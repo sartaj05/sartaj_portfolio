@@ -251,6 +251,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const caseSections = document.querySelectorAll('.case-study-main :is(.case-study-block, .case-study-decision)[id]');
     const caseNavLinks = [...document.querySelectorAll('[data-case-study-nav] a')];
+    const caseStudyMain = document.querySelector('.case-study-main');
+    const caseReadingProgress = document.querySelector('[data-case-reading-progress]');
+    const caseReadingFill = document.querySelector('[data-case-reading-fill]');
+    const caseReadingLabel = document.querySelector('[data-case-reading-label]');
+    if (caseStudyMain && caseReadingProgress && caseReadingFill && caseReadingLabel) {
+        let progressFrame = 0;
+        const updateCaseReadingProgress = () => {
+            progressFrame = 0;
+            const rect = caseStudyMain.getBoundingClientRect();
+            const start = rect.top + window.scrollY;
+            const end = rect.bottom + window.scrollY - window.innerHeight;
+            const percent = end > start ? Math.round(Math.max(0, Math.min(1, (window.scrollY - start) / (end - start))) * 100) : 100;
+            caseReadingFill.style.transform = `scaleX(${percent / 100})`;
+            caseReadingLabel.textContent = `${String(percent).padStart(2, '0')}%`;
+            caseReadingProgress.setAttribute('aria-valuenow', String(percent));
+        };
+        const scheduleCaseProgress = () => {
+            if (progressFrame) return;
+            progressFrame = window.requestAnimationFrame(updateCaseReadingProgress);
+        };
+        window.addEventListener('scroll', scheduleCaseProgress, { passive: true });
+        window.addEventListener('resize', scheduleCaseProgress, { passive: true });
+        updateCaseReadingProgress();
+    }
     if (caseSections.length && caseNavLinks.length && 'IntersectionObserver' in window) {
         const caseSectionObserver = new IntersectionObserver(entries => {
             entries.forEach(entry => {
