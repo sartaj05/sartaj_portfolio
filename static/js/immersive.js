@@ -440,6 +440,7 @@
         let currentIndex = 0;
         let currentScreenshots = [];
         let currentScreenshotIndex = 0;
+        let screenshotTouchStart = null;
 
         const showScreenshot = () => {
             const screenshot = currentScreenshots[currentScreenshotIndex];
@@ -518,6 +519,20 @@
             currentScreenshotIndex = (currentScreenshotIndex + 1) % currentScreenshots.length;
             showScreenshot();
         });
+        fields.image?.addEventListener('pointerdown', event => {
+            if (event.pointerType === 'mouse' || currentScreenshots.length < 2) return;
+            screenshotTouchStart = { x: event.clientX, y: event.clientY };
+        });
+        fields.image?.addEventListener('pointerup', event => {
+            if (!screenshotTouchStart) return;
+            const deltaX = event.clientX - screenshotTouchStart.x;
+            const deltaY = event.clientY - screenshotTouchStart.y;
+            screenshotTouchStart = null;
+            if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+            currentScreenshotIndex = (currentScreenshotIndex + (deltaX < 0 ? 1 : -1) + currentScreenshots.length) % currentScreenshots.length;
+            showScreenshot();
+        });
+        fields.image?.addEventListener('pointercancel', () => { screenshotTouchStart = null; });
         dialog.addEventListener('keydown', event => {
             if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
             event.preventDefault();
