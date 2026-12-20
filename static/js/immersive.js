@@ -1,0 +1,278 @@
+/* Small, dependency-free interactions for the local portfolio preview. */
+(() => {
+    'use strict';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initializeParticleAssembly();
+        initializeProfileOrbit();
+        initializeExperienceInspector();
+    });
+
+    function initializeParticleAssembly() {
+        const canvas = document.querySelector('[data-assembly-canvas]');
+        const button = document.querySelector('[data-assembly-toggle]');
+        if (!canvas || !button) return;
+
+        const context = canvas.getContext('2d', { alpha: true });
+        if (!context) return;
+        const stage = canvas.closest('.hero-stage');
+        const label = button.querySelector('[data-assembly-label]');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const particles = [];
+        let width = 0;
+        let height = 0;
+        let ratio = 1;
+        let frame = 0;
+        let lastTime = 0;
+        let progress = 0;
+        let replaying = true;
+        let visible = true;
+        let seed = Math.random() * 1000;
+
+        const resetParticles = () => {
+            particles.length = 0;
+            const amount = Math.min(140, Math.max(72, Math.round(width * height / 2100)));
+            for (let index = 0; index < amount; index += 1) {
+                const ring = index % 3;
+                const angle = (index / amount) * Math.PI * 2 * 3 + ring * .42;
+                const radius = Math.min(width, height) * (.31 + ring * .055);
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    originX: Math.random() * width,
+                    originY: Math.random() * height,
+                    ring,
+                    angle,
+                    radius,
+                    size: 1 + Math.random() * 1.8,
+                    phase: Math.random() * Math.PI * 2,
+                    color: index % 7 === 0 ? '#c8f169' : (index % 4 === 0 ? '#48b8ed' : '#93e9ff')
+                });
+            }
+        };
+
+        const resize = () => {
+            const rect = stage.getBoundingClientRect();
+            width = rect.width;
+            height = rect.height;
+            ratio = Math.min(window.devicePixelRatio || 1, 1.7);
+            canvas.width = Math.round(width * ratio);
+            canvas.height = Math.round(height * ratio);
+            canvas.style.width = `${width}px`;
+            canvas.style.height = `${height}px`;
+            context.setTransform(ratio, 0, 0, ratio, 0, 0);
+            resetParticles();
+            progress = reducedMotion.matches ? 1 : 0;
+            paint(0);
+        };
+
+        const paint = time => {
+            if (!width || !height) return;
+            context.clearRect(0, 0, width, height);
+            const centerX = width * .5;
+            const centerY = height * .49;
+            const elapsed = time || performance.now();
+            const ease = progress * progress * (3 - 2 * progress);
+            const positions = particles.map(particle => {
+                const orbit = particle.angle + elapsed * .00012 * (particle.ring % 2 ? 1 : -1) + seed * .002;
+                const wobble = Math.sin(elapsed * .0007 + particle.phase) * 3;
+                const targetX = centerX + Math.cos(orbit) * (particle.radius + wobble);
+                const targetY = centerY + Math.sin(orbit) * (particle.radius * .72 + wobble);
+                const scatterX = particle.originX + Math.sin(elapsed * .0002 + particle.phase) * 8;
+                const scatterY = particle.originY + Math.cos(elapsed * .0002 + particle.phase) * 8;
+                return {
+                    x: scatterX + (targetX - scatterX) * ease,
+                    y: scatterY + (targetY - scatterY) * ease,
+                    particle
+                };
+            });
+
+            context.save();
+            context.translate(centerX, centerY);
+            context.rotate(Math.sin(elapsed * .00015) * .08);
+            context.strokeStyle = `rgba(75, 196, 241, ${.08 + ease * .12})`;
+            context.lineWidth = 1;
+            context.beginPath();
+            context.ellipse(0, 0, Math.min(width, height) * .33, Math.min(width, height) * .23, .2, 0, Math.PI * 2);
+            context.stroke();
+            context.restore();
+
+            if (ease > .18) {
+                context.lineWidth = .65;
+                for (let index = 0; index < positions.length; index += 1) {
+                    const current = positions[index];
+                    const next = positions[(index + 1) % positions.length];
+                    if (current.particle.ring !== next.particle.ring) continue;
+                    context.strokeStyle = `rgba(83, 199, 243, ${(ease - .18) * .19})`;
+                    context.beginPath();
+                    context.moveTo(current.x, current.y);
+                    context.lineTo(next.x, next.y);
+                    context.stroke();
+                }
+            }
+
+            positions.forEach(({ x, y, particle }) => {
+                const pulse = .78 + (Math.sin(elapsed * .0015 + particle.phase) + 1) * .23;
+                context.globalAlpha = .3 + ease * .7;
+                context.fillStyle = particle.color;
+                context.shadowBlur = 11 * pulse * ease;
+                context.shadowColor = particle.color;
+                context.beginPath();
+                context.arc(x, y, particle.size * pulse, 0, Math.PI * 2);
+                context.fill();
+            });
+            context.globalAlpha = 1;
+            context.shadowBlur = 0;
+        };
+
+        const stop = () => {
+            if (frame) cancelAnimationFrame(frame);
+            frame = 0;
+        };
+        const tick = time => {
+            frame = 0;
+            if (document.hidden || !visible || document.documentElement.dataset.motion !== 'full' || reducedMotion.matches) return;
+            const delta = lastTime ? Math.min(time - lastTime, 40) : 16;
+            lastTime = time;
+            if (replaying) {
+                progress = Math.min(1, progress + delta / 1450);
+                if (progress === 1) replaying = false;
+            }
+            paint(time);
+            frame = requestAnimationFrame(tick);
+        };
+        const start = () => {
+            if (!frame && !document.hidden && visible && document.documentElement.dataset.motion === 'full' && !reducedMotion.matches) {
+                lastTime = 0;
+                frame = requestAnimationFrame(tick);
+            } else if (reducedMotion.matches || document.documentElement.dataset.motion !== 'full') {
+                progress = 1;
+                paint(performance.now());
+            }
+        };
+
+        button.addEventListener('click', () => {
+            particles.forEach(particle => {
+                particle.originX = Math.random() * width;
+                particle.originY = Math.random() * height;
+            });
+            seed = Math.random() * 1000;
+            progress = 0;
+            replaying = true;
+            start();
+            if (label) label.textContent = 'Assembly sequence running';
+            window.setTimeout(() => { if (label) label.textContent = 'Replay particle assembly'; }, 1800);
+        });
+
+        const resizeObserver = new ResizeObserver(resize);
+        resizeObserver.observe(stage);
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => {
+                visible = entry.isIntersecting;
+                if (visible) start(); else stop();
+            }, { rootMargin: '120px' }).observe(stage);
+        }
+        new MutationObserver(start).observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
+        document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+        reducedMotion.addEventListener('change', () => reducedMotion.matches ? stop() : start());
+        resize();
+        start();
+    }
+
+    function initializeProfileOrbit() {
+        const orbit = document.querySelector('[data-profile-rotator]');
+        const card = orbit?.querySelector('[data-profile-card]');
+        const resetButton = document.querySelector('[data-profile-reset]');
+        if (!orbit || !card) return;
+
+        let yaw = -18;
+        let pitch = -5;
+        let zoom = 1;
+        let drag = null;
+        const render = (animate = false) => {
+            if (animate) card.classList.add('profile-card-settling');
+            else card.classList.remove('profile-card-settling');
+            card.style.transform = `perspective(1000px) rotateX(${pitch}deg) rotateY(${yaw}deg) scale(${zoom})`;
+            window.setTimeout(() => card.classList.remove('profile-card-settling'), 430);
+        };
+        const reset = () => { yaw = -18; pitch = -5; zoom = 1; render(true); };
+
+        orbit.addEventListener('pointerdown', event => {
+            if (event.button !== 0 && event.pointerType === 'mouse') return;
+            drag = { x: event.clientX, y: event.clientY, yaw, pitch };
+            orbit.setPointerCapture(event.pointerId);
+            orbit.classList.add('is-dragging');
+        });
+        orbit.addEventListener('pointermove', event => {
+            if (!drag) return;
+            yaw = drag.yaw + (event.clientX - drag.x) * .58;
+            pitch = Math.max(-70, Math.min(70, drag.pitch - (event.clientY - drag.y) * .42));
+            render();
+        });
+        const release = event => {
+            if (!drag) return;
+            drag = null;
+            orbit.classList.remove('is-dragging');
+            if (orbit.hasPointerCapture(event.pointerId)) orbit.releasePointerCapture(event.pointerId);
+        };
+        orbit.addEventListener('pointerup', release);
+        orbit.addEventListener('pointercancel', release);
+        orbit.addEventListener('wheel', event => {
+            event.preventDefault();
+            zoom = Math.max(.78, Math.min(1.28, zoom + (event.deltaY < 0 ? .045 : -.045)));
+            render();
+        }, { passive: false });
+        orbit.addEventListener('keydown', event => {
+            const keyMoves = { ArrowLeft: [-14, 0], ArrowRight: [14, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] };
+            if (keyMoves[event.key]) {
+                event.preventDefault();
+                yaw += keyMoves[event.key][0];
+                pitch = Math.max(-70, Math.min(70, pitch + keyMoves[event.key][1]));
+                render(true);
+            } else if (event.key === '+' || event.key === '=') {
+                event.preventDefault(); zoom = Math.min(1.28, zoom + .08); render(true);
+            } else if (event.key === '-') {
+                event.preventDefault(); zoom = Math.max(.78, zoom - .08); render(true);
+            } else if (event.key === 'Home') {
+                event.preventDefault(); reset();
+            }
+        });
+        resetButton?.addEventListener('click', reset);
+        render();
+    }
+
+    function initializeExperienceInspector() {
+        const dialog = document.querySelector('[data-experience-dialog]');
+        if (!dialog || typeof dialog.showModal !== 'function') return;
+        const role = dialog.querySelector('[data-inspector-role]');
+        const company = dialog.querySelector('[data-inspector-company]');
+        const duration = dialog.querySelector('[data-inspector-duration]');
+        const location = dialog.querySelector('[data-inspector-location]');
+        const description = dialog.querySelector('[data-inspector-description]');
+        const tech = dialog.querySelector('[data-inspector-tech]');
+
+        document.querySelectorAll('[data-experience-open]').forEach(button => {
+            button.hidden = false;
+            button.addEventListener('click', () => {
+                const card = button.closest('.experience-inspect-card');
+                if (!card) return;
+                role.textContent = card.querySelector('h2')?.textContent.trim() || 'Experience';
+                company.textContent = card.querySelector('h3')?.textContent.trim() || '';
+                duration.textContent = card.querySelector('.timeline-meta span:first-child')?.textContent.trim() || '';
+                location.textContent = card.querySelector('.timeline-meta span:last-child')?.textContent.trim() || '';
+                description.textContent = card.querySelector(':scope > p')?.textContent.trim() || '';
+                tech.replaceChildren(...[...card.querySelectorAll('.tag-row .tag')].map(source => {
+                    const tag = document.createElement('span');
+                    tag.className = 'tag';
+                    tag.textContent = source.textContent.trim();
+                    return tag;
+                }));
+                dialog.showModal();
+            });
+        });
+        dialog.querySelector('[data-experience-close]')?.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+        });
+    }
+})();

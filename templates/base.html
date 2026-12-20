@@ -28,6 +28,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="{% static 'css/motion.css' %}">
+    <link rel="stylesheet" href="{% static 'css/immersive.css' %}">
     {% if plausible_domain %}<script defer data-domain="{{ plausible_domain }}" src="https://plausible.io/js/script.js"></script>{% endif %}
     {% block extra_css %}{% endblock %}
 </head>
@@ -90,6 +91,7 @@
         <span data-motion-label>Motion on</span>
     </button>
     <script src="{% static 'js/motion.js' %}"></script>
+    <script src="{% static 'js/immersive.js' %}"></script>
     <script src="{% static 'js/script.js' %}"></script>
     {% block extra_js %}{% endblock %}
 </body>
