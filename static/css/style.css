@@ -567,3 +567,8 @@ body.project-lightbox-open { overflow: hidden; }
 .case-study-workflow li p { margin: 0; color: var(--muted); font-size: .66rem; line-height: 1.5; }
 @media (max-width: 1050px) { .case-study-workflow ol { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media (max-width: 600px) { .case-study-workflow { margin-top: 28px; padding: 17px; }.case-study-workflow-heading { display: block; }.case-study-workflow-heading h3 { margin-top: 13px; text-align: left; }.case-study-workflow ol { grid-template-columns: repeat(2,minmax(0,1fr)); }.case-study-workflow li { padding: 12px 10px; } }
+.case-study-breadcrumbs { margin: 0 0 20px; color: var(--muted); font-size: .7rem; }
+.case-study-breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.case-study-breadcrumbs a { color: var(--blue-deep); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .2s ease; }
+.case-study-breadcrumbs a:hover, .case-study-breadcrumbs a:focus-visible { text-decoration-color: currentColor; }
+.case-study-breadcrumbs li[aria-current="page"] { max-width: min(48ch,100%); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

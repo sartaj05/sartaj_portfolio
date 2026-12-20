@@ -55,7 +55,9 @@ def _project_preview_path(project):
 
 
 def _project_seo(project):
-    project_url = f'{settings.SITE_URL}{reverse("project_detail", args=[project.slug])}'
+    site_url = settings.SITE_URL.rstrip('/')
+    project_url = f'{site_url}{reverse("project_detail", args=[project.slug])}'
+    projects_url = f'{site_url}{reverse("projects")}'
     image_path = _project_preview_path(project)
     schema = {
         '@context': 'https://schema.org',
@@ -67,7 +69,8 @@ def _project_seo(project):
         'applicationCategory': 'BusinessApplication',
         'operatingSystem': 'Web, Android, iOS',
         'programmingLanguage': project.tech_list,
-        'author': {'@id': f'{settings.SITE_URL}/#person'},
+        'author': {'@id': f'{site_url}/#person'},
+        'mainEntityOfPage': {'@type': 'WebPage', '@id': project_url},
     }
     if project.github_link:
         schema['codeRepository'] = project.github_link
@@ -81,7 +84,21 @@ def _project_seo(project):
         'seo_image': f'{settings.SITE_URL}{image_path}',
         'seo_image_alt': f'{project.title} case study by Sartaj Ahamad',
         'seo_type': 'article',
-        'structured_data': _json_ld(schema),
+        'structured_data': _json_ld({
+            '@context': 'https://schema.org',
+            '@graph': [
+                schema,
+                {
+                    '@type': 'BreadcrumbList',
+                    '@id': f'{project_url}#breadcrumb',
+                    'itemListElement': [
+                        {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{site_url}/'},
+                        {'@type': 'ListItem', 'position': 2, 'name': 'Projects', 'item': projects_url},
+                        {'@type': 'ListItem', 'position': 3, 'name': project.title, 'item': project_url},
+                    ],
+                },
+            ],
+        }),
     }
 
 
