@@ -37,6 +37,7 @@ def _json_ld(payload):
 
 
 PROJECT_OG_IMAGES = {
+    'bazaarflow-local-merchant-commerce-platform': 'bazaarflow.svg',
     'furnivo-furniture-operations-quotation-saas': 'furnivo.svg',
     'docflow-ai-approval-platform': 'docflow-ai.svg',
     'ministry-of-defence-examination-platform': 'ministry-examination.svg',
@@ -308,6 +309,36 @@ def get_default_projects():
             built='FastAPI services for document validation, processing, and OpenAI-powered content analysis.',
             result='Delivered document processing and summarization with structured error handling and Docker-based deployment.',
         ),
+        _project(
+            'BazaarFlow — Local Merchant Commerce Platform',
+            'A multi-shop commerce and operations platform for local merchants, with shop-branded storefronts and role-aware dashboards.',
+            'Python, Django 5, Django ORM, SQLite, PostgreSQL, Django Templates, HTML, CSS, JavaScript, Razorpay, WhatsApp Cloud API, Twilio Verify, Web Push, ReportLab, OpenPyXL',
+            github_link='https://github.com/sartaj05/BazaarFlow',
+            role='Full-stack Django developer',
+            built='Built a multi-shop storefront and operations system with customer accounts, a shop-scoped catalog, product variants, checkout, inventory and supplier ledgers, delivery configuration, order management, support, and business reporting. Added integrations for Razorpay, WhatsApp Cloud API, and Twilio Verify, plus GST invoices, PWA install support, and push notifications.',
+            result='Delivered a portfolio MVP connecting customer ordering with shop-owner workflows across catalog, payments, inventory, fulfillment, support, and reporting.',
+            slug='bazaarflow-local-merchant-commerce-platform',
+            problem='Independent merchants need a branded online storefront and a dependable way to connect product discovery, customer orders, payments, stock, and day-to-day shop operations.',
+            architecture='The application uses Django views, models, and server-rendered templates, separated into accounts, shops, products, and orders. Shop-scoped permissions protect owner and staff workflows. SQLite supports local development and PostgreSQL is the production database target; Razorpay, WhatsApp Cloud API, and Twilio Verify sit behind provider integrations.',
+            features=[
+                'Shop-branded storefronts with product search, category filters, variants, wishlists, reviews, and product questions',
+                'Customer OTP accounts, saved addresses, order history, and one-click reorder',
+                'WhatsApp and Razorpay checkout with delivery zones, delivery slots, and click-and-collect',
+                'Shop dashboard for products, orders, staff roles, customers, analytics, and reports',
+                'Inventory movement history, supplier purchases, low-stock alerts, and product imports',
+                'Coupons, loyalty points, gift-card credit, GST calculations, and invoice PDFs',
+                'Customer support tickets, return decisions, refund tracking, and order notifications',
+                'Installable PWA, opt-in browser push, shop QR codes, and verified custom domains',
+            ],
+            challenges='Keeping shop data isolated while handling order state, payment verification, and inventory reservations safely across customer and owner workflows.',
+            outcomes='A broad local-commerce portfolio MVP with clear account, shop, catalog, and order boundaries. Provider credentials and launch operations require deployment-specific setup.',
+            architecture_nodes=[
+                {'label': 'Customer / staff', 'detail': 'Storefront and role-aware dashboard', 'node_type': 'client'},
+                {'label': 'Django', 'detail': 'Accounts, shops, catalog, and orders', 'node_type': 'service'},
+                {'label': 'PostgreSQL', 'detail': 'Production data and shop scope', 'node_type': 'data'},
+                {'label': 'Provider integrations', 'detail': 'Razorpay, WhatsApp, and OTP', 'node_type': 'external'},
+            ],
+        ),
     ]
 
 
@@ -491,7 +522,19 @@ def get_skills():
 
 def index(request):
     projects_data = get_projects()
-    featured_projects = [project for project in projects_data if project.is_featured][:3] or projects_data[:3]
+    spotlight_slugs = (
+        'bazaarflow-local-merchant-commerce-platform',
+        'furnivo-furniture-operations-quotation-saas',
+        'docflow-ai-approval-platform',
+    )
+    featured_projects = [project for slug in spotlight_slugs for project in projects_data if project.slug == slug]
+    if len(featured_projects) < 3:
+        included_slugs = {project.slug for project in featured_projects}
+        featured_projects.extend(
+            project for project in projects_data
+            if project.is_featured and project.slug not in included_slugs
+        )
+    featured_projects = featured_projects[:3] or projects_data[:3]
     for project in featured_projects:
         project.preview_image = _project_preview_path(project)
     context = {

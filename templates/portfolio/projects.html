@@ -9,7 +9,7 @@
             <h1>Products and systems<br><em>built for real workflows.</em></h1>
             <p>From Furnivo's furniture operations SaaS to DocFlow AI's approval platform and enterprise examination workflows, each project highlights product thinking, secure APIs, data systems, and practical delivery.</p>
         </div>
-        <aside class="page-index-card" data-reveal><span>INDEX / 005</span><strong>05<br>SELECTED<br>PROJECTS</strong><small>Professional work + personal projects</small></aside>
+        <aside class="page-index-card" data-reveal><span>INDEX / {{ projects|length|stringformat:'03d' }}</span><strong>{{ projects|length|stringformat:'02d' }}<br>SELECTED<br>PROJECTS</strong><small>Professional work + personal projects</small></aside>
     </div>
 </section>
 
