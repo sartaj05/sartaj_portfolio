@@ -57,23 +57,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('[data-project-tags]');
     const emptyFilter = document.querySelector('.empty-filter');
-    filterButtons.forEach(button => button.addEventListener('click', () => {
-        // Capture positions before the grid changes so the motion layer can animate reflow.
-        document.dispatchEvent(new CustomEvent('portfolio:filter-start'));
-        filterButtons.forEach(item => item.classList.remove('active'));
-        filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-        button.classList.add('active');
-        const filter = button.dataset.filter;
+    const projectResults = document.querySelector('[data-project-results]');
+    const projectMatchesFilter = (card, filter) => {
+        const tags = card.dataset.projectTags || '';
+        return filter === 'all' || (filter === 'data'
+            ? /data|openai|ai\/ml|chatbot|streamlit|ollama|groq/.test(tags)
+            : tags.includes(filter));
+    };
+    const filterProjectCards = filter => {
         let visible = 0;
         projectCards.forEach(card => {
-            const tags = card.dataset.projectTags || '';
-            const show = filter === 'all' || (filter === 'data'
-                ? /data|openai|ai\/ml|chatbot|streamlit|ollama|groq/.test(tags)
-                : tags.includes(filter));
+            const show = projectMatchesFilter(card, filter);
             card.style.display = show ? '' : 'none';
             if (show) visible += 1;
         });
+        const activeButton = [...filterButtons].find(button => button.dataset.filter === filter);
+        const category = activeButton?.textContent.replace(/\s+\d+\s*$/, '').trim() || 'projects';
+        if (projectResults) {
+            projectResults.textContent = filter === 'all'
+                ? `Showing all ${visible} projects`
+                : `Showing ${visible} ${visible === 1 ? 'project' : 'projects'} in ${category}`;
+        }
         if (emptyFilter) emptyFilter.hidden = visible !== 0;
+    };
+    filterButtons.forEach(button => {
+        const count = [...projectCards].filter(card => projectMatchesFilter(card, button.dataset.filter)).length;
+        const countLabel = button.querySelector('[data-filter-count]');
+        if (countLabel) countLabel.textContent = String(count).padStart(2, '0');
+    });
+    filterProjectCards('all');
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+        // Capture positions before the grid changes so the motion layer can animate reflow.
+        document.dispatchEvent(new CustomEvent('portfolio:filter-start'));
+        filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        filterButtons.forEach(item => item.classList.toggle('active', item === button));
+        filterProjectCards(button.dataset.filter);
         document.dispatchEvent(new CustomEvent('portfolio:filter-end'));
     }));
     filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item.classList.contains('active'))));
