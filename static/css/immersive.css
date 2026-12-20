@@ -454,3 +454,10 @@
     .case-study-hero-preview-scan, .case-study-hero-preview-orbit { animation: none; }
     .case-study-progress-track > span { transition: none; }
 }
+.spotlight-screenshot-controls { position: absolute; z-index: 5; right: 18px; bottom: 14px; left: 18px; display: flex; width: fit-content; max-width: calc(100% - 36px); align-items: center; gap: 9px; margin-inline: auto; padding: 7px; border: 1px solid rgba(147,233,255,.42); border-radius: 999px; color: #eaf7ff; background: rgba(7,26,43,.9); box-shadow: 0 8px 24px rgba(0,0,0,.24); backdrop-filter: blur(10px); }
+.spotlight-screenshot-controls[hidden], .spotlight-screenshot-caption[hidden] { display: none; }
+.spotlight-screenshot-controls button { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(147,233,255,.32); border-radius: 50%; color: inherit; background: rgba(45,156,219,.2); cursor: pointer; transition: color .2s ease, background .2s ease, transform .2s ease; }
+.spotlight-screenshot-controls button:hover { color: #071a2b; background: #9be8ff; transform: scale(1.06); }
+.spotlight-screenshot-controls span { min-width: 118px; text-align: center; font-size: .62rem; font-weight: 900; letter-spacing: .1em; }
+.spotlight-screenshot-caption { position: absolute; z-index: 4; right: 20px; bottom: 66px; left: 20px; width: fit-content; max-width: calc(100% - 40px); margin-inline: auto; padding: 7px 10px; border: 1px solid rgba(147,233,255,.28); border-radius: 4px; color: #eaf7ff; background: rgba(7,26,43,.83); font-size: .67rem; line-height: 1.45; text-align: center; }
+@media (max-width: 600px) { .spotlight-screenshot-controls { bottom: 10px; }.spotlight-screenshot-caption { bottom: 58px; font-size: .61rem; } }

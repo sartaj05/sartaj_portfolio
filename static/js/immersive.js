@@ -429,10 +429,28 @@
             code: dialog.querySelector('[data-spotlight-code]'),
             frontend: dialog.querySelector('[data-spotlight-frontend]'),
             live: dialog.querySelector('[data-spotlight-live]'),
-            count: dialog.querySelector('[data-spotlight-count]')
+            count: dialog.querySelector('[data-spotlight-count]'),
+            screenshotControls: dialog.querySelector('[data-spotlight-screenshot-controls]'),
+            screenshotCount: dialog.querySelector('[data-spotlight-image-count]'),
+            screenshotCaption: dialog.querySelector('[data-spotlight-image-caption]'),
+            screenshotPrevious: dialog.querySelector('[data-spotlight-image-previous]'),
+            screenshotNext: dialog.querySelector('[data-spotlight-image-next]')
         };
         let currentCards = [];
         let currentIndex = 0;
+        let currentScreenshots = [];
+        let currentScreenshotIndex = 0;
+
+        const showScreenshot = () => {
+            const screenshot = currentScreenshots[currentScreenshotIndex];
+            if (!screenshot) return;
+            fields.image.src = screenshot.src;
+            fields.image.alt = screenshot.alt || 'Project interface screenshot';
+            fields.screenshotControls.hidden = currentScreenshots.length < 2;
+            fields.screenshotCaption.hidden = !screenshot.caption;
+            fields.screenshotCaption.textContent = screenshot.caption || '';
+            fields.screenshotCount.textContent = `SCREEN / ${String(currentScreenshotIndex + 1).padStart(2, '0')} OF ${String(currentScreenshots.length).padStart(2, '0')}`;
+        };
 
         const showProject = () => {
             const card = currentCards[currentIndex];
@@ -451,8 +469,14 @@
             fields.role.textContent = getFact('role');
             fields.built.textContent = getFact('built');
             fields.result.textContent = getFact('result');
-            fields.image.src = card.dataset.previewImage || '';
-            fields.image.alt = `${title} project preview`;
+            currentScreenshots = [...card.querySelectorAll('[data-preview-src]')].map(item => ({
+                src: item.dataset.previewSrc,
+                alt: item.dataset.previewAlt,
+                caption: item.dataset.previewCaption
+            }));
+            if (!currentScreenshots.length) currentScreenshots = [{ src: card.dataset.previewImage || '', alt: `${title} project preview`, caption: '' }];
+            currentScreenshotIndex = 0;
+            showScreenshot();
             fields.caseStudy.href = caseStudy?.href || '#';
             [[fields.code, code], [fields.frontend, frontend], [fields.live, live]].forEach(([target, source]) => {
                 target.hidden = !source;
@@ -486,6 +510,14 @@
 
         dialog.querySelector('[data-spotlight-previous]')?.addEventListener('click', () => moveProject(-1));
         dialog.querySelector('[data-spotlight-next]')?.addEventListener('click', () => moveProject(1));
+        fields.screenshotPrevious?.addEventListener('click', () => {
+            currentScreenshotIndex = (currentScreenshotIndex - 1 + currentScreenshots.length) % currentScreenshots.length;
+            showScreenshot();
+        });
+        fields.screenshotNext?.addEventListener('click', () => {
+            currentScreenshotIndex = (currentScreenshotIndex + 1) % currentScreenshots.length;
+            showScreenshot();
+        });
         dialog.addEventListener('keydown', event => {
             if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
             event.preventDefault();
