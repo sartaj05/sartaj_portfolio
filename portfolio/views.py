@@ -71,6 +71,7 @@ def _project_seo(project):
         'seo_title': f'{project.title} | Sartaj Ahamad',
         'seo_description': _seo_description(project.description),
         'seo_image': f'{settings.SITE_URL}{image_path}',
+        'seo_image_path': image_path,
         'seo_image_alt': f'{project.title} case study by Sartaj Ahamad',
         'seo_type': 'article',
         'structured_data': _json_ld(schema),
@@ -575,7 +576,9 @@ def project_detail(request, slug):
         'related_projects': [item for item in projects if item.slug != slug][:3],
         'current_year': _current_year(),
     }
-    context.update(_project_seo(project))
+    seo = _project_seo(project)
+    context.update(seo)
+    context['project_preview_image'] = seo['seo_image_path']
     return render(request, 'portfolio/project_detail.html', context)
 
 
