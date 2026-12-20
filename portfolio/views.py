@@ -38,6 +38,7 @@ def _json_ld(payload):
 
 PROJECT_OG_IMAGES = {
     'bazaarflow-local-merchant-commerce-platform': 'bazaarflow.svg',
+    'eduflow-multi-tenant-school-management-platform': 'eduflow.svg',
     'furnivo-furniture-operations-quotation-saas': 'furnivo.svg',
     'docflow-ai-approval-platform': 'docflow-ai.svg',
     'ministry-of-defence-examination-platform': 'ministry-examination.svg',
@@ -193,6 +194,7 @@ def _project(
     outcomes='',
     screenshot_urls=None,
     architecture_nodes=None,
+    verification='',
 ):
     tech_list = [item.strip() for item in technologies.split(',') if item.strip()]
     feature_list = features if features is not None else ([built] if built else [])
@@ -222,6 +224,7 @@ def _project(
         features_list=feature_list,
         challenges=challenges or built,
         outcomes=outcomes or result,
+        verification=verification,
         screenshots=screenshot_list,
         architecture_nodes=[SimpleNamespace(**item) for item in node_list],
     )
@@ -337,6 +340,38 @@ def get_default_projects():
                 {'label': 'Django', 'detail': 'Accounts, shops, catalog, and orders', 'node_type': 'service'},
                 {'label': 'PostgreSQL', 'detail': 'Production data and shop scope', 'node_type': 'data'},
                 {'label': 'Provider integrations', 'detail': 'Razorpay, WhatsApp, and OTP', 'node_type': 'external'},
+            ],
+        ),
+        _project(
+            'EduFlow — Multi-Tenant School Management Platform',
+            'A school-management platform connecting academics, attendance, fees, admissions, payroll, notifications, and reporting across web and mobile clients.',
+            'Python, Flask, Flask-SQLAlchemy, SQLAlchemy, PostgreSQL, Flask-Migrate, Alembic, React, Vite, React Router, Flutter, Riverpod, Dio, Firebase Messaging, Redis',
+            github_link='https://github.com/sartaj05/Flak-API---For-School-Management-System-app',
+            role='Full-stack platform developer',
+            built='Built a versioned Flask REST API and connected React and Flutter clients. Implemented school-per-schema tenancy with server-derived school context and role/record ownership checks. Added school and user administration, academic workflows, fee and payment operations, payroll, leave, library, hostel, inventory, transport foundations, parent/student portals, notifications, audit history, and reports.',
+            result='Recorded local checks: 329 backend tests passed (144 skipped), 92 React tests passed, and 199 Flutter tests passed. React lint and build passed against a placeholder API URL. Live staging workflows, a signed Android build, and device verification remain unconfirmed.',
+            slug='eduflow-multi-tenant-school-management-platform',
+            problem='Schools need shared academic and operational workflows, while keeping each school’s records isolated and each user’s access limited to their role and linked records.',
+            architecture='React web and Flutter mobile clients use the same versioned Flask REST API. The API derives tenant context from the authenticated account and checks role and record ownership before access. PostgreSQL stores platform data separately from per-school schemas; Flask-Migrate/Alembic manages migrations. Redis and a worker support operational foundations, with payment, messaging, storage, and Firebase integrations behind provider boundaries.',
+            features=[
+                'School and user administration for Super Admins, school admins, teachers, students, parents, accounts staff, hostel staff, and drivers',
+                'Academic workflows for classes, subjects, attendance, timetables, exams, homework, and admissions',
+                'Fees, payment records, webhooks, receipts, refunds, settlement, and reconciliation workflows',
+                'Payroll, leave, library, hostel, inventory, assets, transport foundations, and school operations',
+                'Parent and student portals, messaging, notifications, audit history, analytics, and PDF/XLSX/CSV reports',
+                'React web and Flutter mobile clients connected to the same versioned API',
+                'School-per-schema PostgreSQL tenancy with server-derived context and role/ownership checks',
+                'Cross-stack automated checks for backend, tenant isolation, React, and Flutter workflows',
+            ],
+            challenges='Enforcing school-level data boundaries consistently across multiple roles, protected API surfaces, and both web and mobile clients.',
+            outcomes='A substantial portfolio and staging-ready project. The documented local checks are not evidence of a live three-client staging release; Flutter analyzer findings and real-device verification remain open.',
+            verification='Recorded local checks: Flask API — 329 tests passed across 109 subtests, 144 skipped; React — 92 tests passed, lint passed, and production build passed with a placeholder staging API URL; Flutter — 199 tests passed, with one skipped. Flutter analysis reports 170 info-level findings and exits nonzero. No live three-client staging workflow, signed staging APK, or real-device workflow was verified.',
+            architecture_nodes=[
+                {'label': 'React / Flutter', 'detail': 'Web and mobile clients', 'node_type': 'client'},
+                {'label': 'Flask REST API', 'detail': 'Versioned workflows and access checks', 'node_type': 'service'},
+                {'label': 'PostgreSQL', 'detail': 'Platform and school schemas', 'node_type': 'data'},
+                {'label': 'Redis / worker', 'detail': 'Notifications and operations', 'node_type': 'worker'},
+                {'label': 'Provider services', 'detail': 'Payments, messaging, storage, Firebase', 'node_type': 'external'},
             ],
         ),
     ]
@@ -524,8 +559,8 @@ def index(request):
     projects_data = get_projects()
     spotlight_slugs = (
         'bazaarflow-local-merchant-commerce-platform',
+        'eduflow-multi-tenant-school-management-platform',
         'furnivo-furniture-operations-quotation-saas',
-        'docflow-ai-approval-platform',
     )
     featured_projects = [project for slug in spotlight_slugs for project in projects_data if project.slug == slug]
     if len(featured_projects) < 3:

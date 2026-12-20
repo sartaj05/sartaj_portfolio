@@ -69,6 +69,7 @@
                 <div class="case-study-stack-heading"><span class="section-number">03 / TECHNOLOGY STACK</span><p>Each layer has a job. The stack stays readable because responsibilities stay explicit.</p></div>
                 <div class="case-study-stack-timeline" aria-label="{{ project.title }} technology stack timeline">{% for tech in project.tech_list %}<div class="case-study-stack-step"><span>{{ forloop.counter|stringformat:"02d" }}</span><i class="fa-solid fa-code" aria-hidden="true"></i><strong>{{ tech }}</strong></div>{% endfor %}</div>
             </section>
+            {% if project.verification %}<section class="case-study-verification" id="project-verification" data-reveal aria-labelledby="caseStudyVerificationTitle"><div><span class="section-number">VERIFICATION / RECORDED LOCAL CHECKS</span><h2 id="caseStudyVerificationTitle">Evidence and<br><em>release limits.</em></h2></div><p>{{ project.verification }}</p></section>{% endif %}
             <section class="case-study-block" id="case-study-section-3" data-reveal><span class="section-number">03 / WHAT I BUILT</span><h2>From workflow<br><em>to working product.</em></h2><div class="case-study-feature-grid">{% for feature in project.features_list %}<article><span>0{{ forloop.counter }}</span><p>{{ feature }}</p></article>{% endfor %}</div></section>
             {% if project.screenshots %}<section class="case-study-block" id="case-study-section-4" data-reveal><span class="section-number">04 / PRODUCT VISUALS</span><h2>The product<br><em>in context.</em></h2><div class="case-study-screenshot-grid">{% for screenshot in project.screenshots %}<figure><img src="{{ screenshot.image_url }}" alt="{{ screenshot.alt_text }}"><figcaption>{{ screenshot.caption }}</figcaption></figure>{% endfor %}</div></section>{% endif %}
         </article>
@@ -79,6 +80,7 @@
                 <div class="case-study-progress" data-case-reading-progress role="progressbar" aria-label="Case study reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="case-study-progress-track"><span data-case-reading-fill></span></span><strong data-case-reading-label>00%</strong></div>
                 <a href="#case-study-section-1">01 / Challenge</a>
                 <a href="#case-study-section-2">02 / Architecture</a>
+                {% if project.verification %}<a href="#project-verification">Verification</a>{% endif %}
                 {% if decision.summary %}<a href="#engineering-decision">Engineering decision</a>{% endif %}
                 <a href="#case-study-section-3">03 / Build</a>
                 {% if project.screenshots %}<a href="#case-study-section-4">04 / Visuals</a>{% endif %}

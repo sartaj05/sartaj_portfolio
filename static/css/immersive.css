@@ -318,6 +318,11 @@
 .case-study-progress-track { display: block; height: 4px; overflow: hidden; border-radius: 999px; background: rgba(16, 42, 67, .1); }
 .case-study-progress-track > span { display: block; width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--cyan), #80cf51); transform: scaleX(0); transform-origin: left center; transition: transform .2s linear; }
 .case-study-progress strong { min-width: 30px; color: var(--blue-deep); font-size: .57rem; font-weight: 900; font-variant-numeric: tabular-nums; text-align: right; }
+.case-study-verification { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: center; gap: 24px; margin: 0 0 65px; padding: clamp(20px, 3vw, 30px); border: 1px solid rgba(14, 134, 201, .3); border-radius: 7px; color: #eaf7ff; background: radial-gradient(circle at 100% 0, rgba(72, 184, 237, .15), transparent 42%), linear-gradient(145deg, #12344d, #081b2c); box-shadow: 5px 5px 0 rgba(16, 42, 67, .1); }
+.case-study-verification .section-number { color: var(--cyan); font-size: .57rem; }
+.case-study-verification h2 { margin: 14px 0 0; color: #fff; font: 800 clamp(1.55rem, 3vw, 2.15rem)/1.05 Manrope, sans-serif; letter-spacing: -.06em; }
+.case-study-verification h2 em { color: var(--lime); font-style: normal; }
+.case-study-verification > p { margin: 0; color: #bfd6e1; font-size: .8rem; line-height: 1.8; }
 .project-brief-preview { display: grid; gap: 10px; margin: 4px 0 20px; padding: 16px; border: 1px solid rgba(14, 134, 201, .32); border-radius: 8px; color: #eaf7ff; background: radial-gradient(circle at 100% 0, rgba(72, 184, 237, .14), transparent 42%), linear-gradient(135deg, #12344d, #081b2c); box-shadow: 4px 4px 0 rgba(16, 42, 67, .1); }
 .project-brief-preview-label { display: inline-flex; align-items: center; gap: 8px; color: var(--cyan); font-size: .55rem; font-weight: 900; letter-spacing: .13em; }
 .project-brief-preview > strong { color: #fff; font: 800 1rem/1.3 Manrope, sans-serif; overflow-wrap: anywhere; }
@@ -406,6 +411,7 @@
     .project-spotlight-orbit { width: 68%; }
     .project-spotlight-body { padding: 24px; }
     .case-study-hero-preview { justify-self: start; width: min(100%, 520px); margin: 8px 4px 0; }
+    .case-study-verification { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 @media (max-width: 420px) {
     .hero-lab h1 { font-size: clamp(2.65rem, 11.5vw, 3.2rem); letter-spacing: -.075em; }

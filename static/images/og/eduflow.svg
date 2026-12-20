@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">EduFlow — Multi-Tenant School Management Platform</title>
+  <desc id="desc">A school operations platform with a shared API, React web app, Flutter mobile app, and school-scoped PostgreSQL data.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#d9f3ff"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173c56"/><stop offset="1" stop-color="#0d263c"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1080" cy="110" r="250" fill="#c6eaff" opacity=".68"/>
+  <circle cx="1110" cy="580" r="190" fill="#e4f9d8"/>
+  <rect x="706" y="88" width="410" height="456" rx="24" fill="url(#panel)"/>
+  <circle cx="744" cy="126" r="7" fill="#ff8579"/><circle cx="768" cy="126" r="7" fill="#ffd15e"/><circle cx="792" cy="126" r="7" fill="#b8ed52"/>
+  <text x="830" y="132" fill="#b9d6e4" font-family="Arial,sans-serif" font-size="18" font-weight="700">SCHOOL WORKSPACE / LIVE</text>
+  <text x="748" y="192" fill="#b8ed52" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2">ROLE-AWARE SCHOOL OPERATIONS</text>
+  <rect x="748" y="217" width="326" height="63" rx="10" fill="#214b66"/>
+  <circle cx="776" cy="248" r="12" fill="#93e9ff"/><path d="M771 248h10M776 243v10" stroke="#12304a" stroke-width="2"/>
+  <text x="800" y="255" fill="#fff" font-family="Arial,sans-serif" font-size="20" font-weight="700">Academics &amp; attendance</text>
+  <rect x="748" y="294" width="326" height="63" rx="10" fill="#214b66"/>
+  <circle cx="776" cy="325" r="12" fill="#b8ed52"/><path d="M770 325h12M776 319v12" stroke="#12304a" stroke-width="2"/>
+  <text x="800" y="332" fill="#fff" font-family="Arial,sans-serif" font-size="20" font-weight="700">Fees &amp; reporting</text>
+  <rect x="748" y="371" width="155" height="100" rx="10" fill="#214b66"/>
+  <rect x="919" y="371" width="155" height="100" rx="10" fill="#264f59"/>
+  <text x="768" y="407" fill="#93e9ff" font-family="Arial,sans-serif" font-size="15" font-weight="700">WEB CLIENT</text>
+  <text x="768" y="441" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="700">React</text>
+  <text x="939" y="407" fill="#b8ed52" font-family="Arial,sans-serif" font-size="15" font-weight="700">MOBILE CLIENT</text>
+  <text x="939" y="441" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="700">Flutter</text>
+  <rect x="748" y="488" width="326" height="32" rx="7" fill="#c8f169"/>
+  <text x="765" y="510" fill="#102a3f" font-family="Arial,sans-serif" font-size="15" font-weight="700">ONE API  ·  SCHOOL-SCOPED DATA</text>
+  <text x="86" y="145" fill="#176ea6" font-family="Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="5">PROJECT / EDUCATION</text>
+  <text x="82" y="263" fill="#12304a" font-family="Arial,sans-serif" font-size="82" font-weight="700">EduFlow</text>
+  <text x="88" y="328" fill="#1688c9" font-family="Arial,sans-serif" font-size="35" font-weight="700">School management platform</text>
+  <text x="92" y="403" fill="#607d92" font-family="Arial,sans-serif" font-size="25">Academics, fees, people, and operations</text>
+  <text x="92" y="442" fill="#607d92" font-family="Arial,sans-serif" font-size="25">across web, mobile, and tenant-safe APIs.</text>
+  <rect x="92" y="516" width="228" height="10" rx="5" fill="#1688c9"/>
+  <text x="92" y="575" fill="#12304a" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="3">SARTAJ AHAMAD / FLASK + REACT + FLUTTER</text>
+</svg>

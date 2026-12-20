@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     caseCopyButton?.addEventListener('click', copyCaseStudyUrl);
 
-    const caseSections = document.querySelectorAll('.case-study-main :is(.case-study-block, .case-study-decision)[id]');
+    const caseSections = document.querySelectorAll('.case-study-main :is(.case-study-block, .case-study-decision, .case-study-verification)[id]');
     const caseNavLinks = [...document.querySelectorAll('[data-case-study-nav] a')];
     const caseStudyMain = document.querySelector('.case-study-main');
     const caseReadingProgress = document.querySelector('[data-case-reading-progress]');
