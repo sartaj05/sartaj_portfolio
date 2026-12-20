@@ -66,8 +66,7 @@ def _project_seo(project):
         'name': project.title,
         'description': project.description,
         'url': project_url,
-        'applicationCategory': 'BusinessApplication',
-        'operatingSystem': 'Web, Android, iOS',
+        'applicationCategory': getattr(project, 'application_category', 'BusinessApplication'),
         'programmingLanguage': project.tech_list,
         'author': {'@id': f'{site_url}/#person'},
         'mainEntityOfPage': {'@type': 'WebPage', '@id': project_url},
@@ -213,6 +212,7 @@ def _project(
     screenshot_urls=None,
     architecture_nodes=None,
     workflow_steps=None,
+    application_category='BusinessApplication',
     verification='',
 ):
     tech_list = [item.strip() for item in technologies.split(',') if item.strip()]
@@ -251,6 +251,7 @@ def _project(
         verification=verification,
         screenshots=screenshot_list,
         workflow_steps=[SimpleNamespace(**item) for item in (workflow_steps or [])],
+        application_category=application_category,
         architecture_nodes=[SimpleNamespace(**item) for item in node_list],
     )
 
@@ -318,6 +319,7 @@ def get_default_projects():
             role='Software Engineer - Full Stack Developer',
             built='Full-stack examination features, including React interfaces and 25+ production APIs for registration, examination workflows, evaluation, and reporting. PostgreSQL query optimization, Redis caching, Celery tasks, RBAC, and audit logging support the platform.',
             result='Delivered 25+ production APIs for a platform supporting thousands of users. PostgreSQL query optimization and Redis caching improved responsiveness; Celery, role-based access, and audit logging support the workflows.',
+            application_category='EducationalApplication',
         ),
         _project(
             'MindVerse AI - Learning Platform',
@@ -327,6 +329,7 @@ def get_default_projects():
             role='Backend developer',
             built='A reusable quiz engine and REST APIs, JWT user management, achievement tracking, and Ollama/Groq question generation with fallback handling.',
             result='Built reusable quiz and question-generation APIs for learning, competitive quizzes, rewards, and performance tracking, with provider fallback handling.',
+            application_category='EducationalApplication',
         ),
         _project(
             'Document Image Summary Application',
@@ -336,6 +339,7 @@ def get_default_projects():
             role='Python backend developer',
             built='FastAPI services for document validation, processing, and OpenAI-powered content analysis.',
             result='Delivered document processing and summarization with structured error handling and Docker-based deployment.',
+            application_category='ProductivityApplication',
         ),
         _project(
             'BazaarFlow — Local Merchant Commerce Platform',
@@ -373,6 +377,7 @@ def get_default_projects():
                 {'title': 'Manage the order', 'detail': 'Shop owners and staff review orders and update their status in the dashboard.', 'icon': 'fa-list-check'},
                 {'title': 'Keep the customer updated', 'detail': 'Customers can track activity; opted-in customers can receive status updates.', 'icon': 'fa-bell'},
             ],
+            application_category='BusinessApplication',
         ),
         _project(
             'EduFlow — Multi-Tenant School Management Platform',
@@ -399,6 +404,7 @@ def get_default_projects():
             challenges='Enforcing school-level data boundaries consistently across multiple roles, protected API surfaces, and both web and mobile clients.',
             outcomes='A substantial portfolio and staging-ready project. The documented local checks are not evidence of a live three-client staging release; Flutter analyzer findings and real-device verification remain open.',
             verification='Recorded local checks: Flask API — 329 tests passed across 109 subtests, 144 skipped; React — 92 tests passed, lint passed, and production build passed with a placeholder staging API URL; Flutter — 199 tests passed, with one skipped. Flutter analysis reports 170 info-level findings and exits nonzero. No live three-client staging workflow, signed staging APK, or real-device workflow was verified.',
+            application_category='EducationalApplication',
             architecture_nodes=[
                 {'label': 'React / Flutter', 'detail': 'Web and mobile clients', 'node_type': 'client'},
                 {'label': 'Flask REST API', 'detail': 'Versioned workflows and access checks', 'node_type': 'service'},
