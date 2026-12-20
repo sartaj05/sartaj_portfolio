@@ -1,6 +1,4 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block title %}Selected Work - Sartaj Ahamad{% endblock %}
 
 {% block content %}
@@ -24,7 +22,7 @@
         <p class="project-results-status" data-project-results role="status" aria-live="polite"></p>
         <div class="project-grid project-grid-lab project-list" id="projectsGrid">
             {% for project in projects %}
-            <article class="project-card surface tilt-card project-spotlight-card" data-reveal data-project-tags="{{ project.technologies|lower }}" data-preview-image="{% if project.slug == 'furnivo-furniture-operations-quotation-saas' %}{% static 'images/og/furnivo.svg' %}{% elif project.slug == 'docflow-ai-approval-platform' %}{% static 'images/og/docflow-ai.svg' %}{% elif project.slug == 'ministry-of-defence-examination-platform' %}{% static 'images/og/ministry-examination.svg' %}{% elif project.slug == 'mindverse-ai-learning-platform' %}{% static 'images/og/mindverse-ai.svg' %}{% elif project.slug == 'document-image-summary-application' %}{% static 'images/og/document-summary.svg' %}{% else %}{% static 'images/og-preview.svg' %}{% endif %}">
+            <article class="project-card surface tilt-card project-spotlight-card" data-reveal data-project-tags="{{ project.technologies|lower }}" data-preview-image="{{ project.preview_image }}">
                 <div class="project-card-top"><span>PROJECT / {{ forloop.counter|stringformat:'02d' }}</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
                 <div class="project-visual"><span class="visual-grid"></span><i class="{% if forloop.counter|divisibleby:3 %}fa-solid fa-chart-simple{% elif forloop.counter|divisibleby:2 %}fa-solid fa-layer-group{% else %}fa-solid fa-code{% endif %}"></i>{% if project.is_featured %}<span class="featured-label">Featured</span>{% endif %}</div>
                 <div class="project-content">

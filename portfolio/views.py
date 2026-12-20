@@ -45,10 +45,16 @@ PROJECT_OG_IMAGES = {
 }
 
 
+def _project_preview_path(project):
+    image_name = PROJECT_OG_IMAGES.get(project.slug)
+    if image_name:
+        return f'{settings.STATIC_URL}images/og/{image_name}'
+    return f'{settings.STATIC_URL}images/og-preview.svg'
+
+
 def _project_seo(project):
     project_url = f'{settings.SITE_URL}{reverse("project_detail", args=[project.slug])}'
-    image_name = PROJECT_OG_IMAGES.get(project.slug, 'og-preview.svg')
-    image_path = f'{settings.STATIC_URL}images/og/{image_name}' if image_name != 'og-preview.svg' else f'{settings.STATIC_URL}images/{image_name}'
+    image_path = _project_preview_path(project)
     schema = {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
@@ -71,7 +77,6 @@ def _project_seo(project):
         'seo_title': f'{project.title} | Sartaj Ahamad',
         'seo_description': _seo_description(project.description),
         'seo_image': f'{settings.SITE_URL}{image_path}',
-        'seo_image_path': image_path,
         'seo_image_alt': f'{project.title} case study by Sartaj Ahamad',
         'seo_type': 'article',
         'structured_data': _json_ld(schema),
@@ -487,6 +492,8 @@ def get_skills():
 def index(request):
     projects_data = get_projects()
     featured_projects = [project for project in projects_data if project.is_featured][:3] or projects_data[:3]
+    for project in featured_projects:
+        project.preview_image = _project_preview_path(project)
     context = {
         'featured_projects': featured_projects,
         'recent_posts': get_blog_posts()[:3],
@@ -509,8 +516,11 @@ def about(request):
 
 
 def projects(request):
+    project_list = get_projects()
+    for project in project_list:
+        project.preview_image = _project_preview_path(project)
     return render(request, 'portfolio/projects.html', {
-        'projects': get_projects(),
+        'projects': project_list,
         'current_year': _current_year(),
         'seo_title': 'Projects | Sartaj Ahamad',
         'seo_description': 'Explore Sartaj Ahamad\'s backend and full-stack projects, including Furnivo, DocFlow AI, Django APIs, AI integrations, and production systems.',
@@ -578,7 +588,7 @@ def project_detail(request, slug):
     }
     seo = _project_seo(project)
     context.update(seo)
-    context['project_preview_image'] = seo['seo_image_path']
+    context['project_preview_image'] = _project_preview_path(project)
     return render(request, 'portfolio/project_detail.html', context)
 
 
