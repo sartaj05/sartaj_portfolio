@@ -33,6 +33,8 @@ def site_metadata(request):
                     "@id": person_id,
                     "name": "Sartaj Ahamad",
                     "url": site_url,
+                    "image": f"{site_url}{settings.STATIC_URL}images/sartaj-profile.png",
+                    "email": "sartaj.ahamad0502@gmail.com",
                     "jobTitle": "Software Engineer - Full Stack Developer",
                     "sameAs": [
                         "https://github.com/sartaj05",
@@ -54,6 +56,13 @@ def site_metadata(request):
                     "name": DEFAULT_TITLE,
                     "description": DEFAULT_DESCRIPTION,
                     "publisher": {"@id": person_id},
+                },
+                {
+                    "@type": "ProfilePage",
+                    "@id": f"{site_url}/#profile",
+                    "url": site_url,
+                    "name": "Sartaj Ahamad | Full-Stack Software Engineer Portfolio",
+                    "mainEntity": {"@id": person_id},
                 },
             ],
         }),
