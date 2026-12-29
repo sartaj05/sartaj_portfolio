@@ -313,6 +313,11 @@ def get_default_projects():
                     'alt': 'HopeLedger public donation ledger with search and export controls',
                     'caption': 'Live HopeLedger public ledger - searchable donation records and export controls.',
                 },
+                {
+                    'url': '/static/images/projects/hopeledger-flow.svg',
+                    'alt': 'HopeLedger product flow from request submission and verification to donation and public ledger',
+                    'caption': 'System flow - submission, verification, public discovery, donation, reconciliation, and the public trail.',
+                },
             ],
             architecture_nodes=[
                 {'label': 'React + Flutter', 'detail': 'Public web and mobile clients', 'node_type': 'client'},

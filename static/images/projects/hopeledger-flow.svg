@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">HopeLedger product workflow</title>
+  <desc id="desc">A six-step flow from submitting a request or charity profile through verification, donation, reconciliation, and public transparency.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7fbff"/>
+      <stop offset="1" stop-color="#edf5ff"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#163d69"/>
+      <stop offset="1" stop-color="#0d2745"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#12355b" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#1aa39a"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1480" cy="70" r="190" fill="#d9f1ed" opacity="0.68"/>
+  <circle cx="95" cy="810" r="230" fill="#e4efff" opacity="0.8"/>
+
+  <text x="100" y="100" fill="#1656d9" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="5">HOPELEDGER / PRODUCT FLOW</text>
+  <text x="100" y="158" fill="#102033" font-family="Arial, sans-serif" font-size="46" font-weight="700">From a verified need to a public trail.</text>
+  <text x="100" y="198" fill="#536b88" font-family="Arial, sans-serif" font-size="22">One API boundary keeps users, payments, reviews, and impact records connected.</text>
+
+  <path d="M315 420 H385 M575 420 H645 M835 420 H905 M1095 420 H1165 M1355 420 H1425" stroke="#1aa39a" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="80" y="290" width="235" height="270" rx="24" fill="#fff" stroke="#d8e4f2" stroke-width="2"/>
+    <rect x="340" y="290" width="235" height="270" rx="24" fill="#fff" stroke="#d8e4f2" stroke-width="2"/>
+    <rect x="600" y="290" width="235" height="270" rx="24" fill="#fff" stroke="#d8e4f2" stroke-width="2"/>
+    <rect x="860" y="290" width="235" height="270" rx="24" fill="#fff" stroke="#d8e4f2" stroke-width="2"/>
+    <rect x="1120" y="290" width="235" height="270" rx="24" fill="#fff" stroke="#d8e4f2" stroke-width="2"/>
+    <rect x="1380" y="290" width="140" height="270" rx="24" fill="url(#navy)"/>
+  </g>
+
+  <g font-family="Arial, sans-serif">
+    <g transform="translate(108 318)">
+      <circle cx="30" cy="30" r="30" fill="#e7f5f2"/><text x="30" y="40" text-anchor="middle" fill="#0f766e" font-size="26" font-weight="700">01</text>
+      <text x="0" y="96" fill="#102033" font-size="22" font-weight="700">Submit</text>
+      <text x="0" y="128" fill="#536b88" font-size="16">A person submits a</text><text x="0" y="151" fill="#536b88" font-size="16">help request or a</text><text x="0" y="174" fill="#536b88" font-size="16">charity creates a profile.</text>
+      <rect x="0" y="208" width="178" height="32" rx="16" fill="#f1f6ff"/><text x="89" y="230" text-anchor="middle" fill="#1656d9" font-size="13" font-weight="700">REQUEST / CHARITY</text>
+    </g>
+    <g transform="translate(368 318)">
+      <circle cx="30" cy="30" r="30" fill="#e7f5f2"/><text x="30" y="40" text-anchor="middle" fill="#0f766e" font-size="26" font-weight="700">02</text>
+      <text x="0" y="96" fill="#102033" font-size="22" font-weight="700">Verify</text>
+      <text x="0" y="128" fill="#536b88" font-size="16">SuperAdmin reviews</text><text x="0" y="151" fill="#536b88" font-size="16">KYC, documents, and</text><text x="0" y="174" fill="#536b88" font-size="16">approval state.</text>
+      <rect x="0" y="208" width="178" height="32" rx="16" fill="#f1f6ff"/><text x="89" y="230" text-anchor="middle" fill="#1656d9" font-size="13" font-weight="700">REVIEW QUEUE</text>
+    </g>
+    <g transform="translate(628 318)">
+      <circle cx="30" cy="30" r="30" fill="#fff1cf"/><text x="30" y="40" text-anchor="middle" fill="#b47a00" font-size="26" font-weight="700">03</text>
+      <text x="0" y="96" fill="#102033" font-size="22" font-weight="700">Publish</text>
+      <text x="0" y="128" fill="#536b88" font-size="16">Approved requests,</text><text x="0" y="151" fill="#536b88" font-size="16">charities, and campaigns</text><text x="0" y="174" fill="#536b88" font-size="16">become discoverable.</text>
+      <rect x="0" y="208" width="178" height="32" rx="16" fill="#fff8e8"/><text x="89" y="230" text-anchor="middle" fill="#a56b00" font-size="13" font-weight="700">PUBLIC DISCOVERY</text>
+    </g>
+    <g transform="translate(888 318)">
+      <circle cx="30" cy="30" r="30" fill="#e7f5f2"/><text x="30" y="40" text-anchor="middle" fill="#0f766e" font-size="26" font-weight="700">04</text>
+      <text x="0" y="96" fill="#102033" font-size="22" font-weight="700">Donate</text>
+      <text x="0" y="128" fill="#536b88" font-size="16">A donor chooses a</text><text x="0" y="151" fill="#536b88" font-size="16">cause and completes a</text><text x="0" y="174" fill="#536b88" font-size="16">verified payment flow.</text>
+      <rect x="0" y="208" width="178" height="32" rx="16" fill="#f1f6ff"/><text x="89" y="230" text-anchor="middle" fill="#1656d9" font-size="13" font-weight="700">RAZORPAY / DEMO</text>
+    </g>
+    <g transform="translate(1148 318)">
+      <circle cx="30" cy="30" r="30" fill="#e7f5f2"/><text x="30" y="40" text-anchor="middle" fill="#0f766e" font-size="26" font-weight="700">05</text>
+      <text x="0" y="96" fill="#102033" font-size="22" font-weight="700">Reconcile</text>
+      <text x="0" y="128" fill="#536b88" font-size="16">Receipts, webhooks,</text><text x="0" y="151" fill="#536b88" font-size="16">notifications, and impact</text><text x="0" y="174" fill="#536b88" font-size="16">updates stay linked.</text>
+      <rect x="0" y="208" width="178" height="32" rx="16" fill="#f1f6ff"/><text x="89" y="230" text-anchor="middle" fill="#1656d9" font-size="13" font-weight="700">AUDIT TRAIL</text>
+    </g>
+    <g transform="translate(1390 318)">
+      <circle cx="30" cy="30" r="30" fill="#2b947f"/><text x="30" y="40" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">06</text>
+      <text x="0" y="96" fill="#fff" font-size="20" font-weight="700">Public</text><text x="0" y="122" fill="#fff" font-size="20" font-weight="700">trail</text>
+      <text x="0" y="160" fill="#c8d9ec" font-size="15">Ledger</text><text x="0" y="182" fill="#c8d9ec" font-size="15">Receipts</text><text x="0" y="204" fill="#c8d9ec" font-size="15">Impact</text>
+    </g>
+  </g>
+
+  <rect x="100" y="700" width="1400" height="92" rx="20" fill="#102033"/>
+  <text x="140" y="742" fill="#86a5c8" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3">SECURITY BOUNDARY</text>
+  <text x="140" y="773" fill="#fff" font-family="Arial, sans-serif" font-size="19">React + Flutter clients</text>
+  <text x="565" y="773" fill="#fff" font-family="Arial, sans-serif" font-size="19">Django REST API</text>
+  <text x="925" y="773" fill="#fff" font-family="Arial, sans-serif" font-size="19">PostgreSQL + audit records</text>
+  <text x="1280" y="773" fill="#fff" font-family="Arial, sans-serif" font-size="19">Payments + notifications</text>
+</svg>
