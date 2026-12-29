@@ -167,3 +167,338 @@ body.portfolio-shell {
     .splash-cursor-canvas, .project-visual::before { display: none; }
     .btn::before, .nav-cta::before, .brand-mark::after { transition: none; }
 }
+
+/* -------------------------------------------------------------------------- */
+/* AI operations HUD                                                         */
+/* -------------------------------------------------------------------------- */
+
+:root {
+    --ops-panel: #0a2338;
+    --ops-panel-2: #102f48;
+    --ops-text: #edfaff;
+    --ops-muted: #b6d3df;
+    --ops-line: rgba(147, 233, 255, .28);
+}
+
+body.portfolio-shell {
+    background:
+        radial-gradient(circle at 78% 8%, rgba(72, 184, 237, .2), transparent 28%),
+        radial-gradient(circle at 4% 72%, rgba(200, 241, 105, .13), transparent 24%),
+        linear-gradient(135deg, #f8fcff 0%, #eef9ff 54%, #f9fff5 100%);
+}
+
+body.portfolio-shell::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .16;
+    background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(14, 134, 201, .08) 6px, transparent 7px);
+    mix-blend-mode: multiply;
+}
+
+.blueprint-grid {
+    opacity: .7;
+    background:
+        radial-gradient(circle at 78% 18%, rgba(147, 233, 255, .8), transparent 20%),
+        radial-gradient(circle at 8% 76%, rgba(200, 241, 105, .32), transparent 19%),
+        linear-gradient(rgba(14, 134, 201, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 134, 201, .045) 1px, transparent 1px);
+    background-size: auto, auto, 44px 44px, 44px 44px;
+}
+.blueprint-grid::before,
+.blueprint-grid::after {
+    content: '';
+    position: absolute;
+    top: 17%;
+    right: 8%;
+    width: min(44vw, 560px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(14, 134, 201, .12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 32px rgba(14, 134, 201, .025), 0 0 0 82px rgba(14, 134, 201, .018);
+    animation: opsRadarRotate 76s linear infinite;
+}
+.blueprint-grid::after {
+    top: 29%;
+    right: 16%;
+    width: min(27vw, 340px);
+    border-style: dashed;
+    border-color: rgba(147, 233, 255, .2);
+    box-shadow: none;
+    animation-direction: reverse;
+    animation-duration: 48s;
+}
+
+.site-header {
+    border-bottom-color: rgba(14, 134, 201, .13);
+    background: linear-gradient(180deg, rgba(248, 252, 255, .92), rgba(248, 252, 255, .62));
+}
+.site-header::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--cyan) 44%, var(--lime) 58%, transparent);
+    opacity: .65;
+}
+.brand, .site-nav, .btn, .text-link, .tag, .section-number, .eyebrow,
+.project-card-top, .process-card-label, .blog-card-top, .card-number,
+.page-index-card > span, .timeline-meta, .contact-signal, .footer-links .eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+}
+.section-number, .eyebrow, .project-card-top, .process-card-label,
+.blog-card-top, .card-number, .page-index-card > span, .timeline-meta {
+    font-variant-numeric: tabular-nums;
+}
+
+:is(.hero-lab, .lab-page-hero) {
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(147, 233, 255, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(147, 233, 255, .06) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(216, 240, 255, .68), rgba(244, 251, 255, .16) 65%, rgba(200, 241, 105, .1));
+    background-size: 32px 32px, 32px 32px, auto;
+}
+:is(.hero-lab, .lab-page-hero)::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(40vw, 520px);
+    height: 100%;
+    pointer-events: none;
+    opacity: .28;
+    background: linear-gradient(90deg, transparent, rgba(147, 233, 255, .25));
+    clip-path: polygon(45% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* A darker console surface makes every important module feel like one system. */
+:is(.project-card, .process-card, .blog-card, .capability-card,
+    .lab-skill-section .skill-group, .lab-timeline-item .surface,
+    .case-study-feature-grid article, .case-study-facts, .lab-form-card,
+    .case-study-decision) {
+    color: var(--ops-text);
+    border-color: rgba(147, 233, 255, .28);
+    background-color: var(--ops-panel);
+    background-image:
+        linear-gradient(rgba(147, 233, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(147, 233, 255, .045) 1px, transparent 1px),
+        linear-gradient(145deg, rgba(16, 47, 72, .98), rgba(7, 27, 45, .98));
+    background-size: 26px 26px, 26px 26px, auto;
+    box-shadow: 0 16px 38px rgba(14, 65, 95, .18), 5px 5px 0 rgba(16, 42, 67, .13);
+}
+:is(.project-card, .process-card, .blog-card, .capability-card,
+    .lab-skill-section .skill-group, .lab-timeline-item .surface,
+    .case-study-feature-grid article, .case-study-facts, .lab-form-card,
+    .case-study-decision):is(:hover, :focus-within) {
+    border-color: rgba(147, 233, 255, .72);
+    background-position: 8px 10px, 10px 8px, 0 0;
+    box-shadow: 6px 6px 0 rgba(200, 241, 105, .72), 0 20px 48px rgba(14, 134, 201, .2);
+}
+:is(.project-card, .process-card, .blog-card, .capability-card,
+    .lab-skill-section .skill-group, .lab-timeline-item .surface,
+    .case-study-feature-grid article, .case-study-facts, .lab-form-card,
+    .case-study-decision) h2,
+:is(.project-card, .process-card, .blog-card, .capability-card,
+    .lab-skill-section .skill-group, .lab-timeline-item .surface,
+    .case-study-feature-grid article, .case-study-facts, .lab-form-card,
+    .case-study-decision) h3,
+:is(.project-card, .process-card, .blog-card, .capability-card,
+    .lab-skill-section .skill-group, .lab-timeline-item .surface,
+    .case-study-feature-grid article, .case-study-facts, .lab-form-card,
+    .case-study-decision) h4 { color: #fff; }
+:is(.project-card, .process-card, .blog-card, .capability-card,
+    .lab-skill-section .skill-group, .lab-timeline-item .surface,
+    .case-study-feature-grid article, .case-study-facts, .lab-form-card,
+    .case-study-decision) p { color: var(--ops-muted); }
+:is(.project-card, .process-card, .blog-card, .capability-card,
+    .lab-skill-section .skill-group, .lab-timeline-item .surface,
+    .case-study-feature-grid article, .case-study-facts, .lab-form-card,
+    .case-study-decision) .tag {
+    color: #bcefff;
+    border-color: rgba(147, 233, 255, .28);
+    background: rgba(147, 233, 255, .06);
+}
+.capability-card:nth-child(2), .capability-card:nth-child(3), .capability-card:nth-child(4),
+.blog-card:nth-child(2), .blog-card:nth-child(3), .process-card:nth-child(2),
+.process-card:nth-child(3) { background-color: var(--ops-panel); }
+.capability-icon { color: var(--cyan); border-color: rgba(147, 233, 255, .45); }
+.card-arrow, .process-card-top, .blog-card-index { color: var(--cyan); }
+.project-card h3 a:hover, .blog-card h3 a:hover, .blog-card h2 a:hover { color: var(--cyan); }
+.case-study-outcome { border-color: rgba(147, 233, 255, .18); background: rgba(147, 233, 255, .05); }
+.case-study-outcome strong { color: var(--lime); }
+.case-study-outcome p { color: var(--ops-muted); }
+
+/* Iron-Man-style experience console with a real, dynamic date. */
+.experience-section-lab { position: relative; isolation: isolate; }
+.experience-section-lab::before {
+    content: '';
+    position: absolute;
+    top: 23%;
+    right: 5%;
+    width: min(31vw, 360px);
+    aspect-ratio: 1;
+    border: 1px dashed rgba(14, 134, 201, .2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 24px rgba(14, 134, 201, .025), 0 0 0 62px rgba(14, 134, 201, .018);
+    pointer-events: none;
+    animation: opsRadarRotate 54s linear infinite reverse;
+}
+.lab-experience {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    grid-template-columns: 150px minmax(0, 1fr) 130px;
+    gap: 28px;
+    border-color: rgba(147, 233, 255, .48);
+    background:
+        radial-gradient(circle at 84% 46%, rgba(72, 184, 237, .18), transparent 25%),
+        radial-gradient(circle at 6% 90%, rgba(200, 241, 105, .1), transparent 25%),
+        linear-gradient(135deg, #071b2d 0%, #102f47 65%, #0b2439 100%);
+    box-shadow: 0 0 0 1px rgba(147, 233, 255, .08), 7px 7px 0 var(--lime), 0 22px 60px rgba(14, 134, 201, .2);
+}
+.lab-experience::before {
+    opacity: .42;
+    background-image: linear-gradient(rgba(147, 233, 255, .12) 1px, transparent 1px), linear-gradient(90deg, rgba(147, 233, 255, .12) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.lab-experience::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: -60%;
+    right: -5%;
+    left: -5%;
+    height: 24%;
+    pointer-events: none;
+    opacity: .36;
+    border-bottom: 1px solid rgba(147, 233, 255, .5);
+    background: linear-gradient(transparent, rgba(147, 233, 255, .2), transparent);
+    animation: experienceHudScan 9s ease-in-out infinite;
+}
+.lab-experience > * { position: relative; z-index: 1; }
+.lab-experience-index {
+    display: flex;
+    min-height: 130px;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 24px;
+    border-right: 1px solid rgba(147, 233, 255, .2);
+}
+.lab-experience-kicker, .lab-experience-status-row {
+    color: var(--cyan);
+    font: 900 .56rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.lab-experience-index strong {
+    display: block;
+    margin: 9px 0 11px;
+    color: var(--lime);
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    line-height: .85;
+    letter-spacing: -.09em;
+    text-shadow: 0 0 18px rgba(200, 241, 105, .3);
+}
+.lab-experience-date {
+    color: #b7e9ff;
+    font: 800 .64rem/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.lab-experience-main { min-width: 0; }
+.lab-experience-status-row { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+.lab-experience-status-row b { margin-left: auto; color: var(--lime); font-size: .54rem; letter-spacing: .1em; }
+.lab-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 0 4px rgba(200, 241, 105, .12), 0 0 16px rgba(200, 241, 105, .45);
+    animation: aiStatusPulse 2.8s ease-in-out infinite;
+}
+.lab-experience h3 { color: #fff; font-size: clamp(1.35rem, 2.4vw, 1.8rem); text-shadow: 0 0 18px rgba(147, 233, 255, .14); }
+.lab-experience h4 { color: var(--cyan); }
+.lab-experience p { color: var(--ops-muted); }
+.lab-experience .tag { color: #bcefff; border-color: rgba(147, 233, 255, .25); background: rgba(147, 233, 255, .05); }
+.lab-experience-signal {
+    position: relative;
+    align-self: stretch;
+    height: auto;
+    min-height: 130px;
+    padding-left: 20px;
+    border-left: 1px solid rgba(147, 233, 255, .14);
+}
+.lab-experience-signal::before {
+    content: 'LIVE TELEMETRY';
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: var(--cyan);
+    font: 900 .48rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+    letter-spacing: .12em;
+}
+.lab-experience-signal::after {
+    content: '';
+    position: absolute;
+    inset: 12px 0 6px 20px;
+    border: 1px solid rgba(147, 233, 255, .13);
+    border-radius: 50%;
+    transform: scaleY(.55);
+}
+.lab-experience-signal span {
+    position: relative;
+    z-index: 1;
+    width: 9px;
+    background: linear-gradient(#c8f169, #55cfff);
+    box-shadow: 0 0 12px rgba(147, 233, 255, .24);
+    animation-duration: 2.2s;
+}
+.lab-experience-scan { display: none; }
+
+/* Shared operation details on secondary pages. */
+.page-index-card, .contact-terminal-card { border-color: rgba(147, 233, 255, .36); }
+.page-index-card::before, .contact-terminal-card::after { opacity: .28; }
+.lab-timeline::before { box-shadow: 0 0 12px rgba(72, 184, 237, .38); }
+.timeline-dot { border-color: var(--paper); box-shadow: 0 0 0 1px var(--cyan), 0 0 16px rgba(72, 184, 237, .35); }
+.contact-terminal-card { box-shadow: 7px 7px 0 var(--lime), 0 20px 48px rgba(14, 134, 201, .18); }
+.lab-form-card .field label { color: #d7f5ff; }
+.lab-form-card .form-card-heading p, .lab-form-card .form-note { color: var(--ops-muted); }
+
+@keyframes opsRadarRotate { to { transform: rotate(360deg); } }
+@keyframes experienceHudScan {
+    0%, 18% { transform: translateY(-20%); opacity: 0; }
+    35%, 62% { opacity: .5; }
+    82%, 100% { transform: translateY(520%); opacity: 0; }
+}
+@keyframes aiStatusPulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(200, 241, 105, .12), 0 0 12px rgba(200, 241, 105, .3); }
+    50% { box-shadow: 0 0 0 7px rgba(200, 241, 105, .02), 0 0 22px rgba(200, 241, 105, .58); }
+}
+
+@media (max-width: 900px) {
+    .lab-experience { grid-template-columns: 105px minmax(0, 1fr); }
+    .lab-experience-signal { display: none; }
+    .lab-experience-index { min-height: 0; }
+    .lab-experience-status-row b { display: none; }
+}
+@media (max-width: 680px) {
+    .blueprint-grid::before { top: 24%; right: -34%; width: 90vw; }
+    .blueprint-grid::after { top: 34%; right: -4%; width: 58vw; }
+    .lab-experience { grid-template-columns: 1fr; gap: 18px; padding: 22px; }
+    .lab-experience-index { min-height: 0; padding: 0 0 15px; border-right: 0; border-bottom: 1px solid rgba(147, 233, 255, .2); }
+    .lab-experience-date { display: block; }
+    .lab-experience h3 { font-size: 1.35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blueprint-grid::before, .blueprint-grid::after, .experience-section-lab::before,
+    .lab-experience::after, .lab-status-dot { animation: none !important; }
+}

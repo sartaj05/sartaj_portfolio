@@ -134,7 +134,36 @@
 {% endif %}
 
 {% if recent_experience %}
-<section class="section experience-section-lab" id="experience-preview"><div class="container"><div class="section-heading section-heading-lab" data-reveal><div><span class="section-number">05 / EXPERIENCE</span><h2>Growing through<br><em>real product work.</em></h2></div><a class="text-link" href="{% url 'experience' %}">Read the timeline <i class="fa-solid fa-arrow-right"></i></a></div><div class="lab-experience surface" data-reveal><div class="lab-experience-index">NOW<br><span>2024 — ∞</span></div><div><span class="eyebrow">{{ recent_experience.duration }}</span><h3>{{ recent_experience.position }}</h3><h4>{{ recent_experience.company }} <span>· {{ recent_experience.location }}</span></h4><p>{{ recent_experience.description|truncatewords:40 }}</p><div class="tag-row">{% for tech in recent_experience.tech_list|slice:":5" %}<span class="tag">{{ tech }}</span>{% endfor %}</div></div><div class="lab-experience-signal"><span></span><span></span><span></span><span></span><span></span></div></div></div></section>
+<section class="section experience-section-lab" id="experience-preview">
+    <div class="container">
+        <div class="section-heading section-heading-lab" data-reveal>
+            <div><span class="section-number">05 / EXPERIENCE</span><h2>Growing through<br><em>real product work.</em></h2></div>
+            <a class="text-link" href="{% url 'experience' %}">Read the timeline <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="lab-experience surface" data-reveal>
+            <div class="lab-experience-index">
+                <span class="lab-experience-kicker">ACTIVE NODE</span>
+                <strong>NOW</strong>
+                <span class="lab-experience-date">{{ recent_experience.duration }}</span>
+            </div>
+            <div class="lab-experience-main">
+                <div class="lab-experience-status-row">
+                    <span class="lab-status-dot" aria-hidden="true"></span>
+                    <span>EXPERIENCE / 01</span>
+                    <b>AI-OPS / ONLINE</b>
+                </div>
+                <h3>{{ recent_experience.position }}</h3>
+                <h4>{{ recent_experience.company }} <span>· {{ recent_experience.location }}</span></h4>
+                <p>{{ recent_experience.description|truncatewords:40 }}</p>
+                <div class="tag-row">{% for tech in recent_experience.tech_list|slice:":5" %}<span class="tag">{{ tech }}</span>{% endfor %}</div>
+            </div>
+            <div class="lab-experience-signal" aria-label="System activity visualization">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span class="lab-experience-scan" aria-hidden="true"></span>
+        </div>
+    </div>
+</section>
 {% endif %}
 
 <section class="section capabilities-section" id="capabilities">

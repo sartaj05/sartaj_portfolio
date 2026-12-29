@@ -66,25 +66,25 @@
         splashes.push({
             x,
             y,
-            radius: 14,
-            targetRadius: 92 + force * 42 + Math.random() * 32,
-            life: 1.15,
+            radius: 7,
+            targetRadius: 54 + force * 20 + Math.random() * 16,
+            life: .72,
             rotation: Math.random() * Math.PI * 2,
             phase: Math.random() * Math.PI * 2,
             color: primary,
             secondary: splashColor()
         });
-        bursts.push({ x, y, radius: 2, life: 1, force: 30 + force * 22, color: primary });
-        for (let index = 0; index < 22; index += 1) {
-            const angle = (index / 22) * Math.PI * 2 + Math.random() * .28;
-            const speed = (1.5 + Math.random() * 4.8) * force;
+        bursts.push({ x, y, radius: 2, life: .72, force: 20 + force * 14, color: primary });
+        for (let index = 0; index < 14; index += 1) {
+            const angle = (index / 14) * Math.PI * 2 + Math.random() * .28;
+            const speed = (1.1 + Math.random() * 3.6) * force;
             trails.push({
                 x, y,
                 vx: Math.cos(angle) * speed,
                 vy: Math.sin(angle) * speed,
                 life: .5 + Math.random() * .45,
                 maxLife: 1.05,
-                size: 2 + Math.random() * 5,
+                size: 1.5 + Math.random() * 3.5,
                 color: splashColor(),
                 spin: 0
             });
@@ -118,16 +118,16 @@
     };
 
     const paintSplash = (splash, delta) => {
-        splash.life -= delta * .86;
+        splash.life -= delta * 1.4;
         if (splash.life <= 0) return false;
 
-        const age = 1 - splash.life / 1.15;
+        const age = 1 - splash.life / .72;
         const growth = 1 - Math.pow(1 - Math.min(1, age / .3), 3);
         splash.radius += (splash.targetRadius * growth - splash.radius) * Math.min(1, delta * 18);
         splash.rotation += delta * (1.2 + age * 2.2);
 
         const fadeIn = Math.min(1, age / .08);
-        const fadeOut = Math.min(1, splash.life / .34);
+        const fadeOut = Math.min(1, splash.life / .2);
         const alpha = fadeIn * fadeOut;
         const points = 22;
 
@@ -153,28 +153,28 @@
             return context;
         };
 
-        context.filter = 'blur(13px)';
-        context.shadowBlur = 28;
+        context.filter = 'blur(10px)';
+        context.shadowBlur = 18;
         context.shadowColor = splash.color;
         drawBlob(1.06, .28, 0);
-        context.fillStyle = rgba(splash.color, alpha * .23);
+        context.fillStyle = rgba(splash.color, alpha * .12);
         context.fill();
         context.filter = 'none';
-        context.shadowBlur = 18;
+        context.shadowBlur = 11;
         context.shadowColor = splash.secondary;
 
         const gradient = context.createRadialGradient(0, -splash.radius * .12, 0, 0, 0, splash.radius * 1.1);
-        gradient.addColorStop(0, rgba('#d7f7ff', alpha * .7));
-        gradient.addColorStop(.22, rgba(splash.secondary, alpha * .62));
-        gradient.addColorStop(.68, rgba(splash.color, alpha * .48));
+        gradient.addColorStop(0, rgba('#d7f7ff', alpha * .34));
+        gradient.addColorStop(.22, rgba(splash.secondary, alpha * .3));
+        gradient.addColorStop(.68, rgba(splash.color, alpha * .2));
         gradient.addColorStop(1, rgba(splash.color, 0));
         drawBlob(.92, .7, 1.2);
         context.fillStyle = gradient;
         context.fill();
 
         context.shadowBlur = 9;
-        context.strokeStyle = rgba('#bcefff', alpha * .58);
-        context.lineWidth = 1.4 + fadeOut;
+        context.strokeStyle = rgba('#bcefff', alpha * .32);
+        context.lineWidth = 1 + fadeOut * .65;
         drawBlob(.84, .9, 2.1);
         context.stroke();
         context.restore();
@@ -234,14 +234,14 @@
         }
         for (let index = bursts.length - 1; index >= 0; index -= 1) {
             const burst = bursts[index];
-            burst.life -= delta * 1.25;
+            burst.life -= delta * 1.8;
             burst.radius += burst.force * delta;
             if (burst.life <= 0) {
                 bursts.splice(index, 1);
                 continue;
             }
-            context.strokeStyle = rgba(burst.color, burst.life * .42);
-            context.lineWidth = Math.max(1, burst.life * 2.4);
+            context.strokeStyle = rgba(burst.color, burst.life * .24);
+            context.lineWidth = Math.max(.8, burst.life * 1.6);
             context.beginPath();
             context.arc(burst.x, burst.y, burst.radius, 0, Math.PI * 2);
             context.stroke();

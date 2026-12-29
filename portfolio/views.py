@@ -672,7 +672,7 @@ def get_default_experiences():
         _experience(
             'Createch Software Pvt. Ltd.',
             'Software Engineer - Full Stack Developer',
-            'Jan 2025 - Present',
+            'Jan 2025 – Present',
             'Client: Ministry of Defence',
             'Developing and maintaining full-stack features for an examination management platform supporting thousands of users. Delivered 25+ production-grade Django REST APIs for registration, examination workflows, evaluation, and reporting, and developed React interfaces for backend-driven workflows. Improved responsiveness through PostgreSQL query optimization and Redis caching; implemented Celery task processing, RBAC, and audit logging.',
             'Python, Django REST Framework, PostgreSQL, Redis, Celery, JWT, RBAC',
@@ -680,7 +680,7 @@ def get_default_experiences():
         _experience(
             'Mobiloitte Technologies',
             'Software Developer - Python/Django/AI/ML',
-            'Oct 2024 - Dec 2024',
+            'Oct 2024 – Dec 2024',
             'Full-time role',
             'Developed Python, Django, and FastAPI backend services and REST APIs. Implemented JWT authentication, role-based authorization, and relational models; optimized SQL queries and used Docker for deployment consistency.',
             'Python, Django, FastAPI, REST APIs, JWT, Docker',
