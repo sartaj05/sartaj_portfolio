@@ -37,6 +37,7 @@ def _json_ld(payload):
 
 
 PROJECT_OG_IMAGES = {
+    'hopeledger-charity-donation-transparency-platform': 'hopeledger-landing.png',
     'bazaarflow-local-merchant-commerce-platform': 'bazaarflow.svg',
     'eduflow-multi-tenant-school-management-platform': 'eduflow.svg',
     'furnivo-furniture-operations-quotation-saas': 'furnivo.svg',
@@ -258,6 +259,69 @@ def _project(
 
 def get_default_projects():
     return [
+        _project(
+            'HopeLedger - Charity & Donation Transparency Platform',
+            'An India-focused full-stack platform that connects verified help requests, approved charities, public campaigns, secure donations, and a read-only public ledger.',
+            'React, Vite, React Router, Tailwind CSS, Axios, Django, Django REST Framework, PostgreSQL, Flutter, Dart, Riverpod, Dio, Razorpay, JWT, Docker, Render',
+            github_link='https://github.com/sartaj05/hopeledger_charity',
+            role='Full-stack product engineer',
+            built='Designed the donor, charity, verification, and SuperAdmin workflows across React and Flutter clients. Built Django REST APIs for KYC, campaigns, help requests, payments, receipts, refunds, impact updates, notifications, fraud review, audit logs, privacy rights, and settlement operations.',
+            result='Delivered a production-minded transparency platform where approval state, payment verification, impact reporting, and public ledger records stay connected in one trust-focused product.',
+            slug='hopeledger-charity-donation-transparency-platform',
+            problem='Donors need confidence that a cause is reviewed and that their contribution can be followed after payment. Charities and reviewers also need structured workflows for verification, publishing, impact reporting, and operational follow-up.',
+            architecture='React web and Flutter clients use the same versioned Django REST API. The API is the security boundary for JWT authentication, role permissions, payment verification, private media, audit events, and workflow state. PostgreSQL stores platform data, while Razorpay, notifications, storage, and deployment services sit behind explicit integration boundaries.',
+            features=[
+                'Public discovery for verified help requests, approved charities, public campaigns, and a read-only donation ledger',
+                'Role-based donor, charity, verification officer, and SuperAdmin workspaces',
+                'Charity KYC, private document review, campaign approvals, reviewer queues, and rejection notes',
+                'Razorpay order creation, signature verification, webhook reconciliation, refunds, receipts, and recurring donations',
+                'Impact reporting with milestones, public updates, supporting media, and controlled expense proofs',
+                'Fraud alerts, audit logs, settlement reconciliation, support tickets, privacy rights, and account-deletion workflows',
+                'Responsive React web client and Flutter client connected to the same Django API contract',
+            ],
+            challenges='Keeping approval, payment, privacy, and ownership rules consistent across public pages, protected workspaces, mobile flows, and asynchronous operational workflows.',
+            outcomes='A full-stack charity platform that treats transparency, authorization, payment correctness, auditability, and accessible user experience as connected product requirements.',
+            application_category='SocialNetworkingApplication',
+            screenshot_urls=[
+                {
+                    'url': '/static/images/projects/hopeledger-landing.png',
+                    'alt': 'HopeLedger public landing page showing verified donations and public trust dashboard',
+                    'caption': 'Live HopeLedger landing page - verified donations, public campaigns, and the trust dashboard.',
+                },
+                {
+                    'url': '/static/images/projects/hopeledger-how-it-works.png',
+                    'alt': 'HopeLedger landing page how it works section showing the verification and donation flow',
+                    'caption': 'Live product flow - submit a request, get verified, receive donations, and track everything.',
+                },
+                {
+                    'url': '/static/images/projects/hopeledger-login.png',
+                    'alt': 'HopeLedger secure login page with role-based access messaging',
+                    'caption': 'Live HopeLedger login experience - secure access and charity approval messaging.',
+                },
+                {
+                    'url': '/static/images/projects/hopeledger-register.png',
+                    'alt': 'HopeLedger registration page with normal user and charity account options',
+                    'caption': 'Live registration experience - normal user and charity account paths with approval messaging.',
+                },
+                {
+                    'url': '/static/images/projects/hopeledger-password-recovery.png',
+                    'alt': 'HopeLedger account recovery page with secure password reset form',
+                    'caption': 'Live account recovery screen - secure password reset flow.',
+                },
+                {
+                    'url': '/static/images/projects/hopeledger-ledger.png',
+                    'alt': 'HopeLedger public donation ledger with search and export controls',
+                    'caption': 'Live HopeLedger public ledger - searchable donation records and export controls.',
+                },
+            ],
+            architecture_nodes=[
+                {'label': 'React + Flutter', 'detail': 'Public web and mobile clients', 'node_type': 'client'},
+                {'label': 'Django REST API', 'detail': 'Auth, workflows, payments, and permissions', 'node_type': 'service'},
+                {'label': 'PostgreSQL', 'detail': 'Charities, campaigns, donations, and audit data', 'node_type': 'data'},
+                {'label': 'Notifications + jobs', 'detail': 'Push delivery and scheduled operations', 'node_type': 'worker'},
+                {'label': 'Razorpay + storage', 'detail': 'Payment and private media boundaries', 'node_type': 'external'},
+            ],
+        ),
         _project(
             'Furnivo - Furniture Operations & Quotation SaaS',
             'A multi-tenant SaaS platform for furniture businesses to manage products, customers, quotations, production, payments, invoices, notifications, and workshop operations from one system.',
@@ -609,9 +673,9 @@ def get_skills():
 def index(request):
     projects_data = get_projects()
     spotlight_slugs = (
+        'hopeledger-charity-donation-transparency-platform',
         'bazaarflow-local-merchant-commerce-platform',
         'eduflow-multi-tenant-school-management-platform',
-        'furnivo-furniture-operations-quotation-saas',
     )
     featured_projects = [project for slug in spotlight_slugs for project in projects_data if project.slug == slug]
     if len(featured_projects) < 3:
