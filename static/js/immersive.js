@@ -309,19 +309,17 @@
 
         terminal.addEventListener('pointermove', event => {
             if (drag) {
-                yaw = drag.yaw + (event.clientX - drag.x) * .72;
-                pitch = Math.max(-72, Math.min(72, drag.pitch - (event.clientY - drag.y) * .48));
+                yaw = Math.max(-50, Math.min(50, drag.yaw + (event.clientX - drag.x) * .35));
+                pitch = Math.max(-34, Math.min(34, drag.pitch - (event.clientY - drag.y) * .22));
                 render();
                 return;
             }
             if (event.pointerType === 'touch' || onControl(event.target)) return;
             const rect = terminal.getBoundingClientRect();
-            const baseLeft = rect.left + (rect.width - terminal.offsetWidth) / 2;
-            const baseTop = rect.top + (rect.height - terminal.offsetHeight) / 2;
-            const horizontal = Math.max(0, Math.min(1, (event.clientX - baseLeft) / terminal.offsetWidth));
-            const vertical = Math.max(0, Math.min(1, (event.clientY - baseTop) / terminal.offsetHeight));
-            yaw = (horizontal - .5) * 360;
-            pitch = (.5 - vertical) * 92;
+            const horizontal = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+            const vertical = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+            yaw = (horizontal - .5) * 42;
+            pitch = (.5 - vertical) * 26;
             render();
         });
         terminal.addEventListener('pointerdown', event => {
@@ -347,8 +345,8 @@
             const moves = { ArrowLeft: [-18, 0], ArrowRight: [18, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] };
             if (moves[event.key]) {
                 event.preventDefault();
-                yaw += moves[event.key][0];
-                pitch = Math.max(-72, Math.min(72, pitch + moves[event.key][1]));
+                yaw = Math.max(-50, Math.min(50, yaw + moves[event.key][0]));
+                pitch = Math.max(-34, Math.min(34, pitch + moves[event.key][1]));
                 render(true);
             } else if (event.key === '+' || event.key === '=') {
                 event.preventDefault(); zoom = Math.min(1.24, zoom + .08); render(true);

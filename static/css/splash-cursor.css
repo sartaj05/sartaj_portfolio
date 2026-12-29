@@ -83,6 +83,45 @@ body.portfolio-shell {
 :is(.surface, .project-card, .process-card, .blog-card, .capability-card, .lab-profile-card, .lab-experience, .lab-form-card, .architecture-node, .case-study-facts):is(:hover, :focus-within)::before { opacity: 1; }
 :is(.surface, .project-card, .process-card, .blog-card, .capability-card, .lab-profile-card, .lab-experience, .lab-form-card, .architecture-node, .case-study-facts) > * { position: relative; z-index: 1; }
 
+/* The experience panel is intentionally a dark console surface, not a white card. */
+.lab-experience {
+    color: #fff;
+    border-color: var(--ink);
+    background: var(--ink);
+    background-image: linear-gradient(rgba(147, 233, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(147, 233, 255, .035) 1px, transparent 1px);
+    background-size: 26px 26px;
+    box-shadow: 7px 7px 0 var(--lime), 0 20px 48px rgba(14, 134, 201, .14);
+}
+.lab-experience:is(:hover, :focus-within) {
+    border-color: var(--ink);
+    background: var(--ink);
+    box-shadow: 7px 7px 0 var(--lime), 0 24px 54px rgba(14, 134, 201, .2);
+}
+.lab-experience h3 { color: #fff; }
+.lab-experience p { color: #b6d3df; }
+
+/* Keep architecture nodes dark and readable inside the dark diagram rail. */
+.architecture-node {
+    flex: 1 1 0;
+    min-width: 0;
+    color: #fff;
+    border-color: rgba(255, 255, 255, .25);
+    background-color: #193b56;
+    background-image: linear-gradient(rgba(147, 233, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(147, 233, 255, .035) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+.architecture-node-client { background-color: #22546d; }
+.architecture-node-data { background-color: #3d4f32; }
+.architecture-node-worker { background-color: #51466e; }
+.architecture-node-external { background-color: #5a5136; }
+.architecture-node strong { color: #fff; }
+.architecture-node small { color: #b5d4e2; }
+.architecture-connector { flex-basis: 22px; }
+
+/* A slower, bounded tilt keeps the hero terminal readable instead of edge-on. */
+.terminal-window[data-terminal-rotator] { transition: transform 240ms cubic-bezier(.16, 1, .3, 1), box-shadow 260ms ease; }
+.terminal-window[data-terminal-rotator].is-orbit-dragging { transition: none; }
+
 .project-card, .process-card, .blog-card, .capability-card { transition: border-color .28s ease, box-shadow .35s ease, background-position .6s cubic-bezier(.16, 1, .3, 1); }
 .project-card .project-visual { box-shadow: inset 0 -1px 0 rgba(14, 134, 201, .16); }
 .project-visual::before {

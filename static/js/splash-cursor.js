@@ -13,8 +13,10 @@
     if (!context) return;
 
     const ink = ['#39b9ed', '#67d8ff', '#9bc8ff', '#8db84d', '#c8f169'];
+    const splashInk = ['#0e86c9', '#2d9cdb', '#39b9ed', '#67d8ff', '#93e9ff'];
     const trails = [];
     const bursts = [];
+    const splashes = [];
     const history = [];
     let width = 0;
     let height = 0;
@@ -39,6 +41,7 @@
     };
 
     const color = () => ink[Math.floor(Math.random() * ink.length)];
+    const splashColor = () => splashInk[Math.floor(Math.random() * splashInk.length)];
 
     const addTrail = (x, y, vx, vy, intensity = 1) => {
         const amount = Math.min(4, Math.max(1, Math.round(intensity * 2)));
@@ -59,7 +62,19 @@
     };
 
     const addBurst = (x, y, force = 1) => {
-        bursts.push({ x, y, radius: 2, life: 1, force: 30 + force * 22, color: color() });
+        const primary = splashColor();
+        splashes.push({
+            x,
+            y,
+            radius: 14,
+            targetRadius: 92 + force * 42 + Math.random() * 32,
+            life: 1.15,
+            rotation: Math.random() * Math.PI * 2,
+            phase: Math.random() * Math.PI * 2,
+            color: primary,
+            secondary: splashColor()
+        });
+        bursts.push({ x, y, radius: 2, life: 1, force: 30 + force * 22, color: primary });
         for (let index = 0; index < 22; index += 1) {
             const angle = (index / 22) * Math.PI * 2 + Math.random() * .28;
             const speed = (1.5 + Math.random() * 4.8) * force;
@@ -70,7 +85,7 @@
                 life: .5 + Math.random() * .45,
                 maxLife: 1.05,
                 size: 2 + Math.random() * 5,
-                color: color(),
+                color: splashColor(),
                 spin: 0
             });
         }
@@ -100,6 +115,70 @@
         const value = hex.replace('#', '');
         const number = Number.parseInt(value, 16);
         return `rgba(${number >> 16}, ${(number >> 8) & 255}, ${number & 255}, ${alpha})`;
+    };
+
+    const paintSplash = (splash, delta) => {
+        splash.life -= delta * .86;
+        if (splash.life <= 0) return false;
+
+        const age = 1 - splash.life / 1.15;
+        const growth = 1 - Math.pow(1 - Math.min(1, age / .3), 3);
+        splash.radius += (splash.targetRadius * growth - splash.radius) * Math.min(1, delta * 18);
+        splash.rotation += delta * (1.2 + age * 2.2);
+
+        const fadeIn = Math.min(1, age / .08);
+        const fadeOut = Math.min(1, splash.life / .34);
+        const alpha = fadeIn * fadeOut;
+        const points = 22;
+
+        context.save();
+        context.translate(splash.x, splash.y);
+        context.rotate(splash.rotation);
+        context.globalCompositeOperation = 'source-over';
+
+        const drawBlob = (scale, opacity, offset) => {
+            context.beginPath();
+            for (let index = 0; index < points; index += 1) {
+                const angle = (index / points) * Math.PI * 2;
+                const wave = Math.sin(angle * 3 + splash.phase + offset) * .13
+                    + Math.sin(angle * 5 - splash.phase * 1.4) * .08
+                    + Math.cos(angle * 8 + offset * 2) * .035;
+                const radius = splash.radius * scale * (1 + wave);
+                const pointX = Math.cos(angle) * radius;
+                const pointY = Math.sin(angle) * radius * .76;
+                if (index === 0) context.moveTo(pointX, pointY);
+                else context.lineTo(pointX, pointY);
+            }
+            context.closePath();
+            return context;
+        };
+
+        context.filter = 'blur(13px)';
+        context.shadowBlur = 28;
+        context.shadowColor = splash.color;
+        drawBlob(1.06, .28, 0);
+        context.fillStyle = rgba(splash.color, alpha * .23);
+        context.fill();
+        context.filter = 'none';
+        context.shadowBlur = 18;
+        context.shadowColor = splash.secondary;
+
+        const gradient = context.createRadialGradient(0, -splash.radius * .12, 0, 0, 0, splash.radius * 1.1);
+        gradient.addColorStop(0, rgba('#d7f7ff', alpha * .7));
+        gradient.addColorStop(.22, rgba(splash.secondary, alpha * .62));
+        gradient.addColorStop(.68, rgba(splash.color, alpha * .48));
+        gradient.addColorStop(1, rgba(splash.color, 0));
+        drawBlob(.92, .7, 1.2);
+        context.fillStyle = gradient;
+        context.fill();
+
+        context.shadowBlur = 9;
+        context.strokeStyle = rgba('#bcefff', alpha * .58);
+        context.lineWidth = 1.4 + fadeOut;
+        drawBlob(.84, .9, 2.1);
+        context.stroke();
+        context.restore();
+        return true;
     };
 
     const paint = (time) => {
@@ -144,6 +223,10 @@
             context.beginPath();
             context.arc(pointer.x, pointer.y, 125, 0, Math.PI * 2);
             context.fill();
+        }
+
+        for (let index = splashes.length - 1; index >= 0; index -= 1) {
+            if (!paintSplash(splashes[index], delta)) splashes.splice(index, 1);
         }
 
         for (let index = trails.length - 1; index >= 0; index -= 1) {
