@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 
-from portfolio.models import BlogPost, Experience, Project, ProjectArchitectureNode, Skill
+from portfolio.models import BlogPost, Experience, Project, ProjectArchitectureNode, ProjectScreenshot, Skill
 from portfolio.views import (
     get_default_blog_posts,
     get_default_experiences,
@@ -47,6 +47,17 @@ class Command(BaseCommand):
                 )
                 for index, node in enumerate(source.architecture_nodes)
             ])
+            for index, screenshot in enumerate(getattr(source, 'screenshots', [])):
+                ProjectScreenshot.objects.update_or_create(
+                    project=project,
+                    sort_order=index,
+                    defaults={
+                        'image_url': screenshot.image_url,
+                        'alt_text': screenshot.alt_text,
+                        'caption': screenshot.caption,
+                        'is_active': True,
+                    },
+                )
             project_count += 1
 
         blog_count = 0

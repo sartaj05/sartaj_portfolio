@@ -44,7 +44,7 @@ class PortfolioPageTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'THE ARCHITECTURE')
         self.assertContains(response, 'React + Expo')
-        self.assertContains(response, 'Add real product screens here.')
+        self.assertContains(response, 'Catalog workspace with six products')
 
     def test_project_case_study_has_build_log_upgrade(self):
         response = self.client.get('/projects/furnivo-furniture-operations-quotation-saas/')
@@ -156,7 +156,7 @@ class PortfolioPageTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'name="description"')
-        self.assertContains(response, '/static/images/og/furnivo.svg')
+        self.assertContains(response, '/static/images/projects/furnivo-catalog.png')
         self.assertContains(response, 'favicon.svg')
         self.assertIn('"@type":"SoftwareApplication"', html)
         self.assertIn('Furnivo - Furniture Operations &amp; Quotation SaaS - Sartaj Ahamad', html)

@@ -49,6 +49,13 @@ PROJECT_OG_IMAGES = {
 
 
 def _project_preview_path(project):
+    if project.slug == 'furnivo-furniture-operations-quotation-saas':
+        try:
+            screenshots = project.screenshots
+            if screenshots:
+                return screenshots[0].image_url
+        except Exception:
+            pass
     image_name = PROJECT_OG_IMAGES.get(project.slug)
     if image_name:
         return f'{settings.STATIC_URL}images/og/{image_name}'
@@ -346,6 +353,38 @@ def get_default_projects():
             ],
             challenges='Keeping tenant data isolated while connecting long-running quotation, payment, production, and notification workflows.',
             outcomes='A production-minded furniture operations foundation that brings sales, workshop, accounting, and customer workflows into one system.',
+            screenshot_urls=[
+                {
+                    'url': '/static/images/projects/furnivo-catalog.png',
+                    'alt': 'Furnivo product catalog showing furniture, interiors, and building material SKUs with pricing',
+                    'caption': 'Catalog workspace with six products, SKUs, categories, materials, variants, and INR pricing.',
+                },
+                {
+                    'url': '/static/images/projects/furnivo-quotes.png',
+                    'alt': 'Furnivo quotations workspace showing customer quotes and workflow statuses',
+                    'caption': 'Quotation pipeline with Q-1042 for Northline Studio, Q-1041 in draft, and Q-1038 approved.',
+                },
+                {
+                    'url': '/static/images/projects/furnivo-production.png',
+                    'alt': 'Furnivo production planning job card with materials and workshop status',
+                    'caption': 'JOB-5001 for Northline Studio, with assembly status, due date, workshop team, and bill-of-material quantities.',
+                },
+                {
+                    'url': '/static/images/projects/furnivo-quotation-flow.png',
+                    'alt': 'Furnivo configured living room quote showing product options, dimensions, quantity, and total',
+                    'caption': 'End-to-end quote flow: Northline living room concept configured from product options through an estimated INR 2,07,632.80 total.',
+                },
+                {
+                    'url': '/static/images/projects/furnivo-analytics.png',
+                    'alt': 'Furnivo profitability and forecasting dashboard with revenue, margin, and forecast values',
+                    'caption': 'Profitability view showing INR 1,86,400 revenue, INR 67,253 gross profit, and a 36.1% margin for ORD-1001.',
+                },
+                {
+                    'url': '/static/images/projects/furnivo-orders.png',
+                    'alt': 'Furnivo orders and projects screen showing production and installation status',
+                    'caption': 'Order handoff view connecting ORD-1001 to production and a scheduled installation for Northline Studio.',
+                },
+            ],
             architecture_nodes=[
                 {'label': 'React + Expo', 'detail': 'Web workspace and mobile foundation', 'node_type': 'client'},
                 {'label': 'Flask APIs', 'detail': 'Tenant-aware business services', 'node_type': 'service'},
