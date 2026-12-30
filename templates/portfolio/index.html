@@ -180,5 +180,28 @@
     </div>
 </section>
 
-<section class="section contact-section-lab"><div class="container"><div class="cta-band cta-lab" data-reveal><div><span class="section-number">07 / YOUR TURN</span><h2>Bring me the interesting problem.</h2><p>No pitch deck required. Just enough context to start a useful conversation.</p></div><a class="btn btn-light magnetic" href="{% url 'contact' %}">Start a conversation <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></section>
+<section class="section ai-lab-section" id="ai-lab">
+    <div class="container">
+        <div class="ai-lab-shell" data-reveal>
+            <div class="ai-lab-copy">
+                <span class="section-number">07 / AI LAB</span>
+                <h2>Make intelligence<br><em>feel dependable.</em></h2>
+                <p>I build AI-assisted workflows around clear product boundaries: structured inputs, validated outputs, observable jobs, and a reliable path forward when a model is uncertain.</p>
+                <div class="ai-lab-metrics">
+                    <div><strong>01</strong><span>GROUND</span><small>Connect models to useful product context.</small></div>
+                    <div><strong>02</strong><span>VALIDATE</span><small>Keep responses structured and traceable.</small></div>
+                    <div><strong>03</strong><span>RECOVER</span><small>Give every intelligent path a fallback.</small></div>
+                </div>
+                <a class="btn btn-light magnetic" href="{% url 'blog' %}">Read AI field notes <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+            <div class="ai-lab-visual" aria-label="3D AI coding core visualization">
+                <span class="ai-lab-visual-label">MODEL / HUMAN LOOP</span>
+                <img src="{% static 'images/ai-coding-core-3d.png' %}" alt="3D AI coding core with a glowing neural network, terminal interface, and connected data nodes" loading="lazy" decoding="async">
+                <div class="ai-lab-visual-caption"><span class="ai-lab-status" aria-hidden="true"></span><strong>AI-assisted product systems</strong><span>structured · observable · recoverable</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section contact-section-lab"><div class="container"><div class="cta-band cta-lab" data-reveal><div><span class="section-number">08 / YOUR TURN</span><h2>Bring me the interesting problem.</h2><p>No pitch deck required. Just enough context to start a useful conversation.</p></div><a class="btn btn-light magnetic" href="{% url 'contact' %}">Start a conversation <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></section>
 {% endblock %}
