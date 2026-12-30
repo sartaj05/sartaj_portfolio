@@ -159,6 +159,49 @@ document.addEventListener('DOMContentLoaded', () => {
     blogSearch?.addEventListener('input', filterBlogCards);
     filterBlogCards();
 
+    const aiDemo = document.querySelector('[data-ai-demo]');
+    if (aiDemo) {
+        const scenarios = {
+            summarize: {
+                input: 'Exam report / 12 pages',
+                check: 'Sources attached / schema ok',
+                output: 'Summary queued / citations preserved',
+                status: 'READY',
+            },
+            validate: {
+                input: 'Model response / JSON',
+                check: 'Schema check / 14 fields',
+                output: 'Safe result / fallback not needed',
+                status: 'PASS',
+            },
+            recover: {
+                input: 'Provider timeout / 8s',
+                check: 'Retry budget / exhausted',
+                output: 'Fallback route / deterministic response',
+                status: 'FALLBACK',
+            },
+        };
+        const buttons = [...aiDemo.querySelectorAll('[data-ai-demo-trigger]')];
+        const status = aiDemo.querySelector('[data-ai-demo-status]');
+        const input = aiDemo.querySelector('[data-ai-demo-input]');
+        const check = aiDemo.querySelector('[data-ai-demo-check]');
+        const output = aiDemo.querySelector('[data-ai-demo-output]');
+        const renderAiDemo = key => {
+            const scenario = scenarios[key] || scenarios.summarize;
+            if (input) input.textContent = scenario.input;
+            if (check) check.textContent = scenario.check;
+            if (output) output.textContent = scenario.output;
+            if (status) status.textContent = scenario.status;
+            buttons.forEach(button => {
+                const active = button.dataset.aiDemoTrigger === key;
+                button.classList.toggle('is-active', active);
+                button.setAttribute('aria-selected', String(active));
+            });
+        };
+        buttons.forEach(button => button.addEventListener('click', () => renderAiDemo(button.dataset.aiDemoTrigger)));
+        renderAiDemo('summarize');
+    }
+
     // Optional Plausible custom event: see which project links attract clicks.
     document.querySelectorAll('.project-links a').forEach(link => link.addEventListener('click', () => {
         if (typeof window.plausible !== 'function') return;

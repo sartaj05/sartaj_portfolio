@@ -192,6 +192,20 @@
                     <div><strong>02</strong><span>VALIDATE</span><small>Keep responses structured and traceable.</small></div>
                     <div><strong>03</strong><span>RECOVER</span><small>Give every intelligent path a fallback.</small></div>
                 </div>
+                <div class="ai-demo" data-ai-demo>
+                    <div class="ai-demo-head"><span>INTERACTIVE / SAFE PATH</span><span data-ai-demo-status>READY</span></div>
+                    <div class="ai-demo-tabs" role="tablist" aria-label="AI workflow examples">
+                        <button class="ai-demo-tab is-active" type="button" role="tab" aria-selected="true" data-ai-demo-trigger="summarize">Summarize</button>
+                        <button class="ai-demo-tab" type="button" role="tab" aria-selected="false" data-ai-demo-trigger="validate">Validate</button>
+                        <button class="ai-demo-tab" type="button" role="tab" aria-selected="false" data-ai-demo-trigger="recover">Recover</button>
+                    </div>
+                    <div class="ai-demo-flow" role="status" aria-live="polite">
+                        <div class="ai-demo-step"><span>INPUT</span><strong data-ai-demo-input>Exam report / 12 pages</strong></div>
+                        <div class="ai-demo-step"><span>CHECK</span><strong data-ai-demo-check>Sources attached / schema ok</strong></div>
+                        <div class="ai-demo-step"><span>OUTPUT</span><strong data-ai-demo-output>Summary queued / citations preserved</strong></div>
+                    </div>
+                    <small class="ai-demo-note">Front-end illustration · no external model call</small>
+                </div>
                 <a class="btn btn-light magnetic" href="{% url 'blog' %}">Read AI field notes <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
             <div class="ai-lab-visual" aria-label="3D AI coding core visualization">
