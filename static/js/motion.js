@@ -101,7 +101,53 @@
         replay?.addEventListener('click', () => playTerminal());
 
         // Wrap text in place so links, emphasis, and accessible names keep their original DOM.
+        const revealLetters = element => {
+            if (!allowed() || document.hidden || typeof element.animate !== 'function' || element.matches(':focus-within')) return;
+            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+            const runs = [];
+            const letters = [];
+            while (walker.nextNode()) {
+                const source = walker.currentNode;
+                if (!source.textContent.trim() || source.parentElement?.closest('[aria-hidden="true"], code, svg')) continue;
+                const fragment = document.createDocumentFragment();
+                const inserted = [];
+                [...source.textContent].forEach(character => {
+                    const node = /\s/.test(character) ? document.createTextNode(character) : document.createElement('span');
+                    if (node.nodeType === Node.ELEMENT_NODE) {
+                        node.className = 'motion-letter';
+                        node.textContent = character;
+                        letters.push(node);
+                    }
+                    inserted.push(node);
+                    fragment.appendChild(node);
+                });
+                source.replaceWith(fragment);
+                runs.push({ source, inserted });
+            }
+            if (!letters.length) return;
+
+            const stagger = Math.min(34, 760 / Math.max(letters.length - 1, 1));
+            const animations = letters.map((letter, index) => animate(letter, [
+                { opacity: 0, translate: '0 .62em', rotate: '-4deg' },
+                { opacity: 1, translate: '0 0', rotate: '0deg' }
+            ], { duration: 520, delay: index * stagger })).filter(Boolean);
+
+            const finishOnFocus = () => animations.forEach(animation => animation.cancel());
+            element.addEventListener('focusin', finishOnFocus, { once: true });
+            Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+                element.removeEventListener('focusin', finishOnFocus);
+                runs.forEach(({ source, inserted: [first, ...rest] }) => {
+                    first?.replaceWith(source);
+                    rest.forEach(node => node.remove());
+                });
+            });
+        };
+
         const revealWords = element => {
+            if (element.matches('[data-letter-reveal]')) {
+                revealLetters(element);
+                return;
+            }
             if (!allowed() || document.hidden || typeof element.animate !== 'function' || element.matches(':focus-within')) return;
             const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
             const runs = [];

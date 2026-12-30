@@ -18,6 +18,12 @@
     max-inline-size: 100%;
     overflow-wrap: anywhere;
 }
+.motion-letter {
+    display: inline-block;
+    min-width: .02em;
+    white-space: pre;
+    will-change: opacity, translate, rotate;
+}
 .hero-lab h1 .accent-word {
     background: linear-gradient(transparent 82%, rgba(147, 233, 255, .65) 82%, rgba(147, 233, 255, .65) 94%, transparent 94%);
     box-decoration-break: clone;
@@ -79,8 +85,15 @@
 /* Matching-width tracks make the ticker loop without a jump or empty gap. */
 .signal-strip { transform: none; }
 .signal-track { padding: 0; gap: 0; animation: none; }
-.signal-group { display: flex; flex: 0 0 auto; align-items: center; gap: 25px; padding: 16px 25px 16px 0; min-width: 100vw; justify-content: space-around; }
+.signal-strip { position: relative; border-block: 1px solid var(--ink); background: linear-gradient(115deg, #c8f169 0%, #ddff86 48%, #b8ec56 100%); box-shadow: 0 9px 0 rgba(16, 42, 67, .14); }
+.signal-strip::before { content: ''; position: absolute; inset: 6px 0; border-block: 1px solid rgba(16, 42, 67, .15); pointer-events: none; }
+.signal-strip-label { position: absolute; z-index: 2; top: -12px; left: clamp(14px, calc((100% - 1160px) / 2), 120px); display: inline-flex; align-items: center; gap: 8px; padding: 4px 9px; border: 1px solid var(--ink); border-radius: 999px; color: var(--paper); background: var(--ink); box-shadow: 3px 3px 0 rgba(16, 42, 67, .2); font-size: .52rem; font-weight: 900; letter-spacing: .16em; }
+.signal-strip-label i { width: 5px; height: 5px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(200, 241, 105, .18); }
+.signal-group { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; padding: 20px 25px 15px 0; min-width: 100vw; justify-content: space-around; }
 .signal-group span { white-space: nowrap; }
+.signal-group span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid rgba(16, 42, 67, .25); border-radius: 999px; background: rgba(244, 251, 255, .36); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .56); }
+.signal-group span::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px rgba(14, 134, 201, .12); }
+.signal-group i { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid rgba(16, 42, 67, .28); border-radius: 50%; color: var(--blue-deep); background: rgba(255, 255, 255, .34); font-size: .7rem; font-weight: 900; }
 .signal-strip.motion-in-view .signal-track { animation: marquee 34s linear infinite; }
 .signal-strip:hover .signal-track, .signal-strip:focus-within .signal-track { animation-play-state: paused; }
 
@@ -297,6 +310,46 @@ html { scroll-padding-top: 100px; }
 .terminal-topbar b { display: inline-flex; align-items: center; gap: 5px; }
 .terminal-topbar b::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 rgba(200, 241, 105, .35); animation: terminalLive 1.8s ease-in-out infinite; }
 
+/* Give the hero workspace a clearer product-console hierarchy. */
+.terminal-window {
+    width: min(100%, 520px);
+    border: 1px solid rgba(174, 241, 255, .72);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #143b57 0%, #0d2941 58%, #091f34 100%);
+    box-shadow: 20px 23px 0 rgba(16, 42, 67, .15), 0 34px 80px rgba(14, 134, 201, .28);
+}
+.terminal-window::before { opacity: .16; }
+.terminal-topbar {
+    min-height: 58px;
+    padding: 8px 18px;
+    background: linear-gradient(180deg, rgba(147, 233, 255, .11), rgba(147, 233, 255, .025));
+}
+.terminal-topbar b {
+    padding: 6px 9px;
+    border: 1px solid rgba(200, 241, 105, .24);
+    border-radius: 999px;
+    background: rgba(200, 241, 105, .08);
+}
+.terminal-topbar::after {
+    content: 'SYSTEM / READY';
+    color: rgba(147, 233, 255, .7);
+    font-size: .48rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+.terminal-content {
+    padding: 31px 30px 28px;
+    background-image: linear-gradient(rgba(147, 233, 255, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(147, 233, 255, .025) 1px, transparent 1px), radial-gradient(circle at 15% 0%, rgba(88, 209, 255, .18), transparent 35%);
+    background-size: 28px 28px, 28px 28px, auto;
+}
+.terminal-command { letter-spacing: .02em; }
+.terminal-command .prompt { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 7px; border: 1px solid rgba(200, 241, 105, .38); border-radius: 5px; background: rgba(200, 241, 105, .08); font-size: .68rem; }
+.stack-pipeline { margin: 16px 0 31px; padding: 20px 0 18px; }
+.stack-node-symbol { width: 60px; height: 60px; border-radius: 18px; background: linear-gradient(145deg, rgba(20, 56, 79, .9), rgba(10, 35, 56, .95)); box-shadow: 0 11px 24px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .1); }
+.stack-node strong { letter-spacing: .01em; }
+.terminal-progress { height: 6px; border: 1px solid rgba(147, 233, 255, .16); background: rgba(3, 17, 30, .4); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .24); }
+.terminal-footer { padding-top: 2px; font-size: .64rem; letter-spacing: .02em; }
+
 /* Connector motion follows the diagram's existing orientation at each breakpoint. */
 .architecture-connector {
     position: relative;
@@ -361,4 +414,14 @@ html { scroll-padding-top: 100px; }
 
 @media (prefers-reduced-motion: reduce) {
     .terminal-window::before, .terminal-window::after, .terminal-topbar b::before, .scroll-progress span::after { animation: none !important; }
+}
+
+@media (max-width: 680px) {
+    .terminal-topbar { gap: 8px; padding-inline: 12px; }
+    .terminal-topbar > span:not(.terminal-lights) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .terminal-topbar::after { display: none; }
+    .terminal-content { padding: 25px 19px 23px; }
+    .stack-node-symbol { width: 54px; height: 54px; }
+    .signal-strip-label { left: 14px; font-size: .46rem; }
+    .signal-group { padding-top: 19px; }
 }

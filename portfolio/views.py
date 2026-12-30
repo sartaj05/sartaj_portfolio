@@ -647,6 +647,23 @@ def get_default_blog_posts():
                 'The product promise should be simple: the intelligent path is helpful when it works, and the core workflow still makes sense when it does not.',
             ],
         ),
+        _blog_post(
+            'improving-a-full-stack-tech-stack-one-boundary-at-a-time',
+            'Architecture / Tech stack',
+            'Improving a full-stack tech stack one boundary at a time',
+            'A practical way to make a React, Django, PostgreSQL, Redis, and Celery stack more reliable without adding complexity for its own sake.',
+            '6 min read',
+            ['React', 'Django REST', 'PostgreSQL', 'Redis', 'Celery'],
+            [
+                'A stack improves when each tool has a clear job. React owns the interaction, Django REST owns the product contract, PostgreSQL owns durable state, Redis supports fast repeated work, and Celery moves slow jobs away from the request path.',
+                'I usually start at the boundary that is causing the most friction. If the API is hard to change, make serializers and permissions explicit. If the database is slow, measure the query plan before adding a cache. If a job is unreliable, make its status and retry behaviour visible.',
+                'The best improvements are boring to use. Shared response shapes, typed payloads, idempotent workers, structured logs, and health checks give the next feature a safer path without forcing every contributor to understand the whole system at once.',
+                'Docker and CI then turn those boundaries into repeatable checks. Build the same services, run the same tests, and keep the deployment assumptions close to the code so the stack gets easier to operate as it grows.',
+            ],
+            code_sample='''# Keep the request path small and observable
+task_id = rebuild_report.delay(report.id)
+return {"status": "queued", "task_id": task_id.id}''',
+        ),
     ]
 
 
