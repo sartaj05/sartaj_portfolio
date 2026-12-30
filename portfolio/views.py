@@ -448,6 +448,18 @@ def get_default_projects():
             built='FastAPI services for document validation, processing, and OpenAI-powered content analysis.',
             result='Delivered document processing and summarization with structured error handling and Docker-based deployment.',
             application_category='ProductivityApplication',
+            screenshot_urls=[
+                {
+                    'url': '/static/images/projects/chat-with-docs-login.png',
+                    'alt': 'Chat With Docs Image local workspace sign-in screen',
+                    'caption': 'Local workspace sign-in - isolated document workspaces with local fallback mode clearly surfaced.',
+                },
+                {
+                    'url': '/static/images/projects/chat-with-docs-dashboard.png',
+                    'alt': 'Chat With Docs Image document summary dashboard with collection search and AI tools',
+                    'caption': 'Document Summary Assistant dashboard - collection search, document comparison, summarization, and chat workflows in one workspace.',
+                },
+            ],
         ),
         _project(
             'BazaarFlow — Local Merchant Commerce Platform',
