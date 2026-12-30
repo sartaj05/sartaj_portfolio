@@ -441,13 +441,21 @@ def get_default_projects():
         ),
         _project(
             'Document Image Summary Application',
-            'An AI application that extracts, processes, and summarizes content from PDFs and images.',
-            'Python, FastAPI, Streamlit, OpenAI API, Docker',
+            'A local-first Streamlit document assistant that extracts text from PDFs and images, compares files, and answers questions with grounded AI retrieval.',
+            'Python, Streamlit, Gemini API, Ollama, FAISS/RAG, OCR, Docker',
             github_link='https://github.com/sartaj05/chat-with-docs-image',
-            role='Python backend developer',
-            built='FastAPI services for document validation, processing, and OpenAI-powered content analysis.',
-            result='Delivered document processing and summarization with structured error handling and Docker-based deployment.',
+            role='Python / AI application developer',
+            built='Built a Streamlit workspace for PDF and image OCR, multi-collection hybrid retrieval, source navigation, document comparison, AI summarization, grounded chat, file management, and export workflows. Added Gemini Cloud and Ollama Offline provider modes with local account isolation and production-ready storage and queue integrations.',
+            result='Delivered a portfolio-ready document intelligence workflow that turns uploaded files into searchable collections, traceable summaries, comparison diffs, and exportable chat results while remaining usable in local fallback mode.',
             application_category='ProductivityApplication',
+            features=[
+                'PDF and image extraction with optional layout-aware OCR.',
+                'Multi-collection hybrid search with filters, source highlighting, and citation validation.',
+                'AI document comparison with change summaries and unified diff output.',
+                'Grounded document chat, configurable summaries, and TXT/Markdown/DOCX/PDF exports.',
+                'Local account registration, isolated workspaces, saved searches, bookmarks, and chat history.',
+                'Gemini Cloud and Ollama Offline provider modes with queue, storage, quota, and observability integrations.',
+            ],
             screenshot_urls=[
                 {
                     'url': '/static/images/projects/chat-with-docs-login.png',
