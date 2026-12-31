@@ -64,6 +64,21 @@ def _project_preview_path(project):
     return f'{settings.STATIC_URL}images/og-preview.svg'
 
 
+def _responsive_srcset(path):
+    """Return local WebP candidates for a static PNG without touching external media URLs."""
+    if not path or not path.startswith(settings.STATIC_URL) or not path.lower().endswith('.png'):
+        return ''
+    stem = path[:-4]
+    return ', '.join(f'{stem}-{width}.webp {width}w' for width in (480, 960, 1440))
+
+
+def _attach_responsive_image_sources(project):
+    project.preview_srcset = _responsive_srcset(getattr(project, 'preview_image', ''))
+    for screenshot in getattr(project, 'screenshots', []) or []:
+        screenshot.srcset = _responsive_srcset(getattr(screenshot, 'image_url', ''))
+    return project
+
+
 def _project_seo(project):
     site_url = settings.SITE_URL.rstrip('/')
     project_url = f'{site_url}{reverse("project_detail", args=[project.slug])}'
@@ -770,6 +785,7 @@ def index(request):
     featured_projects = featured_projects[:3] or projects_data[:3]
     for project in featured_projects:
         project.preview_image = _project_preview_path(project)
+        _attach_responsive_image_sources(project)
     context = {
         'featured_projects': featured_projects,
         'recent_posts': get_blog_posts()[:3],
@@ -795,6 +811,7 @@ def projects(request):
     project_list = get_projects()
     for project in project_list:
         project.preview_image = _project_preview_path(project)
+        _attach_responsive_image_sources(project)
     return render(request, 'portfolio/projects.html', {
         'projects': project_list,
         'current_year': _current_year(),
