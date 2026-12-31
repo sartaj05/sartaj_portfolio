@@ -244,6 +244,7 @@ def _project(
     screenshot_urls=None,
     architecture_nodes=None,
     workflow_steps=None,
+    metrics=None,
     application_category='BusinessApplication',
     verification='',
 ):
@@ -287,6 +288,7 @@ def _project(
         workflow_steps=[SimpleNamespace(**item) for item in (workflow_steps or [])],
         application_category=application_category,
         architecture_nodes=[SimpleNamespace(**item) for item in node_list],
+        metrics=[SimpleNamespace(**item) for item in (metrics or [])],
     )
 
 
@@ -453,6 +455,9 @@ def get_default_projects():
             role='Software Engineer - Full Stack Developer',
             built='Full-stack examination features, including React interfaces and 25+ production APIs for registration, examination workflows, evaluation, and reporting. PostgreSQL query optimization, Redis caching, Celery tasks, RBAC, and audit logging support the platform.',
             result='Delivered 25+ production APIs for a platform supporting thousands of users. PostgreSQL query optimization and Redis caching improved responsiveness; Celery, role-based access, and audit logging support the workflows.',
+            metrics=[
+                {'value': '25+', 'label': 'production APIs', 'detail': 'Registration, examination, evaluation, and reporting workflows.'},
+            ],
             application_category='EducationalApplication',
         ),
         _project(
@@ -558,6 +563,11 @@ def get_default_projects():
             challenges='Enforcing school-level data boundaries consistently across multiple roles, protected API surfaces, and both web and mobile clients.',
             outcomes='A substantial portfolio and staging-ready project. The documented local checks are not evidence of a live three-client staging release; Flutter analyzer findings and real-device verification remain open.',
             verification='Recorded local checks: Flask API — 329 tests passed across 109 subtests, 144 skipped; React — 92 tests passed, lint passed, and production build passed with a placeholder staging API URL; Flutter — 199 tests passed, with one skipped. Flutter analysis reports 170 info-level findings and exits nonzero. No live three-client staging workflow, signed staging APK, or real-device workflow was verified.',
+            metrics=[
+                {'value': '329', 'label': 'backend tests passed', 'detail': 'Recorded Flask API checks; 144 tests were skipped.'},
+                {'value': '92', 'label': 'React tests passed', 'detail': 'Recorded client checks with lint and production build passing.'},
+                {'value': '199', 'label': 'Flutter tests passed', 'detail': 'Recorded checks with one test skipped.'},
+            ],
             application_category='EducationalApplication',
             architecture_nodes=[
                 {'label': 'React / Flutter', 'detail': 'Web and mobile clients', 'node_type': 'client'},

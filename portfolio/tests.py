@@ -66,6 +66,13 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'projectLightbox')
         self.assertContains(response, 'data-case-study-nav')
 
+    def test_project_case_study_renders_recorded_metrics(self):
+        response = self.client.get('/projects/eduflow-multi-tenant-school-management-platform/')
+
+        self.assertContains(response, 'MEASURED OUTCOMES')
+        self.assertContains(response, 'backend tests passed')
+        self.assertContains(response, 'React tests passed')
+
     def test_project_cards_render_screenshots_or_project_previews(self):
         response = self.client.get('/projects/')
         html = response.content.decode()

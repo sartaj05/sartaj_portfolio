@@ -81,6 +81,21 @@ class ProjectScreenshot(models.Model):
         return f"{self.project.title} - {self.alt_text}"
 
 
+class ProjectMetric(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="metrics")
+    value = models.CharField(max_length=40)
+    label = models.CharField(max_length=160)
+    detail = models.CharField(max_length=240, blank=True)
+    sort_order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["sort_order", "id"]
+
+    def __str__(self):
+        return f"{self.project.title} - {self.value} {self.label}"
+
+
 class ProjectArchitectureNode(models.Model):
     NODE_TYPES = [
         ("client", "Client"),

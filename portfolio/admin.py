@@ -5,6 +5,7 @@ from .models import (
     Experience,
     Project,
     ProjectArchitectureNode,
+    ProjectMetric,
     ProjectScreenshot,
     Skill,
 )
@@ -20,13 +21,18 @@ class ProjectArchitectureNodeInline(admin.TabularInline):
     extra = 0
 
 
+class ProjectMetricInline(admin.TabularInline):
+    model = ProjectMetric
+    extra = 0
+
+
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     list_display = ("title", "is_featured", "published", "created_date", "updated_at")
     list_filter = ("is_featured", "published")
     search_fields = ("title", "short_description", "technologies")
     prepopulated_fields = {"slug": ("title",)}
-    inlines = (ProjectScreenshotInline, ProjectArchitectureNodeInline)
+    inlines = (ProjectScreenshotInline, ProjectArchitectureNodeInline, ProjectMetricInline)
     fieldsets = (
         ("Portfolio card", {"fields": ("title", "slug", "short_description", "technologies", "github_link", "live_link", "live_verified", "live_verified_at", "role", "is_featured", "published", "created_date")}),
         ("Case study", {"fields": ("problem", "architecture", "features", "challenges", "built", "result", "outcomes")}),
