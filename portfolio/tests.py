@@ -369,6 +369,14 @@ class PortfolioPageTests(TestCase):
         self.assertEqual(response.json()['status'], 'ok')
         self.assertEqual(response['Cache-Control'], 'no-store')
 
+    def test_readiness_endpoint_checks_database_and_cache(self):
+        response = self.client.get('/readyz/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['status'], 'ready')
+        self.assertEqual(response.json()['checks'], {'database': 'ok', 'cache': 'ok'})
+        self.assertEqual(response['Cache-Control'], 'no-store')
+
     def test_public_responses_include_browser_security_policies(self):
         response = self.client.get('/')
 

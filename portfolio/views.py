@@ -13,7 +13,7 @@ from django.conf import settings
 from django.core.cache import cache
 from django.core.mail import BadHeaderError, send_mail
 from django.contrib.admin.views.decorators import staff_member_required
-from django.db import DatabaseError
+from django.db import DatabaseError, connection
 from django.db.models import Count
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
@@ -1073,6 +1073,36 @@ def dashboard(request):
 
 def healthz(request):
     response = JsonResponse({'status': 'ok', 'service': 'portfolio'})
+    response['Cache-Control'] = 'no-store'
+    return response
+
+
+def readyz(request):
+    """Verify the dependencies required to serve managed content and rate limits."""
+    checks = {}
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute('SELECT 1')
+            cursor.fetchone()
+        checks['database'] = 'ok'
+    except DatabaseError:
+        logger.exception('Readiness database check failed')
+        checks['database'] = 'failed'
+
+    try:
+        cache_key = 'portfolio:readiness-check'
+        cache.set(cache_key, 'ok', timeout=15)
+        checks['cache'] = 'ok' if cache.get(cache_key) == 'ok' else 'failed'
+    except Exception:
+        logger.exception('Readiness cache check failed')
+        checks['cache'] = 'failed'
+
+    ready = all(value == 'ok' for value in checks.values())
+    response = JsonResponse({
+        'status': 'ready' if ready else 'not_ready',
+        'service': 'portfolio',
+        'checks': checks,
+    }, status=200 if ready else 503)
     response['Cache-Control'] = 'no-store'
     return response
 
