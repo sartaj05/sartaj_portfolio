@@ -863,9 +863,9 @@ def get_skills():
 def index(request):
     projects_data = get_projects()
     spotlight_slugs = (
+        'docflow-ai-approval-platform',
         'hopeledger-charity-donation-transparency-platform',
         'bazaarflow-local-merchant-commerce-platform',
-        'eduflow-multi-tenant-school-management-platform',
     )
     featured_projects = [project for slug in spotlight_slugs for project in projects_data if project.slug == slug]
     if len(featured_projects) < 3:
@@ -880,6 +880,7 @@ def index(request):
         _attach_responsive_image_sources(project)
     context = {
         'featured_projects': featured_projects,
+        'flagship_project': featured_projects[0] if featured_projects else None,
         'recent_posts': get_blog_posts()[:3],
         'recent_experience': get_experiences()[0],
         'skills_by_category': get_skills(),

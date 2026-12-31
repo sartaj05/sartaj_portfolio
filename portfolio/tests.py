@@ -39,6 +39,12 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'Python AI application engineer')
         self.assertContains(response, 'Django, FastAPI')
 
+    def test_home_leads_with_docflow_ai_as_the_flagship_project(self):
+        response = self.client.get('/')
+
+        self.assertEqual(response.context['flagship_project'].slug, 'docflow-ai-approval-platform')
+        self.assertEqual(response.context['featured_projects'][0].slug, 'docflow-ai-approval-platform')
+
     def test_about_page_has_dedicated_engineering_approach(self):
         response = self.client.get('/about/')
 
