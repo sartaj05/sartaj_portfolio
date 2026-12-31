@@ -1,0 +1,25 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "python manage.py runserver 127.0.0.1:8765",
+      "startServerReadyPattern": "Starting development server at",
+      "url": [
+        "http://127.0.0.1:8765/",
+        "http://127.0.0.1:8765/projects/",
+        "http://127.0.0.1:8765/blog/"
+      ],
+      "numberOfRuns": 1
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["warn", {"minScore": 0.75}],
+        "categories:accessibility": ["error", {"minScore": 0.9}],
+        "categories:best-practices": ["warn", {"minScore": 0.85}],
+        "categories:seo": ["error", {"minScore": 0.9}]
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}
