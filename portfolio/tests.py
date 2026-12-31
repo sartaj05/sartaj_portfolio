@@ -64,6 +64,17 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'Translate ambiguity into a workflow.')
         self.assertContains(response, 'Design the useful failure path.')
 
+    def test_experience_page_keeps_django_production_foundation_prominent(self):
+        response = self.client.get('/experience/')
+
+        self.assertContains(response, 'Python engineering for')
+        self.assertContains(response, 'PRODUCTION FOUNDATION')
+        self.assertContains(response, '25+')
+        self.assertContains(response, 'PostgreSQL')
+        self.assertContains(response, 'Celery')
+        self.assertContains(response, 'RBAC')
+        self.assertContains(response, 'audit logging')
+
     def test_home_has_one_cursor_rotating_terminal_card(self):
         response = self.client.get('/')
         html = response.content.decode()
