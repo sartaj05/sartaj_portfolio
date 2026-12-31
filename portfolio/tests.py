@@ -1,4 +1,5 @@
 import time
+from unittest.mock import patch
 
 from django.core.cache import cache
 from django.core.checks import run_checks
@@ -449,3 +450,63 @@ class PortfolioPageTests(TestCase):
         self.assertEqual(response['Content-Type'], 'text/csv; charset=utf-8')
         self.assertIn('portfolio-contact-submissions.csv', response['Content-Disposition'])
         self.assertContains(response, 'export@example.com')
+
+    @override_settings(WEB3FORMS_ACCESS_KEY='test-web3forms-key', EMAIL_HOST_USER='', EMAIL_HOST_PASSWORD='')
+    @patch('portfolio.views._send_web3forms')
+    def test_contact_uses_web3forms_and_marks_submission_sent(self, send_web3forms):
+        cache.clear()
+        payload = {
+            'name': 'Web3Forms visitor',
+            'email': 'web3forms@example.com',
+            'subject': 'Provider test',
+            'message': 'A successful provider test.',
+            'inquiry_type': 'general',
+            'form_started': str(time.time() - 5),
+        }
+
+        response = self.client.post('/contact/', payload, HTTP_X_REQUESTED_WITH='XMLHttpRequest')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()['success'])
+        send_web3forms.assert_called_once()
+        self.assertEqual(ContactSubmission.objects.get(email=payload['email']).status, 'sent')
+
+    @override_settings(WEB3FORMS_ACCESS_KEY='test-web3forms-key', EMAIL_HOST_USER='', EMAIL_HOST_PASSWORD='')
+    @patch('portfolio.views._send_web3forms', side_effect=RuntimeError('provider unavailable'))
+    def test_contact_marks_failed_when_web3forms_rejects(self, send_web3forms):
+        cache.clear()
+        payload = {
+            'name': 'Failed provider visitor',
+            'email': 'failed-provider@example.com',
+            'subject': 'Provider failure test',
+            'message': 'A failed provider test.',
+            'inquiry_type': 'general',
+            'form_started': str(time.time() - 5),
+        }
+
+        response = self.client.post('/contact/', payload, HTTP_X_REQUESTED_WITH='XMLHttpRequest')
+
+        self.assertEqual(response.status_code, 503)
+        self.assertFalse(response.json()['success'])
+        send_web3forms.assert_called_once()
+        self.assertEqual(ContactSubmission.objects.get(email=payload['email']).status, 'failed')
+
+    @override_settings(WEB3FORMS_ACCESS_KEY='', EMAIL_HOST_USER='smtp-user', EMAIL_HOST_PASSWORD='smtp-password')
+    @patch('portfolio.views.send_mail')
+    def test_contact_falls_back_to_smtp_when_web3forms_is_unconfigured(self, send_mail):
+        cache.clear()
+        payload = {
+            'name': 'SMTP visitor',
+            'email': 'smtp@example.com',
+            'subject': 'SMTP fallback test',
+            'message': 'An SMTP fallback test.',
+            'inquiry_type': 'general',
+            'form_started': str(time.time() - 5),
+        }
+
+        response = self.client.post('/contact/', payload, HTTP_X_REQUESTED_WITH='XMLHttpRequest')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()['success'])
+        send_mail.assert_called_once()
+        self.assertEqual(ContactSubmission.objects.get(email=payload['email']).status, 'sent')
