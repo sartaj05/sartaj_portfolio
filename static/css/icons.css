@@ -1,0 +1,64 @@
+/* Small local icon vocabulary. It keeps the portfolio independent of a third-party icon font. */
+i[class^="fa-"], i[class*=" fa-"] {
+    display: inline-grid;
+    width: 1em;
+    height: 1em;
+    place-items: center;
+    font-family: inherit;
+    font-style: normal;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.fa-arrow-up-right-from-square::before { content: '↗'; }
+.fa-arrow-right::before { content: '→'; }
+.fa-arrow-left::before { content: '←'; }
+.fa-arrow-up::before { content: '↑'; }
+.fa-arrow-down::before { content: '↓'; }
+.fa-chevron-right::before { content: '›'; }
+.fa-xmark::before { content: '×'; font-size: 1.35em; }
+.fa-circle::before { content: '•'; }
+.fa-circle-notch::before { content: '◌'; }
+.fa-share-nodes::before { content: '⌘'; }
+.fa-copy::before { content: '▣'; }
+.fa-link::before { content: '↗'; }
+.fa-rotate-left::before { content: '↶'; }
+.fa-rotate-right::before { content: '↻'; }
+.fa-expand::before { content: '⤢'; }
+.fa-magnifying-glass::before { content: '⌕'; }
+.fa-book-open::before { content: '▤'; }
+.fa-github::before { content: 'GH'; font-size: .62em; letter-spacing: -.08em; }
+.fa-linkedin-in::before { content: 'in'; font-size: .68em; letter-spacing: -.08em; }
+.fa-envelope::before { content: '✉'; }
+.fa-phone::before { content: '☎'; font-size: .9em; }
+.fa-location-dot::before { content: '•'; font-size: 1.3em; }
+.fa-lock::before { content: '▣'; font-size: .82em; }
+.fa-file-lines::before { content: '≡'; }
+.fa-calendar::before { content: '▦'; }
+.fa-circle-info::before { content: 'i'; font-family: Georgia, serif; }
+.fa-briefcase::before { content: '▣'; }
+.fa-up-right-and-down-left-from-center::before { content: '⤢'; }
+.fa-code::before { content: '<>'; font-size: .72em; letter-spacing: -.1em; }
+.fa-terminal::before { content: '>_'; font-size: .68em; letter-spacing: -.08em; }
+.fa-robot::before { content: 'AI'; font-size: .6em; letter-spacing: -.08em; }
+.fa-atom::before { content: '✣'; }
+.fa-code-branch::before { content: '⑂'; }
+.fa-compass::before { content: '⊙'; }
+.fa-chart-line::before { content: '↗'; }
+.fa-database::before { content: '▤'; }
+.fa-layer-group::before { content: '▦'; }
+.fa-flask::before { content: '⚗'; }
+.fa-screwdriver-wrench::before { content: '⚒'; }
+.fa-cube::before { content: '◇'; }
+.fa-gauge-high::before { content: '◒'; }
+.fa-store::before { content: '▥'; }
+.fa-bag-shopping::before { content: '□'; }
+.fa-comment-dots::before { content: '…'; }
+.fa-list-check::before { content: '☷'; }
+.fa-bell::before { content: '◔'; }
+
+.fa-spin { animation: localIconSpin .8s linear infinite; }
+
+@keyframes localIconSpin {
+    to { transform: rotate(360deg); }
+}

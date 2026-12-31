@@ -42,6 +42,12 @@ class PortfolioPageTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertGreaterEqual(html.count('data-motion-tilt'), 4)
 
+    def test_base_uses_local_icons_without_font_awesome_cdn(self):
+        response = self.client.get('/')
+
+        self.assertContains(response, '/static/css/icons.css')
+        self.assertNotContains(response, 'cdnjs.cloudflare.com/ajax/libs/font-awesome')
+
     def test_project_case_study_page_renders_architecture(self):
         response = self.client.get('/projects/furnivo-furniture-operations-quotation-saas/')
 
