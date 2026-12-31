@@ -29,6 +29,9 @@
 .hero-kicker { flex-wrap: wrap; row-gap: 7px; }
 .hero-kicker-role { color: var(--blue-deep); font-size: .64rem; font-weight: 900; letter-spacing: .13em; }
 .hero-kicker-id { color: var(--muted); font-size: .61rem; font-weight: 900; letter-spacing: .14em; }
+.hero-availability { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 7px 10px; border: 1px solid rgba(14, 134, 201, .28); border-radius: 999px; color: var(--ink); background: rgba(255, 255, 255, .56); box-shadow: 3px 3px 0 rgba(16, 42, 67, .1); font-size: .61rem; font-weight: 900; letter-spacing: .08em; }
+.hero-availability-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #67c44e; box-shadow: 0 0 0 4px rgba(103, 196, 78, .16); animation: signalPulse 2s ease-in-out infinite; }
+.hero-availability > span:last-child { color: var(--muted); font-size: .57rem; font-weight: 700; letter-spacing: .02em; text-transform: none; }
 .hero-nameplate { display: flex; align-items: baseline; gap: .24em; margin: 22px 0 0; color: var(--ink); font-family: Manrope, sans-serif; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 800; line-height: .92; letter-spacing: -.09em; }
 .hero-nameplate-accent { position: relative; color: var(--blue); }
 .hero-nameplate-accent::after { content: ''; position: absolute; right: 0; bottom: -5px; left: 0; height: 5px; border-radius: 999px; background: var(--lime); opacity: .8; }
@@ -475,7 +478,7 @@ html { scroll-padding-top: 100px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .terminal-window::before, .terminal-window::after, .terminal-topbar b::before, .scroll-progress span::after { animation: none !important; }
+    .terminal-window::before, .terminal-window::after, .terminal-topbar b::before, .scroll-progress span::after, .hero-availability-dot { animation: none !important; }
     .hero-word { transition: none; }
     .hero-word:hover { transform: none; }
 }
@@ -487,6 +490,7 @@ html { scroll-padding-top: 100px; }
     .terminal-content { padding: 25px 19px 23px; }
     .stack-node-symbol { width: 54px; height: 54px; }
     .signal-group { padding-top: 19px; }
+    .hero-availability { max-width: 100%; flex-wrap: wrap; row-gap: 4px; }
 }
 
 /* Compact 3D AI framing: keep the full object visible and the section easy to scan. */
