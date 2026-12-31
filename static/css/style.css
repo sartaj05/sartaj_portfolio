@@ -509,6 +509,14 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
 .case-study-pipeline-grid p { margin: 0; color: #b7d5e2; font-size: .68rem; line-height: 1.5; }
 @media (max-width: 1100px) { .case-study-pipeline-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .case-study-pipeline-heading { align-items: flex-start; flex-direction: column; }.case-study-pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.case-study-engineering-evidence { margin: 38px 0; padding: clamp(22px, 3.5vw, 38px); border: 1px solid rgba(14,134,201,.35); border-radius: 5px; background: linear-gradient(145deg, rgba(216,240,255,.62), rgba(255,255,255,.72)); box-shadow: 5px 5px 0 rgba(16,42,67,.12); }
+.case-study-engineering-evidence-heading h2 { margin: 16px 0 24px; font: 800 clamp(1.75rem, 3.5vw, 3rem)/.98 Manrope, sans-serif; letter-spacing: -.07em; }
+.case-study-engineering-evidence-heading h2 em { color: var(--blue-deep); font-style: normal; }
+.case-study-engineering-evidence-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.case-study-engineering-evidence-grid article { min-width: 0; padding: 17px 15px; border: 1px solid rgba(16,42,67,.18); border-radius: 4px; background: rgba(255,255,255,.76); }
+.case-study-engineering-evidence-grid span { color: var(--blue-deep); font-size: .62rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.case-study-engineering-evidence-grid p { margin: 13px 0 0; color: var(--muted); font-size: .76rem; line-height: 1.55; }
+@media (max-width: 680px) { .case-study-engineering-evidence-grid { grid-template-columns: 1fr; } }
 .case-study-nav { display: grid; gap: 5px; margin-top: 25px; padding: 18px 0; border-block: 1px solid var(--line); }
 .case-study-nav-label { margin-bottom: 5px; color: var(--blue-deep); font-size: .6rem; font-weight: 900; letter-spacing: .13em; }
 .case-study-nav a { padding: 5px 0; color: var(--muted); font-size: .75rem; font-weight: 700; transition: color .2s ease, translate .2s ease; }

@@ -121,6 +121,14 @@ class PortfolioPageTests(TestCase):
             with self.subTest(step=step):
                 self.assertContains(response, step)
 
+    def test_docflow_case_study_shows_fastapi_engineering_proof(self):
+        response = self.client.get('/projects/docflow-ai-approval-platform/')
+
+        self.assertContains(response, 'FASTAPI SERVICE / PROOF SURFACE')
+        for proof in ('FastAPI + async boundary', 'Pydantic contracts', 'PostgreSQL state', 'Redis + Celery', 'Docker delivery', '136 backend tests'):
+            with self.subTest(proof=proof):
+                self.assertContains(response, proof)
+
     def test_project_case_study_renders_recorded_metrics(self):
         response = self.client.get('/projects/eduflow-multi-tenant-school-management-platform/')
 

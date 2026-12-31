@@ -49,6 +49,12 @@
                 <ol class="case-study-pipeline-grid">{% for step in project.ai_pipeline %}<li><span class="case-study-pipeline-index">0{{ forloop.counter }}</span><span class="case-study-pipeline-icon"><i class="fa-solid {{ step.icon }}" aria-hidden="true"></i></span><h3>{{ step.title }}</h3><p>{{ step.detail }}</p></li>{% endfor %}</ol>
             </section>
             {% endif %}
+            {% if project.engineering_evidence %}
+            <section class="case-study-engineering-evidence" id="fastapi-proof" aria-labelledby="fastApiProofTitle" data-reveal>
+                <div class="case-study-engineering-evidence-heading"><span class="section-number">FASTAPI SERVICE / PROOF SURFACE</span><h2 id="fastApiProofTitle">The AI feature<br><em>has an engineering spine.</em></h2></div>
+                <div class="case-study-engineering-evidence-grid">{% for item in project.engineering_evidence %}<article><span>{{ item.label }}</span><p>{{ item.detail }}</p></article>{% endfor %}</div>
+            </section>
+            {% endif %}
             {% if decision.summary %}
             <section class="case-study-decision surface" id="engineering-decision" aria-labelledby="engineering-decision-title" data-reveal>
                 {% if decision.title %}<span class="section-number">Engineering decision</span>{% endif %}

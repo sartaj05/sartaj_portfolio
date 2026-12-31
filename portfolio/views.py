@@ -316,6 +316,7 @@ def _project(
     architecture_nodes=None,
     workflow_steps=None,
     ai_pipeline=None,
+    engineering_evidence=None,
     metrics=None,
     application_category='BusinessApplication',
     verification='',
@@ -362,6 +363,7 @@ def _project(
         application_category=application_category,
         architecture_nodes=[SimpleNamespace(**item) for item in node_list],
         ai_pipeline=[SimpleNamespace(**item) for item in (ai_pipeline or [])],
+        engineering_evidence=[SimpleNamespace(**item) for item in (engineering_evidence or [])],
         metrics=metric_list,
         metrics_list=metric_list,
     )
@@ -514,6 +516,14 @@ def get_default_projects():
                 {'title': 'Validate', 'detail': 'Check structured fields, risk findings, and confidence.', 'icon': 'fa-shield-halved'},
                 {'title': 'Fallback', 'detail': 'Retry failed work and preserve a useful failed state.', 'icon': 'fa-rotate'},
                 {'title': 'Human review', 'detail': 'Route low-confidence decisions into approval workflows.', 'icon': 'fa-user-check'},
+            ],
+            engineering_evidence=[
+                {'label': 'FastAPI + async boundary', 'detail': 'Separate AI processing service keeps long-running analysis away from the main request path.'},
+                {'label': 'Pydantic contracts', 'detail': 'Typed request and response schemas keep extracted fields and risk findings structured.'},
+                {'label': 'PostgreSQL state', 'detail': 'Documents, approvals, versions, and audit records remain durable and traceable.'},
+                {'label': 'Redis + Celery', 'detail': 'Queue processing, retries, notifications, and recoverable job state.'},
+                {'label': 'Docker delivery', 'detail': 'Container boundaries keep the Django, worker, and AI service setup repeatable.'},
+                {'label': '136 backend tests', 'detail': 'Recorded local backend checks for the document workflow foundation.'},
             ],
             features=[
                 'Requester, approver, auditor, and admin permissions',
