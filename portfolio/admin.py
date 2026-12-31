@@ -1,4 +1,7 @@
+import csv
+
 from django.contrib import admin
+from django.http import HttpResponse
 
 from .models import (
     BlogPost,
@@ -67,12 +70,35 @@ class SkillAdmin(admin.ModelAdmin):
     search_fields = ("name",)
 
 
+@admin.action(description='Export selected contact submissions as CSV')
+def export_contact_submissions(modeladmin, request, queryset):
+    response = HttpResponse(content_type='text/csv; charset=utf-8')
+    response['Content-Disposition'] = 'attachment; filename="portfolio-contact-submissions.csv"'
+    writer = csv.writer(response)
+    writer.writerow(['created_at', 'name', 'email', 'subject', 'inquiry_type', 'project_type', 'budget_range', 'timeline', 'status', 'message'])
+    for submission in queryset.order_by('-created_at'):
+        writer.writerow([
+            submission.created_at.isoformat(),
+            submission.name,
+            submission.email,
+            submission.subject,
+            submission.inquiry_type,
+            submission.project_type,
+            submission.budget_range,
+            submission.timeline,
+            submission.status,
+            submission.message,
+        ])
+    return response
+
+
 @admin.register(ContactSubmission)
 class ContactSubmissionAdmin(admin.ModelAdmin):
     list_display = ('subject', 'email', 'inquiry_type', 'status', 'created_at')
     list_filter = ('status', 'inquiry_type', 'created_at')
     search_fields = ('name', 'email', 'subject', 'message')
     readonly_fields = ('created_at',)
+    actions = (export_contact_submissions,)
 
 
 @admin.register(PortfolioEvent)

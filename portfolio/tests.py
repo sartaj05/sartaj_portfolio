@@ -428,3 +428,24 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'Furnivo')
         self.assertContains(response, 'visitor@example.com')
         self.assertContains(response, 'Sent')
+
+    def test_staff_can_export_selected_contact_submissions(self):
+        staff = get_user_model().objects.create_superuser('exporter', email='exporter@example.com', password='safe-password')
+        submission = ContactSubmission.objects.create(
+            name='Export visitor',
+            email='export@example.com',
+            subject='Export request',
+            message='Please include this row.',
+            status='sent',
+        )
+        self.client.force_login(staff)
+
+        response = self.client.post('/admin/portfolio/contactsubmission/', {
+            'action': 'export_contact_submissions',
+            '_selected_action': str(submission.pk),
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response['Content-Type'], 'text/csv; charset=utf-8')
+        self.assertIn('portfolio-contact-submissions.csv', response['Content-Disposition'])
+        self.assertContains(response, 'export@example.com')
