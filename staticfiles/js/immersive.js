@@ -455,7 +455,7 @@
         document.querySelectorAll('.project-card[data-preview-image]').forEach(card => {
             const visual = card.querySelector('.project-visual');
             const preview = card.dataset.previewImage;
-            if (!visual || !preview || visual.querySelector('.project-card-preview-image')) return;
+            if (!visual || !preview || visual.querySelector('.project-card-screenshot, .project-card-preview-image')) return;
             const image = document.createElement('img');
             image.className = 'project-card-preview-image';
             image.src = preview;

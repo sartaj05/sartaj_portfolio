@@ -10,8 +10,8 @@ class PortfolioPageTests(TestCase):
             response = self.client.get('/')
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Furnivo')
-        self.assertContains(response, 'DocFlow AI')
+        self.assertContains(response, 'HopeLedger')
+        self.assertContains(response, 'EduFlow')
 
     def test_home_page_explains_how_i_work(self):
         response = self.client.get('/')
@@ -27,7 +27,7 @@ class PortfolioPageTests(TestCase):
         html = response.content.decode()
 
         self.assertEqual(html.count('data-cursor-rotate-card'), 1)
-        self.assertContains(response, 'Portfolio terminal card responds to cursor movement')
+        self.assertContains(response, 'Interactive portfolio terminal card')
         self.assertContains(response, 'data-terminal-replay', count=1)
         self.assertContains(response, 'aria-label="Replay terminal animation"')
 
@@ -55,6 +55,16 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, '03 / TECHNOLOGY STACK')
         self.assertContains(response, 'projectLightbox')
         self.assertContains(response, 'data-case-study-nav')
+
+    def test_project_cards_render_screenshots_or_project_previews(self):
+        response = self.client.get('/projects/')
+        html = response.content.decode()
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('/static/images/projects/furnivo-catalog.png', html)
+        self.assertIn('/static/images/og/docflow-ai.svg', html)
+        self.assertGreaterEqual(html.count('project-card-screenshot'), 4)
+        self.assertGreaterEqual(html.count('project-card-preview-image'), 4)
 
     @override_settings(CONTENT_DB_ENABLED=False)
     def test_flagship_decisions_render_without_the_content_database(self):
