@@ -61,6 +61,13 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, '/static/css/icons.css')
         self.assertNotContains(response, 'cdnjs.cloudflare.com/ajax/libs/font-awesome')
 
+    def test_base_exposes_install_metadata(self):
+        response = self.client.get('/')
+
+        self.assertContains(response, 'rel="manifest"')
+        self.assertContains(response, '/static/site.webmanifest')
+        self.assertContains(response, 'apple-mobile-web-app-title')
+
     def test_navigation_exposes_ai_lab_active_state_hook(self):
         response = self.client.get('/')
 

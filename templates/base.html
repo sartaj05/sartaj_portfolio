@@ -6,7 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ seo_description|default:default_description }}">
     <meta name="theme-color" content="#eaf7ff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Sartaj Ahamad">
     <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+    <link rel="manifest" href="{% static 'site.webmanifest' %}">
     <link rel="canonical" href="{{ canonical_url }}">
     <link rel="alternate" type="application/rss+xml" title="Sartaj Ahamad Field Notes" href="{% url 'blog_feed' %}">
     <meta property="og:title" content="{% block og_title %}Sartaj Ahamad — Full-Stack Software Engineer{% endblock %}">
