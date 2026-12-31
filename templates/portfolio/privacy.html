@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Privacy - Sartaj Ahamad{% endblock %}
+{% block og_title %}Privacy - Sartaj Ahamad{% endblock %}
+
+{% block content %}
+<section class="page-hero lab-page-hero">
+    <div class="container page-hero-grid">
+        <div data-reveal><span class="section-number">01 / PRIVACY NOTES</span><h1>Clear handling for<br><em>a simple portfolio.</em></h1><p>This page explains what happens when you use the contact form, follow an external link, or visit this site with optional analytics enabled.</p></div>
+        <aside class="page-index-card" data-reveal><span>POLICY / 006</span><strong>MINIMAL<br>USEFUL<br>RESPECTFUL</strong><small>Last reviewed {{ current_year }}</small></aside>
+    </div>
+</section>
+
+<section class="section section-soft lab-section">
+    <div class="container privacy-layout">
+        <article class="surface privacy-card" data-reveal>
+            <span class="section-number">02 / WHAT IS COLLECTED</span>
+            <h2>Contact messages</h2>
+            <p>If you submit the contact form, the name, email address, subject, project details, and message are used to reply to you and understand the request. The site does not sell this information.</p>
+            <h2>Analytics</h2>
+            <p>Plausible analytics is optional and disabled unless the deployment sets <code>PLAUSIBLE_DOMAIN</code>. When enabled, it is used for aggregate page and interaction measurement rather than advertising profiles.</p>
+            <h2>External services</h2>
+            <p>Repository, social, email, live-demo, and form-provider links leave this site. Those services have their own privacy policies and may process information according to their own terms.</p>
+        </article>
+        <aside class="privacy-side" data-reveal>
+            <div><span>CONTACT DELIVERY</span><strong>Provider configured by deployment</strong><p>The site can use Web3Forms or SMTP when the relevant environment variables are configured. If delivery is unavailable, the form offers a prefilled email draft instead.</p></div>
+            <div><span>YOUR CONTROL</span><strong>Ask for correction or deletion</strong><p>Email Sartaj directly if you want a contact message corrected or removed from the portfolio's operational records.</p></div>
+        </aside>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}<style>.privacy-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:18px;align-items:start}.privacy-card{padding:clamp(24px,4vw,48px)}.privacy-card h2{margin:35px 0 10px;font:800 clamp(1.5rem,3vw,2.2rem)/1.05 Manrope,sans-serif;letter-spacing:-.06em}.privacy-card h2:first-of-type{margin-top:22px}.privacy-card p{max-width:65ch;color:var(--muted);line-height:1.75}.privacy-card code{color:var(--blue-deep);font-weight:800}.privacy-side{display:grid;gap:12px}.privacy-side>div{padding:24px;border:1px solid var(--ink);border-radius:5px;background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--lime)}.privacy-side>div+div{color:var(--ink);background:var(--lime);box-shadow:5px 5px 0 var(--ink)}.privacy-side span{color:var(--cyan);font-size:.58rem;font-weight:900;letter-spacing:.13em}.privacy-side>div+div span{color:var(--blue-deep)}.privacy-side strong{display:block;margin:22px 0 10px;font:800 1.15rem/1.12 Manrope,sans-serif;letter-spacing:-.045em}.privacy-side p{margin:0;color:#b7d5e2;font-size:.78rem;line-height:1.65}.privacy-side>div+div p{color:#35566c}@media(max-width:900px){.privacy-layout{grid-template-columns:1fr}}@media(max-width:600px){.privacy-card{padding:22px}}
+</style>{% endblock %}

@@ -344,3 +344,11 @@ class PortfolioPageTests(TestCase):
         template = get_template('500.html')
 
         self.assertIn('SERVICE INTERRUPTED', template.template.source)
+
+    def test_privacy_page_explains_contact_and_optional_analytics(self):
+        response = self.client.get('/privacy/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Contact messages')
+        self.assertContains(response, 'PLAUSIBLE_DOMAIN')
+        self.assertContains(response, 'Provider configured by deployment')

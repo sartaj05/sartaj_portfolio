@@ -1017,6 +1017,14 @@ def contact(request):
         )
 
 
+def privacy(request):
+    return render(request, 'portfolio/privacy.html', {
+        'current_year': _current_year(),
+        'seo_title': 'Privacy | Sartaj Ahamad',
+        'seo_description': 'How Sartaj Ahamad handles contact messages and optional privacy-friendly analytics on this portfolio.',
+    })
+
+
 def _contact_rate_limited(request):
     """Throttle repeated submissions without storing the visitor's raw IP address."""
     address = request.META.get('REMOTE_ADDR', 'unknown')
@@ -1120,7 +1128,7 @@ def sitemap_xml(request):
     def sitemap_entry(url, modified=None):
         return f'  <url><loc>{escape(url)}</loc><lastmod>{lastmod(modified)}</lastmod></url>'
 
-    page_names = ['index', 'about', 'projects', 'experience', 'blog', 'contact']
+    page_names = ['index', 'about', 'projects', 'experience', 'blog', 'contact', 'privacy']
     urls = [sitemap_entry(f'{settings.SITE_URL}{reverse(name)}') for name in page_names]
     urls.extend(
         sitemap_entry(
