@@ -28,7 +28,7 @@ class ProjectAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("title",)}
     inlines = (ProjectScreenshotInline, ProjectArchitectureNodeInline)
     fieldsets = (
-        ("Portfolio card", {"fields": ("title", "slug", "short_description", "technologies", "github_link", "live_link", "role", "is_featured", "published", "created_date")}),
+        ("Portfolio card", {"fields": ("title", "slug", "short_description", "technologies", "github_link", "live_link", "live_verified", "live_verified_at", "role", "is_featured", "published", "created_date")}),
         ("Case study", {"fields": ("problem", "architecture", "features", "challenges", "built", "result", "outcomes")}),
         ("Engineering decision", {
             "fields": ("decision_title", "decision_summary", "decision_tradeoff", "decision_contribution"),

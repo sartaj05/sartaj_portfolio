@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 
@@ -9,6 +10,8 @@ class Project(models.Model):
     technologies = models.CharField(max_length=1000)
     github_link = models.URLField(blank=True)
     live_link = models.URLField(blank=True)
+    live_verified = models.BooleanField(default=False)
+    live_verified_at = models.DateField(blank=True, null=True)
     role = models.CharField(max_length=180, blank=True)
     built = models.TextField(blank=True)
     result = models.TextField(blank=True)
@@ -31,6 +34,10 @@ class Project(models.Model):
 
     def __str__(self):
         return self.title
+
+    def clean(self):
+        if self.live_verified and not self.live_link:
+            raise ValidationError({'live_link': 'A verified live demo must have a URL.'})
 
     @property
     def description(self):
