@@ -113,6 +113,14 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'projectLightbox')
         self.assertContains(response, 'data-case-study-nav')
 
+    def test_docflow_case_study_shows_complete_ai_pipeline(self):
+        response = self.client.get('/projects/docflow-ai-approval-platform/')
+
+        self.assertContains(response, 'AI WORKFLOW / END TO END')
+        for step in ('OCR / ingest', 'Embeddings', 'Vector search', 'RAG context', 'Validate', 'Fallback', 'Human review'):
+            with self.subTest(step=step):
+                self.assertContains(response, step)
+
     def test_project_case_study_renders_recorded_metrics(self):
         response = self.client.get('/projects/eduflow-multi-tenant-school-management-platform/')
 

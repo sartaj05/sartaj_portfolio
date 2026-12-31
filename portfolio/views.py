@@ -315,6 +315,7 @@ def _project(
     screenshot_urls=None,
     architecture_nodes=None,
     workflow_steps=None,
+    ai_pipeline=None,
     metrics=None,
     application_category='BusinessApplication',
     verification='',
@@ -360,6 +361,7 @@ def _project(
         workflow_steps=[SimpleNamespace(**item) for item in (workflow_steps or [])],
         application_category=application_category,
         architecture_nodes=[SimpleNamespace(**item) for item in node_list],
+        ai_pipeline=[SimpleNamespace(**item) for item in (ai_pipeline or [])],
         metrics=metric_list,
         metrics_list=metric_list,
     )
@@ -504,6 +506,15 @@ def get_default_projects():
             result='Added a backend test suite with 136 passing tests and delivered connected Django, Flutter, PostgreSQL, Redis, Celery, and FastAPI foundations for document workflows.',
             problem='Organizations need a reliable way to move documents through configurable approval workflows while preserving security, auditability, compliance evidence, and a usable mobile experience.',
             architecture='Flutter clients communicate with Django REST APIs backed by PostgreSQL. Redis and Celery handle asynchronous work, while a FastAPI service supports AI processing. Firebase Cloud Messaging, Docker, and encrypted integration secrets complete the delivery boundary.',
+            ai_pipeline=[
+                {'title': 'OCR / ingest', 'detail': 'Extract text and metadata from uploaded documents.', 'icon': 'fa-file-arrow-up'},
+                {'title': 'Embeddings', 'detail': 'Represent document content for semantic retrieval.', 'icon': 'fa-vector-square'},
+                {'title': 'Vector search', 'detail': 'Find relevant evidence before generation.', 'icon': 'fa-magnifying-glass-chart'},
+                {'title': 'RAG context', 'detail': 'Assemble source-backed context for the analysis service.', 'icon': 'fa-layer-group'},
+                {'title': 'Validate', 'detail': 'Check structured fields, risk findings, and confidence.', 'icon': 'fa-shield-halved'},
+                {'title': 'Fallback', 'detail': 'Retry failed work and preserve a useful failed state.', 'icon': 'fa-rotate'},
+                {'title': 'Human review', 'detail': 'Route low-confidence decisions into approval workflows.', 'icon': 'fa-user-check'},
+            ],
             features=[
                 'Requester, approver, auditor, and admin permissions',
                 'Approval reminders, escalation rules, and immutable audit trails',
