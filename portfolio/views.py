@@ -884,8 +884,8 @@ def index(request):
         'recent_experience': get_experiences()[0],
         'skills_by_category': get_skills(),
         'current_year': _current_year(),
-        'seo_title': 'Sartaj Ahamad | Full-Stack Software Engineer Portfolio',
-        'seo_description': 'Portfolio of Sartaj Ahamad, a full-stack software engineer building React interfaces, Python APIs, PostgreSQL systems, and AI-assisted products.',
+        'seo_title': 'Sartaj Ahamad | Python AI Application Engineer',
+        'seo_description': 'Portfolio of Sartaj Ahamad, a Python AI application engineer building Django and FastAPI services, RAG workflows, PostgreSQL systems, and reliable LLM products.',
     }
     return render(request, 'portfolio/index.html', context)
 

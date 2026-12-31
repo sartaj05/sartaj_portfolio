@@ -3,10 +3,10 @@ import json
 from django.conf import settings
 
 
-DEFAULT_TITLE = "Sartaj Ahamad | Full-Stack Software Engineer"
+DEFAULT_TITLE = "Sartaj Ahamad | Python AI Application Engineer"
 DEFAULT_DESCRIPTION = (
-    "Sartaj Ahamad is a full-stack software engineer building React interfaces, "
-    "secure Python APIs, PostgreSQL systems, and practical AI integrations."
+    "Sartaj Ahamad is a Python AI application engineer building Django and FastAPI "
+    "services, secure APIs, PostgreSQL systems, and practical LLM workflows."
 )
 
 

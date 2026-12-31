@@ -32,6 +32,13 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'Design secure boundaries')
         self.assertContains(response, 'Ship, measure, and improve')
 
+    def test_home_targets_python_ai_application_engineer_roles(self):
+        response = self.client.get('/')
+
+        self.assertContains(response, 'PYTHON AI APPLICATION ENGINEER')
+        self.assertContains(response, 'Python AI application engineer')
+        self.assertContains(response, 'Django, FastAPI')
+
     def test_about_page_has_dedicated_engineering_approach(self):
         response = self.client.get('/about/')
 
