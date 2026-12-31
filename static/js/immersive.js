@@ -7,6 +7,7 @@
         initializeParticleAssembly();
         initializeProfileOrbit();
         initializeTerminalOrbit();
+        initializeAiLabOrbit();
         initializeProjectSpotlight();
         initializeExperienceInspector();
     });
@@ -358,6 +359,61 @@
         });
         resetButton?.addEventListener('click', reset);
         render();
+    }
+
+    function initializeAiLabOrbit() {
+        const visual = document.querySelector('[data-ai-lab-visual]');
+        const object = visual?.querySelector('[data-ai-lab-object]');
+        if (!visual || !object) return;
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let pointerFrame = 0;
+        let visible = true;
+
+        const setValue = (name, value) => object.style.setProperty(name, value);
+        const resetPointer = () => {
+            setValue('--ai-tilt-x', '0deg');
+            setValue('--ai-tilt-y', '0deg');
+        };
+        const paint = () => {
+            pointerFrame = 0;
+            if (!visible || document.hidden || reducedMotion.matches || document.documentElement.dataset.motion !== 'full') {
+                resetPointer();
+                setValue('--ai-scroll-depth', '0px');
+                return;
+            }
+            const rect = visual.getBoundingClientRect();
+            const travel = Math.max(-1, Math.min(1, (window.innerHeight / 2 - (rect.top + rect.height / 2)) / window.innerHeight));
+            setValue('--ai-scroll-depth', `${travel * 18}px`);
+        };
+        const schedule = () => {
+            if (!pointerFrame && !document.hidden) pointerFrame = requestAnimationFrame(paint);
+        };
+
+        visual.addEventListener('pointermove', event => {
+            if (event.pointerType === 'touch' || reducedMotion.matches || document.documentElement.dataset.motion !== 'full') return;
+            const rect = visual.getBoundingClientRect();
+            const horizontal = Math.max(-.5, Math.min(.5, (event.clientX - rect.left) / rect.width - .5));
+            const vertical = Math.max(-.5, Math.min(.5, (event.clientY - rect.top) / rect.height - .5));
+            setValue('--ai-tilt-y', `${horizontal * 9}deg`);
+            setValue('--ai-tilt-x', `${vertical * -7}deg`);
+            schedule();
+        }, { passive: true });
+        visual.addEventListener('pointerleave', () => { resetPointer(); schedule(); });
+        visual.addEventListener('pointercancel', () => { resetPointer(); schedule(); });
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule, { passive: true });
+        window.addEventListener('blur', () => { resetPointer(); schedule(); });
+        reducedMotion.addEventListener('change', () => { resetPointer(); schedule(); });
+        new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => {
+                visible = entry.isIntersecting;
+                if (!visible) resetPointer();
+                schedule();
+            }, { rootMargin: '120px' }).observe(visual);
+        }
+        schedule();
     }
 
     function initializeExperienceInspector() {
