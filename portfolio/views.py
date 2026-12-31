@@ -4,6 +4,7 @@ import json
 import logging
 import re
 import time
+import urllib.request
 from collections import defaultdict
 from types import SimpleNamespace
 from xml.sax.saxutils import escape
@@ -11,13 +12,16 @@ from xml.sax.saxutils import escape
 from django.conf import settings
 from django.core.cache import cache
 from django.core.mail import BadHeaderError, send_mail
+from django.contrib.admin.views.decorators import staff_member_required
 from django.db import DatabaseError
+from django.db.models import Count
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.text import slugify
 
-from .models import BlogPost, Experience, Project, Skill
+from .models import BlogPost, ContactSubmission, Experience, PortfolioEvent, Project, Skill
 
 logger = logging.getLogger(__name__)
 
@@ -279,6 +283,7 @@ def _project(
         )
         for item in (screenshot_urls or [])
     ]
+    metric_list = [SimpleNamespace(**item) for item in (metrics or [])]
     return SimpleNamespace(
         title=title,
         slug=slug or slugify(title),
@@ -305,7 +310,8 @@ def _project(
         workflow_steps=[SimpleNamespace(**item) for item in (workflow_steps or [])],
         application_category=application_category,
         architecture_nodes=[SimpleNamespace(**item) for item in node_list],
-        metrics=[SimpleNamespace(**item) for item in (metrics or [])],
+        metrics=metric_list,
+        metrics_list=metric_list,
     )
 
 
@@ -1025,6 +1031,46 @@ def privacy(request):
     })
 
 
+@staff_member_required
+def dashboard(request):
+    """Show lightweight, staff-only portfolio activity without adding a third-party dashboard."""
+    since = timezone.now() - datetime.timedelta(days=7)
+    page_views = PortfolioEvent.objects.filter(event_type='page_view')
+    project_names = {project.slug: project.title for project in get_projects()}
+    blog_names = {post.slug: post.title for post in get_blog_posts()}
+
+    popular_projects = [
+        SimpleNamespace(
+            name=project_names.get(row['project_slug'], row['project_slug']),
+            views=row['views'],
+        )
+        for row in page_views.exclude(project_slug='')
+        .values('project_slug')
+        .annotate(views=Count('id'))
+        .order_by('-views', 'project_slug')[:5]
+    ]
+    popular_posts = [
+        SimpleNamespace(
+            name=blog_names.get(row['blog_slug'], row['blog_slug']),
+            views=row['views'],
+        )
+        for row in page_views.exclude(blog_slug='')
+        .values('blog_slug')
+        .annotate(views=Count('id'))
+        .order_by('-views', 'blog_slug')[:5]
+    ]
+    return render(request, 'portfolio/dashboard.html', {
+        'current_year': _current_year(),
+        'total_views': page_views.count(),
+        'recent_views': page_views.filter(created_at__gte=since).count(),
+        'total_contacts': ContactSubmission.objects.count(),
+        'recent_contacts': ContactSubmission.objects.filter(created_at__gte=since).count(),
+        'popular_projects': popular_projects,
+        'popular_posts': popular_posts,
+        'recent_submissions': ContactSubmission.objects.all()[:8],
+    })
+
+
 def healthz(request):
     response = JsonResponse({'status': 'ok', 'service': 'portfolio'})
     response['Cache-Control'] = 'no-store'
@@ -1042,6 +1088,19 @@ def _contact_rate_limited(request):
     next_count = int(current) + 1
     cache.set(key, next_count, timeout=settings.CONTACT_RATE_LIMIT_WINDOW)
     return next_count > settings.CONTACT_RATE_LIMIT_MAX
+
+
+def _send_web3forms(payload):
+    request = urllib.request.Request(
+        'https://api.web3forms.com/submit',
+        data=json.dumps(payload).encode('utf-8'),
+        headers={'Content-Type': 'application/json', 'Accept': 'application/json'},
+        method='POST',
+    )
+    with urllib.request.urlopen(request, timeout=10) as response:
+        result = json.loads(response.read().decode('utf-8'))
+    if not result.get('success'):
+        raise RuntimeError(result.get('message') or 'Web3Forms rejected the submission')
 
 
 def _process_contact_submission(request):
@@ -1069,8 +1128,6 @@ def _process_contact_submission(request):
         return _contact_error(request, 'Please choose a valid inquiry type.')
     if inquiry_type == 'project' and not all([project_type, timeline]):
         return _contact_error(request, 'Please select a project type and preferred timeline.')
-    if not settings.EMAIL_HOST_USER or not settings.EMAIL_HOST_PASSWORD:
-        return _contact_error(request, 'This free deployment cannot send email directly. Use the email link or open the prefilled email draft below.', status=503)
 
     project_details = ''
     if inquiry_type == 'project':
@@ -1092,20 +1149,63 @@ Message:
 ---
 Sent from Portfolio Contact Form
 '''
+    submission = None
     try:
-        send_mail(
-            subject=f'Portfolio Contact: {subject}',
-            message=email_body,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[settings.CONTACT_RECIPIENT],
-            fail_silently=False,
+        submission = ContactSubmission.objects.create(
+            name=name,
+            email=email,
+            subject=subject,
+            message=message,
+            inquiry_type=inquiry_type,
+            project_type=project_type,
+            budget_range=budget_range,
+            timeline=timeline,
         )
+    except DatabaseError:
+        logger.exception('Could not save portfolio contact submission')
+
+    try:
+        if settings.WEB3FORMS_ACCESS_KEY:
+            _send_web3forms({
+                'access_key': settings.WEB3FORMS_ACCESS_KEY,
+                'name': name,
+                'email': email,
+                'subject': f'Portfolio Contact: {subject}',
+                'message': email_body,
+                'from_name': 'Sartaj Ahamad Portfolio',
+                'replyto': email,
+                'botcheck': '',
+            })
+        elif settings.EMAIL_HOST_USER and settings.EMAIL_HOST_PASSWORD:
+            send_mail(
+                subject=f'Portfolio Contact: {subject}',
+                message=email_body,
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[settings.CONTACT_RECIPIENT],
+                fail_silently=False,
+            )
+        else:
+            raise RuntimeError('No contact delivery provider is configured')
     except BadHeaderError:
         logger.error('Invalid header found when sending contact email')
+        if submission:
+            submission.status = 'failed'
+            submission.save(update_fields=['status'])
         return _contact_error(request, 'Your message could not be sent. Please check the subject and try again.', status=400)
     except Exception:
-        logger.exception('Failed to send contact email')
+        logger.exception('Failed to deliver portfolio contact submission')
+        if submission:
+            submission.status = 'failed'
+            submission.save(update_fields=['status'])
         return _contact_error(request, 'Your message could not be sent right now. Please email me directly.', status=503)
+
+    if submission:
+        submission.status = 'sent'
+        submission.save(update_fields=['status'])
+    try:
+        PortfolioEvent.objects.create(event_type='contact_submitted', path='/contact/')
+    except DatabaseError:
+        logger.exception('Could not record portfolio contact event')
 
     success_msg = "Thank you for your message! I'll get back to you soon."
     if request.headers.get('X-Requested-With') == 'XMLHttpRequest':

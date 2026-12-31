@@ -2,10 +2,11 @@ import time
 
 from django.core.cache import cache
 from django.core.checks import run_checks
+from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.template.loader import get_template
 
-from .models import BlogPost, Project, ProjectScreenshot
+from .models import BlogPost, ContactSubmission, PortfolioEvent, Project, ProjectScreenshot
 
 
 class PortfolioPageTests(TestCase):
@@ -170,7 +171,13 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'data-brief-label')
         self.assertContains(response, 'Choose a scope, add the context that matters')
 
-    @override_settings(CONTACT_RATE_LIMIT_MAX=1, CONTACT_RATE_LIMIT_WINDOW=900)
+    @override_settings(
+        CONTACT_RATE_LIMIT_MAX=1,
+        CONTACT_RATE_LIMIT_WINDOW=900,
+        EMAIL_HOST_USER='',
+        EMAIL_HOST_PASSWORD='',
+        WEB3FORMS_ACCESS_KEY='',
+    )
     def test_contact_rate_limit_blocks_repeated_attempts(self):
         cache.clear()
         payload = {
@@ -186,6 +193,8 @@ class PortfolioPageTests(TestCase):
 
         self.assertNotEqual(first.status_code, 429)
         self.assertEqual(second.status_code, 429)
+        self.assertEqual(ContactSubmission.objects.filter(email='visitor@example.com').count(), 1)
+        self.assertEqual(ContactSubmission.objects.get(email='visitor@example.com').status, 'failed')
 
     @override_settings(DEBUG=False, SECRET_KEY='your-secret-key-here-change-in-production')
     def test_production_checks_reject_the_default_secret(self):
@@ -359,3 +368,34 @@ class PortfolioPageTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()['status'], 'ok')
         self.assertEqual(response['Cache-Control'], 'no-store')
+
+    def test_dashboard_requires_staff_access(self):
+        response = self.client.get('/dashboard/')
+
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('/admin/login/', response.url)
+
+    def test_staff_dashboard_shows_activity_and_recent_contacts(self):
+        user_model = get_user_model()
+        staff = user_model.objects.create_user('operator', password='safe-password', is_staff=True)
+        PortfolioEvent.objects.create(
+            event_type='page_view',
+            path='/projects/furnivo-furniture-operations-quotation-saas/',
+            project_slug='furnivo-furniture-operations-quotation-saas',
+        )
+        ContactSubmission.objects.create(
+            name='Test visitor',
+            email='visitor@example.com',
+            subject='A test message',
+            message='A dashboard test submission.',
+            status='sent',
+        )
+
+        self.client.force_login(staff)
+        response = self.client.get('/dashboard/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'PRIVATE OPERATIONS')
+        self.assertContains(response, 'Furnivo')
+        self.assertContains(response, 'visitor@example.com')
+        self.assertContains(response, 'Sent')

@@ -65,6 +65,13 @@ class Project(models.Model):
         except Exception:
             return []
 
+    @property
+    def metrics_list(self):
+        try:
+            return list(self.metrics.filter(is_active=True).order_by("sort_order", "id"))
+        except Exception:
+            return []
+
 
 class ProjectScreenshot(models.Model):
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="media_screenshots")
@@ -190,3 +197,53 @@ class Skill(models.Model):
 
     def __str__(self):
         return f"{self.get_category_display()} - {self.name}"
+
+
+class PortfolioEvent(models.Model):
+    EVENT_TYPES = [
+        ('page_view', 'Page view'),
+        ('contact_submitted', 'Contact submitted'),
+    ]
+
+    event_type = models.CharField(max_length=32, choices=EVENT_TYPES)
+    path = models.CharField(max_length=255)
+    project_slug = models.CharField(max_length=180, blank=True)
+    blog_slug = models.CharField(max_length=180, blank=True)
+    visitor_hash = models.CharField(max_length=64, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['event_type', 'created_at']),
+            models.Index(fields=['project_slug', 'created_at']),
+            models.Index(fields=['blog_slug', 'created_at']),
+        ]
+
+    def __str__(self):
+        return f'{self.event_type} - {self.path}'
+
+
+class ContactSubmission(models.Model):
+    STATUS_CHOICES = [
+        ('pending', 'Pending'),
+        ('sent', 'Sent'),
+        ('failed', 'Failed'),
+    ]
+
+    name = models.CharField(max_length=180)
+    email = models.EmailField()
+    subject = models.CharField(max_length=220)
+    message = models.TextField()
+    inquiry_type = models.CharField(max_length=40, default='general')
+    project_type = models.CharField(max_length=180, blank=True)
+    budget_range = models.CharField(max_length=120, blank=True)
+    timeline = models.CharField(max_length=120, blank=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.subject} - {self.email}'

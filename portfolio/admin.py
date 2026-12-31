@@ -7,6 +7,8 @@ from .models import (
     ProjectArchitectureNode,
     ProjectMetric,
     ProjectScreenshot,
+    ContactSubmission,
+    PortfolioEvent,
     Skill,
 )
 
@@ -63,3 +65,19 @@ class SkillAdmin(admin.ModelAdmin):
     list_display = ("name", "category", "published", "sort_order")
     list_filter = ("category", "published")
     search_fields = ("name",)
+
+
+@admin.register(ContactSubmission)
+class ContactSubmissionAdmin(admin.ModelAdmin):
+    list_display = ('subject', 'email', 'inquiry_type', 'status', 'created_at')
+    list_filter = ('status', 'inquiry_type', 'created_at')
+    search_fields = ('name', 'email', 'subject', 'message')
+    readonly_fields = ('created_at',)
+
+
+@admin.register(PortfolioEvent)
+class PortfolioEventAdmin(admin.ModelAdmin):
+    list_display = ('event_type', 'path', 'project_slug', 'blog_slug', 'created_at')
+    list_filter = ('event_type', 'created_at')
+    search_fields = ('path', 'project_slug', 'blog_slug')
+    readonly_fields = ('event_type', 'path', 'project_slug', 'blog_slug', 'visitor_hash', 'created_at')

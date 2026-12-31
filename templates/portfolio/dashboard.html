@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Portfolio dashboard - Sartaj Ahamad{% endblock %}
+{% block content %}
+<section class="page-hero lab-page-hero">
+    <div class="container page-hero-grid">
+        <div data-reveal><span class="section-number">01 / PRIVATE OPERATIONS</span><h1>Portfolio<br><em>dashboard.</em></h1><p>A small staff-only view of page interest and contact follow-up, backed by the same Django app.</p></div>
+        <aside class="page-index-card" data-reveal><span>OPERATIONS / 007</span><strong>MEASURE<br>LEARN<br>IMPROVE</strong><small>Last seven days are highlighted</small></aside>
+    </div>
+</section>
+
+<section class="section section-soft lab-section">
+    <div class="container dashboard-layout">
+        <div class="dashboard-metrics" data-reveal>
+            <article class="surface dashboard-metric"><span>ALL PAGE VIEWS</span><strong>{{ total_views }}</strong><small>{{ recent_views }} in the last 7 days</small></article>
+            <article class="surface dashboard-metric"><span>CONTACT SUBMISSIONS</span><strong>{{ total_contacts }}</strong><small>{{ recent_contacts }} in the last 7 days</small></article>
+        </div>
+        <div class="dashboard-columns">
+            <article class="surface dashboard-panel" data-reveal>
+                <span class="section-number">02 / POPULAR PROJECTS</span><h2>What gets explored</h2>
+                {% if popular_projects %}<ol class="dashboard-list">{% for item in popular_projects %}<li><span>{{ item.name }}</span><strong>{{ item.views }}</strong></li>{% endfor %}</ol>{% else %}<p class="dashboard-empty">Project views will appear after visitors browse case studies.</p>{% endif %}
+            </article>
+            <article class="surface dashboard-panel" data-reveal>
+                <span class="section-number">03 / POPULAR NOTES</span><h2>What gets read</h2>
+                {% if popular_posts %}<ol class="dashboard-list">{% for item in popular_posts %}<li><span>{{ item.name }}</span><strong>{{ item.views }}</strong></li>{% endfor %}</ol>{% else %}<p class="dashboard-empty">Blog views will appear after visitors open field notes.</p>{% endif %}
+            </article>
+        </div>
+        <article class="surface dashboard-panel" data-reveal>
+            <span class="section-number">04 / RECENT CONTACTS</span><h2>Follow up thoughtfully</h2>
+            {% if recent_submissions %}
+            <div class="dashboard-table-wrap"><table class="dashboard-table"><thead><tr><th>Received</th><th>Subject</th><th>From</th><th>Status</th></tr></thead><tbody>{% for submission in recent_submissions %}<tr><td>{{ submission.created_at|date:"M j, Y" }}</td><td>{{ submission.subject }}</td><td>{{ submission.email }}</td><td><span class="dashboard-status dashboard-status-{{ submission.status }}">{{ submission.get_status_display }}</span></td></tr>{% endfor %}</tbody></table></div>
+            {% else %}<p class="dashboard-empty">No contact submissions yet.</p>{% endif %}
+        </article>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}<style>
+.dashboard-layout{display:grid;gap:18px}.dashboard-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.dashboard-metric{padding:28px;background:var(--ink);color:#fff;box-shadow:6px 6px 0 var(--lime)}.dashboard-metric span,.dashboard-panel .section-number{font-size:.63rem;font-weight:900;letter-spacing:.12em}.dashboard-metric strong{display:block;margin:18px 0 8px;color:var(--lime);font:800 clamp(2.7rem,6vw,5rem)/.9 Manrope,sans-serif;letter-spacing:-.08em}.dashboard-metric small{color:#b7d5e2}.dashboard-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.dashboard-panel{padding:clamp(22px,3.5vw,38px)}.dashboard-panel h2{margin:18px 0 22px;font:800 clamp(1.65rem,3vw,2.5rem)/1 Manrope,sans-serif;letter-spacing:-.06em}.dashboard-list{display:grid;gap:0;margin:0;padding:0;list-style:none}.dashboard-list li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid #b7d5e2;color:var(--ink);font-weight:800}.dashboard-list li:last-child{border-bottom:1px solid #b7d5e2}.dashboard-list strong{color:var(--blue-deep)}.dashboard-empty{color:var(--muted);line-height:1.7}.dashboard-table-wrap{overflow-x:auto}.dashboard-table{width:100%;border-collapse:collapse;text-align:left}.dashboard-table th,.dashboard-table td{padding:14px 12px;border-top:1px solid #b7d5e2;white-space:nowrap}.dashboard-table th{color:var(--blue-deep);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase}.dashboard-table td{color:var(--ink);font-weight:700}.dashboard-status{display:inline-block;padding:5px 8px;border-radius:999px;background:#dfeef4;color:var(--blue-deep);font-size:.65rem;font-weight:900;text-transform:uppercase}.dashboard-status-sent{background:var(--lime)}.dashboard-status-failed{background:#ffd5cc;color:#8b2d1a}@media(max-width:760px){.dashboard-metrics,.dashboard-columns{grid-template-columns:1fr}.dashboard-panel{padding:22px}.dashboard-table{min-width:600px}}
+</style>{% endblock %}

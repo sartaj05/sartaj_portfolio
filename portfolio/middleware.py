@@ -1,0 +1,42 @@
+import hashlib
+
+from django.conf import settings
+
+from .models import PortfolioEvent
+
+
+class PortfolioMetricsMiddleware:
+    """Record small, privacy-conscious page-view events after successful HTML responses."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        path = request.path
+        should_track = (
+            request.method == 'GET'
+            and response.status_code < 400
+            and response.headers.get('Content-Type', '').startswith('text/html')
+            and not path.startswith('/static/')
+            and not path.startswith('/admin/')
+            and path != '/dashboard/'
+            and path != '/healthz/'
+        )
+        if should_track:
+            try:
+                project_slug = path.removeprefix('/projects/').strip('/') if path.startswith('/projects/') else ''
+                blog_slug = path.removeprefix('/blog/').strip('/') if path.startswith('/blog/') else ''
+                raw_identity = f'{request.META.get("REMOTE_ADDR", "unknown")}|{request.META.get("HTTP_USER_AGENT", "")}'
+                visitor_hash = hashlib.sha256(f'{settings.SECRET_KEY}|{raw_identity}'.encode()).hexdigest()
+                PortfolioEvent.objects.create(
+                    event_type='page_view',
+                    path=path[:255],
+                    project_slug=project_slug[:180],
+                    blog_slug=blog_slug[:180],
+                    visitor_hash=visitor_hash,
+                )
+            except Exception:
+                # Metrics must never make a public page fail.
+                pass
+        return response
