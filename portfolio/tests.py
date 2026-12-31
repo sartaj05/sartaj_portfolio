@@ -326,6 +326,7 @@ class PortfolioPageTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, '"@type":"Article"')
+        self.assertContains(response, '"@type":"BreadcrumbList"')
         self.assertContains(response, 'Designing Django APIs that age well - Sartaj Ahamad')
 
     def test_blog_index_has_search_and_category_filters(self):

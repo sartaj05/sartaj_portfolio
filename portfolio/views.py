@@ -150,6 +150,7 @@ def _project_seo(project):
 def _blog_seo(post):
     site_url = settings.SITE_URL.rstrip('/')
     post_url = f'{site_url}{reverse("blog_detail", args=[post.slug])}'
+    blog_url = f'{site_url}{reverse("blog")}'
     schema = {
         '@context': 'https://schema.org',
         '@type': 'Article',
@@ -174,7 +175,21 @@ def _blog_seo(post):
         'seo_image': f'{site_url}{settings.STATIC_URL}images/og-preview.svg',
         'seo_image_alt': f'{post.title} field note by Sartaj Ahamad',
         'seo_type': 'article',
-        'structured_data': _json_ld(schema),
+        'structured_data': _json_ld({
+            '@context': 'https://schema.org',
+            '@graph': [
+                schema,
+                {
+                    '@type': 'BreadcrumbList',
+                    '@id': f'{post_url}#breadcrumb',
+                    'itemListElement': [
+                        {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{site_url}/'},
+                        {'@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': blog_url},
+                        {'@type': 'ListItem', 'position': 3, 'name': post.title, 'item': post_url},
+                    ],
+                },
+            ],
+        }),
     }
 
 
