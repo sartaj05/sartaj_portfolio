@@ -127,7 +127,8 @@ def _project_seo(project):
 
 
 def _blog_seo(post):
-    post_url = f'{settings.SITE_URL}{reverse("blog_detail", args=[post.slug])}'
+    site_url = settings.SITE_URL.rstrip('/')
+    post_url = f'{site_url}{reverse("blog_detail", args=[post.slug])}'
     schema = {
         '@context': 'https://schema.org',
         '@type': 'Article',
@@ -139,6 +140,8 @@ def _blog_seo(post):
         'author': {'@id': f'{settings.SITE_URL}/#person'},
         'publisher': {'@id': f'{settings.SITE_URL}/#person'},
         'keywords': post.tags,
+        'articleSection': post.category,
+        'image': f'{site_url}{settings.STATIC_URL}images/og-preview.svg',
     }
     for field, schema_field in (('created_at', 'datePublished'), ('updated_at', 'dateModified')):
         value = getattr(post, field, None)
@@ -147,6 +150,8 @@ def _blog_seo(post):
     return {
         'seo_title': f'{post.title} | Sartaj Ahamad',
         'seo_description': _seo_description(post.excerpt),
+        'seo_image': f'{site_url}{settings.STATIC_URL}images/og-preview.svg',
+        'seo_image_alt': f'{post.title} field note by Sartaj Ahamad',
         'seo_type': 'article',
         'structured_data': _json_ld(schema),
     }
@@ -919,6 +924,32 @@ def blog_detail(request, slug):
     }
     context.update(_blog_seo(post))
     return render(request, 'portfolio/blog_detail.html', context)
+
+
+def blog_feed(request):
+    """Expose the code-backed and managed field notes as a small RSS 2.0 feed."""
+    site_url = settings.SITE_URL.rstrip('/')
+    items = []
+    for post in get_blog_posts():
+        post_url = f'{site_url}{reverse("blog_detail", args=[post.slug])}'
+        description = escape(post.excerpt)
+        items.append(
+            '    <item>\n'
+            f'      <title>{escape(post.title)}</title>\n'
+            f'      <link>{escape(post_url)}</link>\n'
+            f'      <guid isPermaLink="true">{escape(post_url)}</guid>\n'
+            f'      <description>{description}</description>\n'
+            f'      <category>{escape(post.category)}</category>\n'
+            '    </item>'
+        )
+    content = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    content += '<rss version="2.0"><channel>\n'
+    content += f'  <title>{escape("Sartaj Ahamad — Field Notes")}</title>\n'
+    content += f'  <link>{escape(site_url + reverse("blog"))}</link>\n'
+    content += f'  <description>{escape("Practical notes on Python, Django APIs, PostgreSQL, AI integrations, and reliable software design.")}</description>\n'
+    content += '\n'.join(items)
+    content += '\n</channel></rss>\n'
+    return HttpResponse(content, content_type='application/rss+xml; charset=utf-8')
 
 
 def contact(request):

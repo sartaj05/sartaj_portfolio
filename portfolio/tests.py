@@ -287,6 +287,17 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'data-blog-filter="python / django"')
         self.assertContains(response, 'data-blog-results')
 
+    def test_blog_feed_exposes_rss_items_and_article_metadata(self):
+        feed = self.client.get('/blog/feed.xml')
+        detail = self.client.get('/blog/designing-django-apis-that-age-well/')
+
+        self.assertEqual(feed.status_code, 200)
+        self.assertEqual(feed['Content-Type'], 'application/rss+xml; charset=utf-8')
+        self.assertContains(feed, '<rss version="2.0">')
+        self.assertContains(feed, 'Designing Django APIs that age well')
+        self.assertContains(detail, 'articleSection')
+        self.assertContains(detail, 'Designing Django APIs that age well field note by Sartaj Ahamad')
+
     def test_blog_detail_has_reader_tools_and_related_notes(self):
         response = self.client.get('/blog/designing-django-apis-that-age-well/')
 
