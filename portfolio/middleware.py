@@ -5,6 +5,20 @@ from django.conf import settings
 from .models import PortfolioEvent
 
 
+class PortfolioSecurityHeadersMiddleware:
+    """Add browser-facing policies that are safe for this portfolio's integrations."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        response.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
+        response.setdefault('Permissions-Policy', 'camera=(), geolocation=(), microphone=(), payment=()')
+        response.setdefault('Cross-Origin-Opener-Policy', 'same-origin-allow-popups')
+        return response
+
+
 class PortfolioMetricsMiddleware:
     """Record small, privacy-conscious page-view events after successful HTML responses."""
 

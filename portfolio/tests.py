@@ -369,6 +369,13 @@ class PortfolioPageTests(TestCase):
         self.assertEqual(response.json()['status'], 'ok')
         self.assertEqual(response['Cache-Control'], 'no-store')
 
+    def test_public_responses_include_browser_security_policies(self):
+        response = self.client.get('/')
+
+        self.assertEqual(response['Referrer-Policy'], 'strict-origin-when-cross-origin')
+        self.assertEqual(response['Permissions-Policy'], 'camera=(), geolocation=(), microphone=(), payment=()')
+        self.assertEqual(response['Cross-Origin-Opener-Policy'], 'same-origin-allow-popups')
+
     def test_dashboard_requires_staff_access(self):
         response = self.client.get('/dashboard/')
 
