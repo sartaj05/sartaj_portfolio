@@ -10,7 +10,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # --------------------------------------------------
 # Security
 # --------------------------------------------------
-SECRET_KEY = config("DJANGO_SECRET_KEY", default="your-secret-key-here-change-in-production")
+INSECURE_DEFAULT_SECRET_KEY = "your-secret-key-here-change-in-production"
+SECRET_KEY = config("DJANGO_SECRET_KEY", default=INSECURE_DEFAULT_SECRET_KEY)
 DEBUG = config("DEBUG", default="True") == "True"
 
 ALLOWED_HOSTS = [

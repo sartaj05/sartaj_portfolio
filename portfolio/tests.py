@@ -1,6 +1,7 @@
 import time
 
 from django.core.cache import cache
+from django.core.checks import run_checks
 from django.test import TestCase, override_settings
 from django.template.loader import get_template
 
@@ -153,6 +154,12 @@ class PortfolioPageTests(TestCase):
 
         self.assertNotEqual(first.status_code, 429)
         self.assertEqual(second.status_code, 429)
+
+    @override_settings(DEBUG=False, SECRET_KEY='your-secret-key-here-change-in-production')
+    def test_production_checks_reject_the_default_secret(self):
+        errors = run_checks(tags=['security'])
+
+        self.assertTrue(any(error.id == 'portfolio.E001' for error in errors))
 
     @override_settings(CONTENT_DB_ENABLED=False)
     def test_flagship_decisions_render_without_the_content_database(self):
