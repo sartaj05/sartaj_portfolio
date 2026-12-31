@@ -55,6 +55,11 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, '/static/css/icons.css')
         self.assertNotContains(response, 'cdnjs.cloudflare.com/ajax/libs/font-awesome')
 
+    def test_navigation_exposes_ai_lab_active_state_hook(self):
+        response = self.client.get('/')
+
+        self.assertContains(response, 'data-ai-lab-link')
+
     def test_project_case_study_page_renders_architecture(self):
         response = self.client.get('/projects/furnivo-furniture-operations-quotation-saas/')
 

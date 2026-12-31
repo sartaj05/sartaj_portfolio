@@ -47,12 +47,33 @@ document.addEventListener('DOMContentLoaded', () => {
         const target = document.getElementById(anchor.hash.slice(1));
         if (!target) return;
         event.preventDefault();
+        if (!anchor.classList.contains('skip-link')) history.replaceState({}, '', anchor.hash);
         target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         if (anchor.classList.contains('skip-link')) {
             target.setAttribute('tabindex', '-1');
             target.focus({ preventScroll: true });
         }
     }));
+
+    const aiLab = document.getElementById('ai-lab');
+    const aiLabLink = document.querySelector('[data-ai-lab-link]');
+    if (aiLab && aiLabLink) {
+        const setAiLabActive = active => {
+            aiLabLink.classList.toggle('active', active);
+            if (active) aiLabLink.setAttribute('aria-current', 'location');
+            else aiLabLink.removeAttribute('aria-current');
+        };
+        if (window.location.hash === '#ai-lab') setAiLabActive(true);
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                const entry = entries[0];
+                if (entry.isIntersecting) setAiLabActive(true);
+                else if (window.location.hash !== '#ai-lab') setAiLabActive(false);
+            }, { rootMargin: '-28% 0px -58% 0px', threshold: 0 });
+            observer.observe(aiLab);
+        }
+        window.addEventListener('hashchange', () => setAiLabActive(window.location.hash === '#ai-lab'));
+    }
 
     const filterButtons = [...document.querySelectorAll('.filter-btn')];
     const projectCards = [...document.querySelectorAll('[data-project-tags]')];
