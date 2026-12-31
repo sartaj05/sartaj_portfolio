@@ -89,6 +89,13 @@ class PortfolioPageTests(TestCase):
                 self.assertContains(response, f'data-filter="{value}"')
                 self.assertContains(response, label)
 
+    def test_ai_lab_uses_modern_image_sources_with_png_fallback(self):
+        response = self.client.get('/')
+
+        self.assertContains(response, 'type="image/avif"')
+        self.assertContains(response, 'type="image/webp"')
+        self.assertContains(response, '/static/images/ai-coding-core-3d.png')
+
     @override_settings(CONTENT_DB_ENABLED=False)
     def test_flagship_decisions_render_without_the_content_database(self):
         cases = {
