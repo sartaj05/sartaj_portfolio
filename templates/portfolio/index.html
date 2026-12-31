@@ -196,11 +196,11 @@
                 <div class="ai-demo" data-ai-demo>
                     <div class="ai-demo-head"><span>INTERACTIVE / SAFE PATH</span><span data-ai-demo-status>READY</span></div>
                     <div class="ai-demo-tabs" role="tablist" aria-label="AI workflow examples">
-                        <button class="ai-demo-tab is-active" type="button" role="tab" aria-selected="true" data-ai-demo-trigger="summarize">Summarize</button>
-                        <button class="ai-demo-tab" type="button" role="tab" aria-selected="false" data-ai-demo-trigger="validate">Validate</button>
-                        <button class="ai-demo-tab" type="button" role="tab" aria-selected="false" data-ai-demo-trigger="recover">Recover</button>
+                        <button id="aiDemoTabSummarize" class="ai-demo-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="aiDemoPanel" tabindex="0" data-ai-demo-trigger="summarize">Summarize</button>
+                        <button id="aiDemoTabValidate" class="ai-demo-tab" type="button" role="tab" aria-selected="false" aria-controls="aiDemoPanel" tabindex="-1" data-ai-demo-trigger="validate">Validate</button>
+                        <button id="aiDemoTabRecover" class="ai-demo-tab" type="button" role="tab" aria-selected="false" aria-controls="aiDemoPanel" tabindex="-1" data-ai-demo-trigger="recover">Recover</button>
                     </div>
-                    <div class="ai-demo-flow" role="status" aria-live="polite">
+                    <div class="ai-demo-flow" id="aiDemoPanel" role="tabpanel" aria-labelledby="aiDemoTabSummarize" aria-live="polite">
                         <div class="ai-demo-step"><span>INPUT</span><strong data-ai-demo-input>Exam report / 12 pages</strong></div>
                         <div class="ai-demo-step"><span>CHECK</span><strong data-ai-demo-check>Sources attached / schema ok</strong></div>
                         <div class="ai-demo-step"><span>OUTPUT</span><strong data-ai-demo-output>Summary queued / citations preserved</strong></div>

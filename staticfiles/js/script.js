@@ -185,6 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
             },
         };
         const buttons = [...aiDemo.querySelectorAll('[data-ai-demo-trigger]')];
+        const panel = aiDemo.querySelector('[role="tabpanel"]');
         const status = aiDemo.querySelector('[data-ai-demo-status]');
         const input = aiDemo.querySelector('[data-ai-demo-input]');
         const check = aiDemo.querySelector('[data-ai-demo-check]');
@@ -199,9 +200,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 const active = button.dataset.aiDemoTrigger === key;
                 button.classList.toggle('is-active', active);
                 button.setAttribute('aria-selected', String(active));
+                button.setAttribute('tabindex', active ? '0' : '-1');
+                if (active) panel?.setAttribute('aria-labelledby', button.id);
             });
         };
-        buttons.forEach(button => button.addEventListener('click', () => renderAiDemo(button.dataset.aiDemoTrigger)));
+        buttons.forEach((button, index) => {
+            button.addEventListener('click', () => renderAiDemo(button.dataset.aiDemoTrigger));
+            button.addEventListener('keydown', event => {
+                const direction = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+                if (event.key !== 'Home' && event.key !== 'End' && !direction) return;
+                event.preventDefault();
+                const nextIndex = event.key === 'Home'
+                    ? 0
+                    : event.key === 'End'
+                        ? buttons.length - 1
+                        : (index + direction + buttons.length) % buttons.length;
+                buttons[nextIndex].focus();
+                renderAiDemo(buttons[nextIndex].dataset.aiDemoTrigger);
+            });
+        });
         renderAiDemo('summarize');
     }
 

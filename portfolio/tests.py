@@ -96,6 +96,14 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'type="image/webp"')
         self.assertContains(response, '/static/images/ai-coding-core-3d.png')
 
+    def test_ai_lab_demo_exposes_keyboard_tab_semantics(self):
+        response = self.client.get('/')
+
+        self.assertContains(response, 'aria-controls="aiDemoPanel"', count=3)
+        self.assertContains(response, 'role="tabpanel"')
+        self.assertContains(response, 'aria-labelledby="aiDemoTabSummarize"')
+        self.assertContains(response, 'data-ai-demo-trigger="summarize"')
+
     @override_settings(CONTENT_DB_ENABLED=False)
     def test_flagship_decisions_render_without_the_content_database(self):
         cases = {
