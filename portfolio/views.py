@@ -54,6 +54,34 @@ PROJECT_OG_IMAGES = {
     'document-image-summary-application': 'document-summary.svg',
 }
 
+STATIC_IMAGE_DIMENSIONS = {
+    'ai-coding-core-3d.png': (1536, 1024),
+    'sartaj-profile.png': (1055, 1491),
+    'hopeledger-how-it-works.png': (1440, 900),
+    'hopeledger-landing.png': (1440, 900),
+    'hopeledger-ledger.png': (1440, 900),
+    'hopeledger-login.png': (1440, 900),
+    'hopeledger-password-recovery.png': (1440, 900),
+    'hopeledger-register.png': (1440, 900),
+    'chat-with-docs-dashboard.png': (1440, 1200),
+    'chat-with-docs-login.png': (1440, 1200),
+    'eduflow-school-admin-dashboard.png': (1440, 960),
+    'eduflow-student-portal.png': (1440, 960),
+    'furnivo-analytics.png': (1440, 1012),
+    'furnivo-catalog.png': (1440, 1000),
+    'furnivo-orders.png': (1440, 1000),
+    'furnivo-production.png': (1440, 1000),
+    'furnivo-quotation-flow.png': (1440, 1406),
+    'furnivo-quotes.png': (1440, 1000),
+    'bazaarflow.svg': (1200, 630),
+    'docflow-ai.svg': (1200, 630),
+    'document-summary.svg': (1200, 630),
+    'eduflow.svg': (1200, 630),
+    'furnivo.svg': (1200, 630),
+    'mindverse-ai.svg': (1200, 630),
+    'ministry-examination.svg': (1200, 630),
+}
+
 PROJECT_FILTER_DEFINITIONS = (
     ('react', 'React', r'\breact\b|\bvite\b|expo|typescript'),
     ('django', 'Django', r'\bdjango\b|django rest|drf'),
@@ -85,10 +113,17 @@ def _responsive_srcset(path):
     return ', '.join(f'{stem}-{width}.webp {width}w' for width in (480, 960, 1440))
 
 
+def _image_dimensions(path):
+    filename = str(path or '').rsplit('/', 1)[-1]
+    return STATIC_IMAGE_DIMENSIONS.get(filename, (None, None))
+
+
 def _attach_responsive_image_sources(project):
     project.preview_srcset = _responsive_srcset(getattr(project, 'preview_image', ''))
+    project.preview_width, project.preview_height = _image_dimensions(getattr(project, 'preview_image', ''))
     for screenshot in getattr(project, 'screenshots', []) or []:
         screenshot.srcset = _responsive_srcset(getattr(screenshot, 'image_url', ''))
+        screenshot.image_width, screenshot.image_height = _image_dimensions(getattr(screenshot, 'image_url', ''))
     return project
 
 
@@ -952,6 +987,10 @@ def project_detail(request, slug):
     seo = _project_seo(project)
     context.update(seo)
     context['project_preview_image'] = _project_preview_path(project)
+    project.preview_image = context['project_preview_image']
+    _attach_responsive_image_sources(project)
+    context['project_preview_width'] = project.preview_width
+    context['project_preview_height'] = project.preview_height
     return render(request, 'portfolio/project_detail.html', context)
 
 

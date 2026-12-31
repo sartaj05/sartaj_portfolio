@@ -317,6 +317,7 @@ class PortfolioPageTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'name="description"')
         self.assertContains(response, '/static/images/projects/furnivo-catalog.png')
+        self.assertContains(response, 'width="1440" height="1000"')
         self.assertContains(response, 'favicon.svg')
         self.assertIn('"@type":"SoftwareApplication"', html)
         self.assertIn('Furnivo - Furniture Operations &amp; Quotation SaaS - Sartaj Ahamad', html)
