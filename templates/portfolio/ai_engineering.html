@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}AI Engineering | Sartaj Ahamad{% endblock %}
 {% block og_title %}AI Engineering | Sartaj Ahamad{% endblock %}
@@ -6,7 +7,7 @@
 {% block content %}
 <section class="page-hero lab-page-hero ai-engineering-hero">
     <div class="container page-hero-grid">
-        <div data-reveal><span class="section-number">01 / AI ENGINEERING</span><h1>Useful intelligence,<br><em>built like software.</em></h1><p>I build Python AI applications that connect models to real workflows: documents, approvals, retrieval, APIs, and human decisions.</p><div class="ai-engineering-hero-actions"><a class="btn btn-primary magnetic" href="{% url 'project_detail' 'docflow-ai-approval-platform' %}">Open DocFlow AI <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-secondary magnetic" href="{% url 'contact' %}">Discuss an AI role <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div>
+        <div data-reveal><span class="section-number">01 / AI ENGINEERING</span><h1>Useful intelligence,<br><em>built like software.</em></h1><p>I build Python AI applications that connect models to real workflows: documents, approvals, retrieval, APIs, and human decisions.</p><div class="ai-engineering-hero-actions"><a class="btn btn-primary magnetic" href="{% url 'project_detail' 'docflow-ai-approval-platform' %}">Open DocFlow AI <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-secondary magnetic" href="{% url 'contact' %}">Discuss an AI role <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="btn btn-secondary magnetic" href="{% static 'documents/sartaj-ahamad-ai-engineer-resume.txt' %}" download>Download AI resume <i class="fa-solid fa-download"></i></a></div></div>
         <aside class="page-index-card" data-reveal><span>AI SYSTEMS / 008</span><strong>GROUND<br>VALIDATE<br>RECOVER</strong><small>Python · Django · FastAPI · LLMs</small></aside>
     </div>
 </section>

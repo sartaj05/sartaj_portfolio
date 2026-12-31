@@ -1,0 +1,43 @@
+SARTAJ AHAMAD
+Python AI Application Engineer | Django, FastAPI & LLM Systems
+India | sartaj.ahamad0502@gmail.com | github.com/sartaj05
+
+SUMMARY
+Python full-stack engineer with 2+ years of professional experience building Django REST APIs, React-backed workflows, PostgreSQL systems, Redis caching, Celery jobs, RBAC, and audit logging. Building practical AI applications with FastAPI service boundaries, OCR, RAG, FAISS/vector retrieval, Gemini, Ollama, Groq, structured outputs, validation, and provider fallbacks.
+
+TARGET ROLES
+AI Software Engineer · Python AI Application Engineer · GenAI Engineer · FastAPI Backend Engineer · Python Full-Stack Engineer with AI
+
+PROFESSIONAL EXPERIENCE
+Createch Software Pvt. Ltd. — Software Engineer - Full Stack Developer
+Jan 2025 – Present | Client: Ministry of Defence
+- Develop full-stack examination and reporting workflows supporting thousands of users.
+- Delivered 25+ production-grade Django REST APIs for registration, examination, evaluation, and reporting.
+- Improved responsiveness through PostgreSQL query optimization and Redis caching.
+- Implemented Celery task processing, RBAC, JWT authentication, and audit logging.
+
+Mobiloitte Technologies — Software Developer - Python/Django/AI/ML
+Oct 2024 – Dec 2024 | Full-time role
+- Developed Python, Django, and FastAPI backend services and REST APIs.
+- Implemented JWT authentication, role-based authorization, relational models, SQL optimization, and Docker-based delivery.
+
+SELECTED AI PROJECTS
+DocFlow AI Approval Platform
+- Multi-tenant document workflow with OCR, metadata extraction, privacy scanning, risk analysis, human approval, secure versioning, and audit trails.
+- FastAPI AI service, Pydantic contracts, PostgreSQL, Redis, Celery, Docker, and recorded 136 passing backend tests.
+- Pipeline: OCR / ingest → embeddings → vector search → RAG context → validation → fallback → human review.
+
+Document Image Summary Application / Chat With Docs
+- Python and Streamlit document assistant with PDF/image extraction, hybrid retrieval, source highlighting, citation validation, document comparison, grounded chat, and exports.
+- Gemini Cloud and Ollama Offline provider modes with local workspace isolation and fallback handling.
+
+MindVerse AI Learning Platform
+- Django REST APIs with Ollama/Groq question generation, reusable quiz workflows, JWT accounts, rewards, and provider fallback handling.
+
+CORE SKILLS
+Python · Django · Django REST Framework · FastAPI · Pydantic · REST APIs · Async services · PostgreSQL · Redis · Celery · Docker · JWT · RBAC · Audit logging · OCR · RAG · FAISS/vector retrieval · LLM integrations · Structured output validation · React · GitHub Actions
+
+PORTFOLIO
+https://sartaj-portfolio-2hb2.onrender.com/
+https://github.com/sartaj05/docflow-ai-approval-platform
+https://github.com/sartaj05/chat-with-docs-image

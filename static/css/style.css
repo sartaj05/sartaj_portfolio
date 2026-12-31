@@ -616,3 +616,5 @@ body.project-lightbox-open { overflow: hidden; }
 .case-study-breadcrumbs a { color: var(--blue-deep); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .2s ease; }
 .case-study-breadcrumbs a:hover, .case-study-breadcrumbs a:focus-visible { text-decoration-color: currentColor; }
 .case-study-breadcrumbs li[aria-current="page"] { max-width: min(48ch,100%); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hero-ai-resume-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--blue-deep); font-size: .72rem; font-weight: 900; letter-spacing: .04em; text-decoration: underline; text-underline-offset: 4px; }
+.hero-ai-resume-link:hover { color: var(--ink); }

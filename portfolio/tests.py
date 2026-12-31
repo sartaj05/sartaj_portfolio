@@ -1,8 +1,10 @@
 import time
 from datetime import timedelta
 from io import StringIO
+from pathlib import Path
 from unittest.mock import patch
 
+from django.conf import settings
 from django.core.cache import cache
 from django.core.checks import run_checks
 from django.core.management import call_command
@@ -38,6 +40,16 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'PYTHON AI APPLICATION ENGINEER')
         self.assertContains(response, 'Python AI application engineer')
         self.assertContains(response, 'Django, FastAPI')
+
+    def test_home_and_ai_page_offer_ai_focused_resume_download(self):
+        home = self.client.get('/')
+        ai_page = self.client.get('/ai-engineering/')
+        resume = Path(settings.BASE_DIR, 'static', 'documents', 'sartaj-ahamad-ai-engineer-resume.txt')
+
+        self.assertContains(home, 'sartaj-ahamad-ai-engineer-resume.txt')
+        self.assertContains(ai_page, 'Download AI resume')
+        self.assertTrue(resume.exists())
+        self.assertIn('Python AI Application Engineer', resume.read_text(encoding='utf-8'))
 
     def test_home_leads_with_docflow_ai_as_the_flagship_project(self):
         response = self.client.get('/')
