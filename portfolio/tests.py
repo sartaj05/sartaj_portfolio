@@ -296,6 +296,15 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, '/projects/furnivo-furniture-operations-quotation-saas/')
         self.assertRegex(response.content.decode(), r'<lastmod>\d{4}-\d{2}-\d{2}</lastmod>')
 
+    def test_robots_excludes_private_and_operational_routes(self):
+        response = self.client.get('/robots.txt')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Disallow: /admin/')
+        self.assertContains(response, 'Disallow: /dashboard/')
+        self.assertContains(response, 'Disallow: /healthz/')
+        self.assertContains(response, 'Disallow: /readyz/')
+
     def test_project_page_has_project_seo_and_structured_data(self):
         response = self.client.get('/projects/furnivo-furniture-operations-quotation-saas/')
         html = response.content.decode()

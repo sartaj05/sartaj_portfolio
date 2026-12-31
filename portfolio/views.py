@@ -1247,6 +1247,10 @@ def robots_txt(request):
     content = '\n'.join([
         'User-agent: *',
         'Allow: /',
+        'Disallow: /admin/',
+        'Disallow: /dashboard/',
+        'Disallow: /healthz/',
+        'Disallow: /readyz/',
         f'Sitemap: {settings.SITE_URL}/sitemap.xml',
     ])
     return HttpResponse(content, content_type='text/plain')
