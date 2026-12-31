@@ -23,7 +23,7 @@ class PortfolioPageTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'HopeLedger')
-        self.assertContains(response, 'EduFlow')
+        self.assertContains(response, 'DocFlow AI')
 
     def test_home_page_explains_how_i_work(self):
         response = self.client.get('/')
