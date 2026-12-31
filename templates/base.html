@@ -57,6 +57,7 @@
                 <a class="{% if request.resolver_match.url_name == 'projects' %}active{% endif %}" href="{% url 'projects' %}">Work</a>
                 <a class="{% if request.resolver_match.url_name == 'experience' %}active{% endif %}" href="{% url 'experience' %}">Experience</a>
                 <a class="{% if request.resolver_match.url_name == 'blog' or request.resolver_match.url_name == 'blog_detail' %}active{% endif %}" href="{% url 'blog' %}">Blog</a>
+                <a class="nav-ai-lab" href="{% url 'index' %}#ai-lab"><span aria-hidden="true"></span>AI Lab</a>
                 <a class="nav-cta {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Let’s talk <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </nav>
         </div>
