@@ -141,6 +141,8 @@ CONTACT_RECIPIENT = config("CONTACT_RECIPIENT", default="sartaj.ahamad0502@gmail
 WEB3FORMS_ACCESS_KEY = config("WEB3FORMS_ACCESS_KEY", default="")
 CONTACT_RATE_LIMIT_MAX = config("CONTACT_RATE_LIMIT_MAX", cast=int, default=5)
 CONTACT_RATE_LIMIT_WINDOW = config("CONTACT_RATE_LIMIT_WINDOW", cast=int, default=900)
+PORTFOLIO_EVENT_RETENTION_DAYS = config("PORTFOLIO_EVENT_RETENTION_DAYS", cast=int, default=90)
+CONTACT_SUBMISSION_RETENTION_DAYS = config("CONTACT_SUBMISSION_RETENTION_DAYS", cast=int, default=365)
 
 # For development/testing without email credentials
 if not EMAIL_HOST_USER or not EMAIL_HOST_PASSWORD:

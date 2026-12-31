@@ -1,11 +1,15 @@
 import time
+from datetime import timedelta
+from io import StringIO
 from unittest.mock import patch
 
 from django.core.cache import cache
 from django.core.checks import run_checks
+from django.core.management import call_command
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.template.loader import get_template
+from django.utils import timezone
 
 from .models import BlogPost, ContactSubmission, PortfolioEvent, Project, ProjectScreenshot
 
@@ -510,3 +514,27 @@ class PortfolioPageTests(TestCase):
         self.assertTrue(response.json()['success'])
         send_mail.assert_called_once()
         self.assertEqual(ContactSubmission.objects.get(email=payload['email']).status, 'sent')
+
+    def test_prune_portfolio_records_is_dry_run_until_confirmed(self):
+        old_time = timezone.now() - timedelta(days=400)
+        event = PortfolioEvent.objects.create(event_type='page_view', path='/old-page/')
+        submission = ContactSubmission.objects.create(
+            name='Old visitor',
+            email='old@example.com',
+            subject='Old request',
+            message='An old request.',
+        )
+        PortfolioEvent.objects.filter(pk=event.pk).update(created_at=old_time)
+        ContactSubmission.objects.filter(pk=submission.pk).update(created_at=old_time)
+
+        dry_run_output = StringIO()
+        call_command('prune_portfolio_records', '--events-days', '90', '--contacts-days', '365', stdout=dry_run_output)
+
+        self.assertIn('Dry run: 1 events and 1 contact submissions would be deleted.', dry_run_output.getvalue())
+        self.assertTrue(PortfolioEvent.objects.filter(pk=event.pk).exists())
+        self.assertTrue(ContactSubmission.objects.filter(pk=submission.pk).exists())
+
+        call_command('prune_portfolio_records', '--events-days', '90', '--contacts-days', '365', '--commit', stdout=StringIO())
+
+        self.assertFalse(PortfolioEvent.objects.filter(pk=event.pk).exists())
+        self.assertFalse(ContactSubmission.objects.filter(pk=submission.pk).exists())

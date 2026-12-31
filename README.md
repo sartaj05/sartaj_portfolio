@@ -68,6 +68,10 @@ The Render Blueprint declares `WEB3FORMS_ACCESS_KEY` as a secret input. Enter it
 
 `SITE_LASTMOD` is optional and sets the fallback modification date for static pages in the sitemap. Project and blog URLs use their managed database update timestamps when available.
 
+## Operational data retention
+
+Analytics events default to 90 days and contact submissions default to 365 days. Review the deletion count with `python manage.py prune_portfolio_records`; add `--commit` only when the counts are expected. Override the defaults with `PORTFOLIO_EVENT_RETENTION_DAYS` and `CONTACT_SUBMISSION_RETENTION_DAYS`.
+
 ## Free Render deployment
 
 1. Push this repository to GitHub.
