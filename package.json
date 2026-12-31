@@ -2,9 +2,11 @@
   "name": "sartaj-portfolio-qa",
   "private": true,
   "scripts": {
-    "test:responsive": "playwright test qa/responsive.spec.js"
+    "test:responsive": "playwright test qa/responsive.spec.js",
+    "test:a11y": "playwright test qa/accessibility.spec.js"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
     "@playwright/test": "^1.51.1"
   }
 }
