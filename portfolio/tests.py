@@ -104,6 +104,16 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'aria-labelledby="aiDemoTabSummarize"')
         self.assertContains(response, 'data-ai-demo-trigger="summarize"')
 
+    def test_home_has_evidence_based_proof_section(self):
+        response = self.client.get('/')
+
+        self.assertContains(response, '08 / PROOF OF WORK')
+        self.assertContains(response, '329')
+        self.assertContains(response, '25+')
+        self.assertContains(response, 'https://github.com/sartaj05/hopeledger_charity')
+        self.assertContains(response, 'https://github.com/sartaj05/furnivo')
+        self.assertContains(response, 'where-postgresql-performance-actually-starts')
+
     @override_settings(CONTENT_DB_ENABLED=False)
     def test_flagship_decisions_render_without_the_content_database(self):
         cases = {

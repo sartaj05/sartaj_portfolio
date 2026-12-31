@@ -222,5 +222,48 @@
     </div>
 </section>
 
-<section class="section contact-section-lab"><div class="container"><div class="cta-band cta-lab" data-reveal><div><span class="section-number">08 / YOUR TURN</span><h2>Bring me the interesting problem.</h2><p>No pitch deck required. Just enough context to start a useful conversation.</p></div><a class="btn btn-light magnetic" href="{% url 'contact' %}">Start a conversation <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></section>
+<section class="section proof-section" id="proof">
+    <div class="container">
+        <div class="section-heading section-heading-lab" data-reveal>
+            <div><span class="section-number">08 / PROOF OF WORK</span><h2>Evidence behind<br><em>the build.</em></h2></div>
+            <p>Concrete checks, delivery scope, performance work, and source links from the systems documented in this portfolio.</p>
+        </div>
+        <div class="proof-grid">
+            <article class="proof-card" data-reveal>
+                <div class="proof-card-top"><span>CHECKS / EDUFLOW</span><i class="fa-solid fa-flask" aria-hidden="true"></i></div>
+                <strong class="proof-card-value">329</strong>
+                <h3>backend tests passed</h3>
+                <p>Recorded local evidence: 329 Flask API tests passed, with 144 skipped. React and Flutter checks are documented in the case study.</p>
+                <a class="proof-card-link" href="{% url 'project_detail' 'eduflow-multi-tenant-school-management-platform' %}">Read test notes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </article>
+            <article class="proof-card" data-reveal>
+                <div class="proof-card-top"><span>DELIVERY / MINISTRY</span><i class="fa-solid fa-code-branch" aria-hidden="true"></i></div>
+                <strong class="proof-card-value">25+</strong>
+                <h3>production REST APIs</h3>
+                <p>Registration, examination, evaluation, and reporting workflows backed by Django REST Framework for a large examination platform.</p>
+                <a class="proof-card-link" href="{% url 'project_detail' 'ministry-of-defence-examination-platform' %}">View API case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </article>
+            <article class="proof-card" data-reveal>
+                <div class="proof-card-top"><span>PERFORMANCE / DATA</span><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></div>
+                <strong class="proof-card-value">SQL + cache</strong>
+                <h3>measure before change</h3>
+                <p>PostgreSQL query optimization and Redis caching improved responsiveness in examination workflows, with the reasoning captured in a field note.</p>
+                <a class="proof-card-link" href="{% url 'blog_detail' 'where-postgresql-performance-actually-starts' %}">Read performance note <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </article>
+            <article class="proof-card proof-card-source" data-reveal>
+                <div class="proof-card-top"><span>SOURCE / GITHUB</span><i class="fa-brands fa-github" aria-hidden="true"></i></div>
+                <strong class="proof-card-value">OPEN</strong>
+                <h3>inspect the builds</h3>
+                <p>Selected repositories for product flows, APIs, and AI-assisted systems.</p>
+                <div class="proof-card-links">
+                    <a href="https://github.com/sartaj05/hopeledger_charity" target="_blank" rel="noreferrer">HopeLedger <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    <a href="https://github.com/sartaj05/furnivo" target="_blank" rel="noreferrer">Furnivo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    <a href="https://github.com/sartaj05/docflow-ai-approval-platform" target="_blank" rel="noreferrer">DocFlow AI <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section contact-section-lab"><div class="container"><div class="cta-band cta-lab" data-reveal><div><span class="section-number">09 / YOUR TURN</span><h2>Bring me the interesting problem.</h2><p>No pitch deck required. Just enough context to start a useful conversation.</p></div><a class="btn btn-light magnetic" href="{% url 'contact' %}">Start a conversation <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div></section>
 {% endblock %}
