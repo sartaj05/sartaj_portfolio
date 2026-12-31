@@ -352,3 +352,10 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'Contact messages')
         self.assertContains(response, 'PLAUSIBLE_DOMAIN')
         self.assertContains(response, 'Provider configured by deployment')
+
+    def test_health_endpoint_returns_no_store_ok_response(self):
+        response = self.client.get('/healthz/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['status'], 'ok')
+        self.assertEqual(response['Cache-Control'], 'no-store')

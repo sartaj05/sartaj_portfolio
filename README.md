@@ -78,3 +78,4 @@ The Render Blueprint declares `WEB3FORMS_ACCESS_KEY` as a secret input. Enter it
 The free Render service may sleep after inactivity, but it is enough for a portfolio site. A custom domain is optional and is usually paid separately by the domain provider.
 
 For the custom-domain handoff, see [docs/custom-domain.md](docs/custom-domain.md).
+For the health endpoint and monitoring handoff, see [docs/monitoring.md](docs/monitoring.md).

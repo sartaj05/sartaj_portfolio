@@ -1025,6 +1025,12 @@ def privacy(request):
     })
 
 
+def healthz(request):
+    response = JsonResponse({'status': 'ok', 'service': 'portfolio'})
+    response['Cache-Control'] = 'no-store'
+    return response
+
+
 def _contact_rate_limited(request):
     """Throttle repeated submissions without storing the visitor's raw IP address."""
     address = request.META.get('REMOTE_ADDR', 'unknown')
