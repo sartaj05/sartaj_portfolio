@@ -26,6 +26,13 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'Design secure boundaries')
         self.assertContains(response, 'Ship, measure, and improve')
 
+    def test_about_page_has_dedicated_engineering_approach(self):
+        response = self.client.get('/about/')
+
+        self.assertContains(response, '02 / ENGINEERING APPROACH')
+        self.assertContains(response, 'Translate ambiguity into a workflow.')
+        self.assertContains(response, 'Design the useful failure path.')
+
     def test_home_has_one_cursor_rotating_terminal_card(self):
         response = self.client.get('/')
         html = response.content.decode()
