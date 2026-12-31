@@ -113,6 +113,13 @@ class PortfolioPageTests(TestCase):
                 self.assertContains(response, f'data-filter="{value}"')
                 self.assertContains(response, label)
 
+    def test_project_filters_are_rendered_from_project_data(self):
+        response = self.client.get('/projects/')
+        html = response.content.decode()
+
+        self.assertContains(response, 'data-filter-count')
+        self.assertGreaterEqual(html.count('data-filter="'), 6)
+
     def test_project_index_has_shareable_view_controls(self):
         response = self.client.get('/projects/')
 

@@ -65,20 +65,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const projectShareStatus = document.querySelector('[data-project-share-status]');
     const normalizeProjectSearch = value => (value || '').toLowerCase().trim();
     const projectFilterValues = new Set(filterButtons.map(button => button.dataset.filter));
-    const projectFilterMatchers = {
-        react: /react|vite|expo|typescript/,
-        django: /django|drf/,
-        ai: /(^|[\s,/])ai([\s,/]|$)|openai|ollama|groq|gemini|faiss|rag|streamlit/,
-        postgresql: /postgresql|postgres|sqlalchemy|\bsql\b/,
-        api: /api|rest|fastapi|flask/
-    };
     const initialProjectParams = new URLSearchParams(window.location.search);
     const requestedProjectFilter = normalizeProjectSearch(initialProjectParams.get('stack'));
     let activeProjectFilter = projectFilterValues.has(requestedProjectFilter) ? requestedProjectFilter : 'all';
     if (projectSearch) projectSearch.value = initialProjectParams.get('q') || '';
     const projectMatchesFilter = (card, filter, query = '') => {
         const tags = card.dataset.projectTags || '';
-        const matchesCategory = filter === 'all' || projectFilterMatchers[filter]?.test(tags) || tags.includes(filter);
+            const matchesCategory = filter === 'all' || tags.split(/\s+/).includes(filter);
         const searchableText = `${card.textContent || ''} ${tags}`.toLowerCase();
         return matchesCategory && searchableText.includes(query);
     };

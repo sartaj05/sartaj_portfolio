@@ -2,6 +2,7 @@ import datetime
 import hashlib
 import json
 import logging
+import re
 import time
 from collections import defaultdict
 from types import SimpleNamespace
@@ -49,6 +50,14 @@ PROJECT_OG_IMAGES = {
     'document-image-summary-application': 'document-summary.svg',
 }
 
+PROJECT_FILTER_DEFINITIONS = (
+    ('react', 'React', r'\breact\b|\bvite\b|expo|typescript'),
+    ('django', 'Django', r'\bdjango\b|django rest|drf'),
+    ('ai', 'AI', r'(^|[\s,/])ai([\s,/]|$)|openai|ollama|groq|gemini|faiss|rag|streamlit'),
+    ('postgresql', 'PostgreSQL', r'postgresql|postgres|sqlalchemy|\bsql\b'),
+    ('api', 'APIs', r'api|rest|fastapi|flask'),
+)
+
 
 def _project_preview_path(project):
     if project.slug == 'furnivo-furniture-operations-quotation-saas':
@@ -77,6 +86,14 @@ def _attach_responsive_image_sources(project):
     for screenshot in getattr(project, 'screenshots', []) or []:
         screenshot.srcset = _responsive_srcset(getattr(screenshot, 'image_url', ''))
     return project
+
+
+def _project_filter_tags(project):
+    technologies = str(getattr(project, 'technologies', '')).lower()
+    return [
+        value for value, _label, pattern in PROJECT_FILTER_DEFINITIONS
+        if re.search(pattern, technologies)
+    ]
 
 
 def _project_seo(project):
@@ -831,8 +848,21 @@ def projects(request):
     for project in project_list:
         project.preview_image = _project_preview_path(project)
         _attach_responsive_image_sources(project)
+        project.filter_tags = _project_filter_tags(project)
+    project_filters = [
+        {'value': 'all', 'label': 'All work', 'count': len(project_list)},
+        *[
+            {
+                'value': value,
+                'label': label,
+                'count': sum(value in project.filter_tags for project in project_list),
+            }
+            for value, label, _pattern in PROJECT_FILTER_DEFINITIONS
+        ],
+    ]
     return render(request, 'portfolio/projects.html', {
         'projects': project_list,
+        'project_filters': project_filters,
         'current_year': _current_year(),
         'seo_title': 'Projects | Sartaj Ahamad',
         'seo_description': 'Explore Sartaj Ahamad\'s backend and full-stack projects, including Furnivo, DocFlow AI, Django APIs, AI integrations, and production systems.',
