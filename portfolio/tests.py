@@ -114,6 +114,18 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'https://github.com/sartaj05/furnivo')
         self.assertContains(response, 'where-postgresql-performance-actually-starts')
 
+    def test_contact_page_has_guided_project_brief_flow(self):
+        response = self.client.get('/contact/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'BRIEF BUILDER / 01—03')
+        self.assertContains(response, 'data-contact-step="scope"')
+        self.assertContains(response, 'data-contact-step="context"')
+        self.assertContains(response, 'data-contact-step="review"')
+        self.assertContains(response, 'id="timeline"')
+        self.assertContains(response, 'data-brief-label')
+        self.assertContains(response, 'Choose a scope, add the context that matters')
+
     @override_settings(CONTENT_DB_ENABLED=False)
     def test_flagship_decisions_render_without_the_content_database(self):
         cases = {

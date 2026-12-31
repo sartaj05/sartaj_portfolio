@@ -240,13 +240,39 @@ document.addEventListener('DOMContentLoaded', () => {
         const briefType = document.querySelector('[data-brief-type]');
         const briefBudget = document.querySelector('[data-brief-budget]');
         const briefTimeline = document.querySelector('[data-brief-timeline]');
+        const briefLabel = document.querySelector('[data-brief-label]');
+        const contactFlowSteps = [...form.querySelectorAll('[data-contact-step]')];
+        const contactFlowStatus = form.querySelector('[data-contact-flow-status]');
+        const updateContactFlow = isProjectInquiry => {
+            const projectType = document.getElementById('projectType')?.value || '';
+            const timeline = document.getElementById('timeline')?.value || '';
+            const messageReady = Boolean(messageInput?.value.trim());
+            const contextReady = isProjectInquiry ? Boolean(projectType && timeline && messageReady) : messageReady;
+            const activeStep = contextReady ? 'review' : 'context';
+            const status = isProjectInquiry
+                ? (contextReady ? 'Brief ready to review' : 'Complete the project details below')
+                : (messageReady ? 'Message ready to review' : 'Add a short message to continue');
+            contactFlowSteps.forEach(step => {
+                const key = step.dataset.contactStep;
+                const isComplete = key === 'scope' || (key === 'context' && contextReady);
+                const isCurrent = key === activeStep;
+                step.classList.toggle('is-complete', isComplete);
+                step.classList.toggle('is-current', isCurrent);
+                if (isCurrent) step.setAttribute('aria-current', 'step');
+                else step.removeAttribute('aria-current');
+            });
+            if (contactFlowStatus) contactFlowStatus.textContent = status;
+        };
         const updateProjectBrief = () => {
             const projectType = document.getElementById('projectType');
             const budgetRange = document.getElementById('budgetRange');
             const timeline = document.getElementById('timeline');
-            if (briefType) briefType.textContent = projectType?.value || 'Choose a project type';
-            if (briefBudget) briefBudget.textContent = budgetRange?.value || 'Budget range not selected';
-            if (briefTimeline) briefTimeline.textContent = timeline?.value || 'Timeline not selected';
+            const isProjectInquiry = inquiryType?.value === 'project';
+            if (briefLabel) briefLabel.textContent = isProjectInquiry ? 'YOUR PROJECT BRIEF' : 'YOUR MESSAGE BRIEF';
+            if (briefType) briefType.textContent = isProjectInquiry ? (projectType?.value || 'Choose a project type') : 'General question or opportunity';
+            if (briefBudget) briefBudget.textContent = isProjectInquiry ? (budgetRange?.value || 'Budget range not selected') : 'Reply by email';
+            if (briefTimeline) briefTimeline.textContent = isProjectInquiry ? (timeline?.value || 'Timeline not selected') : 'No project timeline needed';
+            updateContactFlow(isProjectInquiry);
         };
         const updateInquiryFields = () => {
             const isProjectInquiry = inquiryType?.value === 'project';
@@ -264,6 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         inquiryType?.addEventListener('change', updateInquiryFields);
         ['projectType', 'budgetRange', 'timeline'].forEach(id => document.getElementById(id)?.addEventListener('change', updateProjectBrief));
+        messageInput?.addEventListener('input', updateProjectBrief);
         updateInquiryFields();
 
         form.addEventListener('submit', async event => {

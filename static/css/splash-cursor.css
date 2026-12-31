@@ -469,8 +469,8 @@ body.portfolio-shell::after {
 .lab-timeline::before { box-shadow: 0 0 12px rgba(72, 184, 237, .38); }
 .timeline-dot { border-color: var(--paper); box-shadow: 0 0 0 1px var(--cyan), 0 0 16px rgba(72, 184, 237, .35); }
 .contact-terminal-card { box-shadow: 7px 7px 0 var(--lime), 0 20px 48px rgba(14, 134, 201, .18); }
-.lab-form-card .field label { color: #d7f5ff; }
-.lab-form-card .form-card-heading p, .lab-form-card .form-note { color: var(--ops-muted); }
+.lab-form-card .field label { color: var(--ink); }
+.lab-form-card .form-card-heading p, .lab-form-card .form-note { color: var(--muted); }
 
 @keyframes opsRadarRotate { to { transform: rotate(360deg); } }
 @keyframes experienceHudScan {
