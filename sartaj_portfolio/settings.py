@@ -18,6 +18,9 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     "sartaj-portfolio-2hb2.onrender.com",
 ]
+CUSTOM_DOMAIN = config("CUSTOM_DOMAIN", default="").strip().lower().strip("/")
+if CUSTOM_DOMAIN and CUSTOM_DOMAIN not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(CUSTOM_DOMAIN)
 
 # --------------------------------------------------
 # Installed Apps

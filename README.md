@@ -74,3 +74,5 @@ To enable automatic form delivery on Render Free, create a Web3Forms form, verif
 4. Deploy the Blueprint. Render runs `build.sh`, collects static files, and starts Gunicorn.
 
 The free Render service may sleep after inactivity, but it is enough for a portfolio site. A custom domain is optional and is usually paid separately by the domain provider.
+
+For the custom-domain handoff, see [docs/custom-domain.md](docs/custom-domain.md).
