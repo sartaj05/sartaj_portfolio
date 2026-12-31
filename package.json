@@ -1,0 +1,10 @@
+{
+  "name": "sartaj-portfolio-qa",
+  "private": true,
+  "scripts": {
+    "test:responsive": "playwright test qa/responsive.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1"
+  }
+}
