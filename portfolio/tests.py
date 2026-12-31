@@ -74,6 +74,21 @@ class PortfolioPageTests(TestCase):
                 self.assertContains(response, '02 / SOLUTION')
                 self.assertContains(response, '03 / RESULT')
 
+    def test_project_index_exposes_core_stack_filters(self):
+        response = self.client.get('/projects/')
+
+        self.assertEqual(response.status_code, 200)
+        for value, label in (
+            ('react', 'React'),
+            ('django', 'Django'),
+            ('ai', 'AI'),
+            ('postgresql', 'PostgreSQL'),
+            ('api', 'APIs'),
+        ):
+            with self.subTest(value=value):
+                self.assertContains(response, f'data-filter="{value}"')
+                self.assertContains(response, label)
+
     @override_settings(CONTENT_DB_ENABLED=False)
     def test_flagship_decisions_render_without_the_content_database(self):
         cases = {

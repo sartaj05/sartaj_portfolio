@@ -61,13 +61,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const projectSearch = document.querySelector('[data-project-search]');
     let activeProjectFilter = 'all';
     const normalizeProjectSearch = value => (value || '').toLowerCase().trim();
+    const projectFilterMatchers = {
+        react: /react|vite|expo|typescript/,
+        django: /django|drf/,
+        ai: /(^|[\s,/])ai([\s,/]|$)|openai|ollama|groq|gemini|faiss|rag|streamlit/,
+        postgresql: /postgresql|postgres|sqlalchemy|\bsql\b/,
+        api: /api|rest|fastapi|flask/
+    };
     const projectMatchesFilter = (card, filter, query = '') => {
         const tags = card.dataset.projectTags || '';
-        const matchesCategory = filter === 'all' || (filter === 'data'
-            ? /data|openai|ai\/ml|chatbot|streamlit|ollama|groq/.test(tags)
-            : filter === 'client'
-                ? /react|flutter|vite|expo|typescript/.test(tags)
-                : tags.includes(filter));
+        const matchesCategory = filter === 'all' || projectFilterMatchers[filter]?.test(tags) || tags.includes(filter);
         const searchableText = `${card.textContent || ''} ${tags}`.toLowerCase();
         return matchesCategory && searchableText.includes(query);
     };
