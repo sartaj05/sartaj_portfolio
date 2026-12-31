@@ -1,3 +1,6 @@
+import time
+
+from django.core.cache import cache
 from django.test import TestCase, override_settings
 from django.template.loader import get_template
 
@@ -133,6 +136,23 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'id="timeline"')
         self.assertContains(response, 'data-brief-label')
         self.assertContains(response, 'Choose a scope, add the context that matters')
+
+    @override_settings(CONTACT_RATE_LIMIT_MAX=1, CONTACT_RATE_LIMIT_WINDOW=900)
+    def test_contact_rate_limit_blocks_repeated_attempts(self):
+        cache.clear()
+        payload = {
+            'name': 'Test visitor',
+            'email': 'visitor@example.com',
+            'subject': 'A test message',
+            'message': 'This is a test submission.',
+            'inquiry_type': 'general',
+            'form_started': str(time.time() - 5),
+        }
+        first = self.client.post('/contact/', payload)
+        second = self.client.post('/contact/', payload)
+
+        self.assertNotEqual(first.status_code, 429)
+        self.assertEqual(second.status_code, 429)
 
     @override_settings(CONTENT_DB_ENABLED=False)
     def test_flagship_decisions_render_without_the_content_database(self):

@@ -1,4 +1,5 @@
 import datetime
+import hashlib
 import json
 import logging
 import time
@@ -7,6 +8,7 @@ from types import SimpleNamespace
 from xml.sax.saxutils import escape
 
 from django.conf import settings
+from django.core.cache import cache
 from django.core.mail import BadHeaderError, send_mail
 from django.db import DatabaseError
 from django.http import Http404, HttpResponse, JsonResponse
@@ -907,6 +909,12 @@ def contact(request):
         return render(request, 'portfolio/contact.html', _contact_context())
 
     try:
+        if _contact_rate_limited(request):
+            return _contact_error(
+                request,
+                'Too many contact attempts from this address. Please wait a few minutes or use the email link below.',
+                status=429,
+            )
         return _process_contact_submission(request)
     except Exception:
         logger.exception('Unexpected error while processing portfolio contact form')
@@ -915,6 +923,19 @@ def contact(request):
             'The form could not be processed. Please use the email link to send your message.',
             status=500,
         )
+
+
+def _contact_rate_limited(request):
+    """Throttle repeated submissions without storing the visitor's raw IP address."""
+    address = request.META.get('REMOTE_ADDR', 'unknown')
+    email = request.POST.get('email', '').strip().lower()
+    identity = f'{address}|{email or "anonymous"}'
+    digest = hashlib.sha256(identity.encode('utf-8')).hexdigest()[:32]
+    key = f'portfolio:contact-rate:{digest}'
+    current = cache.get(key, 0)
+    next_count = int(current) + 1
+    cache.set(key, next_count, timeout=settings.CONTACT_RATE_LIMIT_WINDOW)
+    return next_count > settings.CONTACT_RATE_LIMIT_MAX
 
 
 def _process_contact_submission(request):
