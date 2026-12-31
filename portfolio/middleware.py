@@ -1,8 +1,15 @@
 import hashlib
+import json
+import logging
+import re
+import time
+import uuid
 
 from django.conf import settings
 
 from .models import PortfolioEvent
+
+request_logger = logging.getLogger('portfolio.request')
 
 
 class PortfolioSecurityHeadersMiddleware:
@@ -16,6 +23,30 @@ class PortfolioSecurityHeadersMiddleware:
         response.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
         response.setdefault('Permissions-Policy', 'camera=(), geolocation=(), microphone=(), payment=()')
         response.setdefault('Cross-Origin-Opener-Policy', 'same-origin-allow-popups')
+        return response
+
+
+class PortfolioRequestContextMiddleware:
+    """Attach a short correlation ID and emit a privacy-conscious request log."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        incoming_id = request.META.get('HTTP_X_REQUEST_ID', '')
+        request_id = incoming_id if re.fullmatch(r'[A-Za-z0-9._-]{8,64}', incoming_id) else uuid.uuid4().hex[:16]
+        request.request_id = request_id
+        started = time.perf_counter()
+        response = self.get_response(request)
+        elapsed_ms = round((time.perf_counter() - started) * 1000, 2)
+        response['X-Request-ID'] = request_id
+        request_logger.info(json.dumps({
+            'request_id': request_id,
+            'method': request.method,
+            'path': request.path,
+            'status': response.status_code,
+            'duration_ms': elapsed_ms,
+        }, separators=(',', ':')))
         return response
 
 

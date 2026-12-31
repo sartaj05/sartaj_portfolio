@@ -376,6 +376,11 @@ class PortfolioPageTests(TestCase):
         self.assertEqual(response['Permissions-Policy'], 'camera=(), geolocation=(), microphone=(), payment=()')
         self.assertEqual(response['Cross-Origin-Opener-Policy'], 'same-origin-allow-popups')
 
+    def test_responses_include_safe_request_correlation_ids(self):
+        response = self.client.get('/', HTTP_X_REQUEST_ID='trace-123')
+
+        self.assertEqual(response['X-Request-ID'], 'trace-123')
+
     def test_dashboard_requires_staff_access(self):
         response = self.client.get('/dashboard/')
 

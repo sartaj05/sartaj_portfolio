@@ -42,6 +42,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "portfolio.middleware.PortfolioSecurityHeadersMiddleware",
+    "portfolio.middleware.PortfolioRequestContextMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -193,16 +194,24 @@ else:
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "verbose",
+        },
+        "request_console": {
+            "class": "logging.StreamHandler",
+            "formatter": "request",
+        },
+    },
     "formatters": {
         "verbose": {
             "format": "{levelname} {asctime} {module} {message}",
             "style": "{",
         },
-    },
-    "handlers": {
-        "console": {
-            "class": "logging.StreamHandler",
-            "formatter": "verbose",
+        "request": {
+            "format": "{message}",
+            "style": "{",
         },
     },
     "root": {
@@ -212,6 +221,11 @@ LOGGING = {
     "loggers": {
         "django": {
             "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+        "portfolio.request": {
+            "handlers": ["request_console"],
             "level": "INFO",
             "propagate": False,
         },
