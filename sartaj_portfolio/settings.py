@@ -16,8 +16,7 @@ DEBUG = config("DEBUG", default="True") == "True"
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
-    "sartajportfolio5.onrender.com",
-    ".onrender.com",
+    "sartaj-portfolio-2hb2.onrender.com",
 ]
 
 # --------------------------------------------------
@@ -117,7 +116,7 @@ STORAGES = {
 # --------------------------------------------------
 # Public site metadata and optional analytics
 # --------------------------------------------------
-SITE_URL = config("SITE_URL", default="https://sartajportfolio5.onrender.com").rstrip("/")
+SITE_URL = config("SITE_URL", default="https://sartaj-portfolio-2hb2.onrender.com").rstrip("/")
 SITE_LASTMOD = config("SITE_LASTMOD", default="2026-12-17")
 PLAUSIBLE_DOMAIN = config("PLAUSIBLE_DOMAIN", default="")
 

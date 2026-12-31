@@ -52,7 +52,7 @@ For local development or a host that allows SMTP, enable Gmail 2-Step Verificati
 EMAIL_HOST_USER=your-gmail-address@gmail.com
 EMAIL_HOST_PASSWORD=your-16-character-app-password
 CONTACT_RECIPIENT=sartaj.ahamad0502@gmail.com
-SITE_URL=https://your-domain.example
+SITE_URL=https://sartaj-portfolio-2hb2.onrender.com
 PLAUSIBLE_DOMAIN=your-domain.example
 # Optional static-page sitemap fallback, update when the site content changes.
 SITE_LASTMOD=2026-12-17
