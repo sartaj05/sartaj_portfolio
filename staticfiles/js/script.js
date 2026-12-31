@@ -54,13 +54,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }));
 
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('[data-project-tags]');
+    const filterButtons = [...document.querySelectorAll('.filter-btn')];
+    const projectCards = [...document.querySelectorAll('[data-project-tags]')];
     const emptyFilter = document.querySelector('.empty-filter');
     const projectResults = document.querySelector('[data-project-results]');
     const projectSearch = document.querySelector('[data-project-search]');
-    let activeProjectFilter = 'all';
+    const projectClear = document.querySelector('[data-project-clear]');
+    const projectShare = document.querySelector('[data-project-share]');
+    const projectShareLabel = document.querySelector('[data-project-share-label]');
+    const projectShareStatus = document.querySelector('[data-project-share-status]');
     const normalizeProjectSearch = value => (value || '').toLowerCase().trim();
+    const projectFilterValues = new Set(filterButtons.map(button => button.dataset.filter));
     const projectFilterMatchers = {
         react: /react|vite|expo|typescript/,
         django: /django|drf/,
@@ -68,11 +72,33 @@ document.addEventListener('DOMContentLoaded', () => {
         postgresql: /postgresql|postgres|sqlalchemy|\bsql\b/,
         api: /api|rest|fastapi|flask/
     };
+    const initialProjectParams = new URLSearchParams(window.location.search);
+    const requestedProjectFilter = normalizeProjectSearch(initialProjectParams.get('stack'));
+    let activeProjectFilter = projectFilterValues.has(requestedProjectFilter) ? requestedProjectFilter : 'all';
+    if (projectSearch) projectSearch.value = initialProjectParams.get('q') || '';
     const projectMatchesFilter = (card, filter, query = '') => {
         const tags = card.dataset.projectTags || '';
         const matchesCategory = filter === 'all' || projectFilterMatchers[filter]?.test(tags) || tags.includes(filter);
         const searchableText = `${card.textContent || ''} ${tags}`.toLowerCase();
         return matchesCategory && searchableText.includes(query);
+    };
+    const updateProjectControls = () => {
+        const hasView = activeProjectFilter !== 'all' || Boolean(normalizeProjectSearch(projectSearch?.value));
+        filterButtons.forEach(button => {
+            const active = button.dataset.filter === activeProjectFilter;
+            button.setAttribute('aria-pressed', String(active));
+            button.classList.toggle('active', active);
+        });
+        if (projectClear) projectClear.hidden = !hasView;
+    };
+    const updateProjectUrl = () => {
+        const url = new URL(window.location.href);
+        const query = normalizeProjectSearch(projectSearch?.value);
+        if (activeProjectFilter === 'all') url.searchParams.delete('stack');
+        else url.searchParams.set('stack', activeProjectFilter);
+        if (query) url.searchParams.set('q', query);
+        else url.searchParams.delete('q');
+        window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
     };
     const filterProjectCards = filter => {
         const query = normalizeProjectSearch(projectSearch?.value);
@@ -107,22 +133,65 @@ document.addEventListener('DOMContentLoaded', () => {
             emptyFilter.hidden = visible !== 0;
         }
     };
-    filterProjectCards(activeProjectFilter);
-    filterButtons.forEach(button => button.addEventListener('click', () => {
-        // Capture positions before the grid changes so the motion layer can animate reflow.
+    const applyProjectFilter = (filter, { syncUrl = true } = {}) => {
+        const nextFilter = projectFilterValues.has(filter) ? filter : 'all';
         document.dispatchEvent(new CustomEvent('portfolio:filter-start'));
-        activeProjectFilter = button.dataset.filter;
-        filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-        filterButtons.forEach(item => item.classList.toggle('active', item === button));
+        activeProjectFilter = nextFilter;
         filterProjectCards(activeProjectFilter);
+        updateProjectControls();
+        if (syncUrl) updateProjectUrl();
         document.dispatchEvent(new CustomEvent('portfolio:filter-end'));
-    }));
+    };
+    filterProjectCards(activeProjectFilter);
+    updateProjectControls();
+    filterButtons.forEach(button => button.addEventListener('click', () => applyProjectFilter(button.dataset.filter)));
     projectSearch?.addEventListener('input', () => {
         document.dispatchEvent(new CustomEvent('portfolio:filter-start'));
         filterProjectCards(activeProjectFilter);
+        updateProjectControls();
+        updateProjectUrl();
         document.dispatchEvent(new CustomEvent('portfolio:filter-end'));
     });
-    filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item.classList.contains('active'))));
+    projectClear?.addEventListener('click', () => {
+        if (projectSearch) projectSearch.value = '';
+        applyProjectFilter('all');
+    });
+    projectShare?.addEventListener('click', async () => {
+        updateProjectUrl();
+        const viewUrl = window.location.href;
+        let copied = false;
+        try {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(viewUrl);
+                copied = true;
+            } else {
+                const field = document.createElement('textarea');
+                field.value = viewUrl;
+                field.setAttribute('readonly', '');
+                field.style.position = 'fixed';
+                field.style.opacity = '0';
+                document.body.append(field);
+                field.select();
+                copied = document.execCommand('copy');
+                field.remove();
+            }
+        } catch (_) {
+            copied = false;
+        }
+        if (projectShareStatus) projectShareStatus.textContent = copied ? 'Copied' : 'Copy failed';
+        if (projectShareLabel) {
+            projectShareLabel.textContent = copied ? 'Link copied' : 'Try again';
+            window.setTimeout(() => { projectShareLabel.textContent = 'Copy view link'; }, 2200);
+        }
+    });
+    window.addEventListener('popstate', () => {
+        const params = new URLSearchParams(window.location.search);
+        const requestedFilter = normalizeProjectSearch(params.get('stack'));
+        activeProjectFilter = projectFilterValues.has(requestedFilter) ? requestedFilter : 'all';
+        if (projectSearch) projectSearch.value = params.get('q') || '';
+        filterProjectCards(activeProjectFilter);
+        updateProjectControls();
+    });
 
     const blogCards = [...document.querySelectorAll('[data-blog-card]')];
     const blogSearch = document.querySelector('[data-blog-search]');

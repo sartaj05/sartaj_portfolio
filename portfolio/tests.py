@@ -89,6 +89,14 @@ class PortfolioPageTests(TestCase):
                 self.assertContains(response, f'data-filter="{value}"')
                 self.assertContains(response, label)
 
+    def test_project_index_has_shareable_view_controls(self):
+        response = self.client.get('/projects/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'data-project-share')
+        self.assertContains(response, 'data-project-clear')
+        self.assertContains(response, 'Copy view link')
+
     def test_ai_lab_uses_modern_image_sources_with_png_fallback(self):
         response = self.client.get('/')
 
