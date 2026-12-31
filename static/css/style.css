@@ -272,6 +272,17 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
 .case-study-details p, .case-study-outcome p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.55; }
 .case-study-outcome { margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--lime); background: rgba(200,241,105,.15); }
 .case-study-outcome p { margin-top: 5px; color: var(--ink); }
+.project-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 18px 0; }
+.project-flow-step { position: relative; min-width: 0; padding: 10px 9px; border: 1px solid rgba(16, 42, 67, .14); border-radius: 4px; background: rgba(255, 255, 255, .48); }
+.project-flow-step:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: -15px; color: var(--blue); font-size: .76rem; font-weight: 900; transform: translateY(-50%); }
+.project-flow-step > span { display: block; margin-bottom: 7px; color: var(--blue-deep); font-size: .54rem; font-weight: 900; letter-spacing: .1em; }
+.project-flow-step:nth-child(2) > span { color: #6d8d16; }
+.project-flow-step:nth-child(3) > span { color: var(--blue); }
+.project-flow-step > p { display: -webkit-box; overflow: hidden; margin: 0; color: var(--muted); font-size: .67rem; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+@media (max-width: 680px) {
+    .project-flow { grid-template-columns: 1fr; gap: 16px; }
+    .project-flow-step:not(:last-child)::after { top: auto; right: auto; bottom: -15px; left: 50%; content: '↓'; transform: translateX(-50%); }
+}
 
 /* Field notes / blog */
 .hero-lab h1 { line-height: .98; }

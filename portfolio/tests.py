@@ -66,6 +66,14 @@ class PortfolioPageTests(TestCase):
         self.assertGreaterEqual(html.count('project-card-screenshot'), 4)
         self.assertGreaterEqual(html.count('project-card-preview-image'), 4)
 
+    def test_project_cards_include_problem_solution_result_preview(self):
+        for path in ('/', '/projects/'):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertContains(response, '01 / PROBLEM')
+                self.assertContains(response, '02 / SOLUTION')
+                self.assertContains(response, '03 / RESULT')
+
     @override_settings(CONTENT_DB_ENABLED=False)
     def test_flagship_decisions_render_without_the_content_database(self):
         cases = {
