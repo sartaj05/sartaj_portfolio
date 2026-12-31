@@ -317,6 +317,7 @@ def _project(
     workflow_steps=None,
     ai_pipeline=None,
     engineering_evidence=None,
+    ai_evaluation=None,
     metrics=None,
     application_category='BusinessApplication',
     verification='',
@@ -364,6 +365,7 @@ def _project(
         architecture_nodes=[SimpleNamespace(**item) for item in node_list],
         ai_pipeline=[SimpleNamespace(**item) for item in (ai_pipeline or [])],
         engineering_evidence=[SimpleNamespace(**item) for item in (engineering_evidence or [])],
+        ai_evaluation=[SimpleNamespace(**item) for item in (ai_evaluation or [])],
         metrics=metric_list,
         metrics_list=metric_list,
     )
@@ -524,6 +526,13 @@ def get_default_projects():
                 {'label': 'Redis + Celery', 'detail': 'Queue processing, retries, notifications, and recoverable job state.'},
                 {'label': 'Docker delivery', 'detail': 'Container boundaries keep the Django, worker, and AI service setup repeatable.'},
                 {'label': '136 backend tests', 'detail': 'Recorded local backend checks for the document workflow foundation.'},
+            ],
+            ai_evaluation=[
+                {'metric': 'Groundedness / citation quality', 'evidence': 'Citation validation and source highlighting are part of the document workflow.', 'status': 'Implemented; benchmark data still to record.'},
+                {'metric': 'Output accuracy', 'evidence': 'Structured extracted fields and risk findings are validated before they enter approval state.', 'status': 'Evaluation cases should be published with verified results.'},
+                {'metric': 'Latency', 'evidence': 'Measure upload-to-result time across OCR, retrieval, and model processing.', 'status': 'Record p50 and p95 from a reproducible run.'},
+                {'metric': 'Token cost', 'evidence': 'Compare provider and model usage per document task before choosing a default.', 'status': 'Record tokens and cost per successful task.'},
+                {'metric': 'Failure handling', 'evidence': 'Retries, failed job state, and low-confidence human review are part of the workflow.', 'status': 'Exercise provider timeout and malformed-output cases.'},
             ],
             features=[
                 'Requester, approver, auditor, and admin permissions',

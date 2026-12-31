@@ -129,6 +129,15 @@ class PortfolioPageTests(TestCase):
             with self.subTest(proof=proof):
                 self.assertContains(response, proof)
 
+    def test_docflow_case_study_shows_ai_evaluation_scorecard(self):
+        response = self.client.get('/projects/docflow-ai-approval-platform/')
+
+        self.assertContains(response, 'AI EVALUATION / QUALITY GATES')
+        for metric in ('Groundedness / citation quality', 'Output accuracy', 'Latency', 'Token cost', 'Failure handling'):
+            with self.subTest(metric=metric):
+                self.assertContains(response, metric)
+        self.assertContains(response, 'benchmark data still to record')
+
     def test_project_case_study_renders_recorded_metrics(self):
         response = self.client.get('/projects/eduflow-multi-tenant-school-management-platform/')
 

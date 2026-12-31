@@ -55,6 +55,12 @@
                 <div class="case-study-engineering-evidence-grid">{% for item in project.engineering_evidence %}<article><span>{{ item.label }}</span><p>{{ item.detail }}</p></article>{% endfor %}</div>
             </section>
             {% endif %}
+            {% if project.ai_evaluation %}
+            <section class="case-study-evaluation" id="ai-evaluation" aria-labelledby="aiEvaluationTitle" data-reveal>
+                <div class="case-study-evaluation-heading"><div><span class="section-number">AI EVALUATION / QUALITY GATES</span><h2 id="aiEvaluationTitle">Make quality<br><em>inspectable.</em></h2></div><p>This scorecard separates implemented safeguards from benchmark numbers that still need a verified run.</p></div>
+                <div class="case-study-evaluation-grid">{% for item in project.ai_evaluation %}<article><span>{{ item.metric }}</span><p>{{ item.evidence }}</p><small>{{ item.status }}</small></article>{% endfor %}</div>
+            </section>
+            {% endif %}
             {% if decision.summary %}
             <section class="case-study-decision surface" id="engineering-decision" aria-labelledby="engineering-decision-title" data-reveal>
                 {% if decision.title %}<span class="section-number">Engineering decision</span>{% endif %}

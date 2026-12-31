@@ -517,6 +517,18 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
 .case-study-engineering-evidence-grid span { color: var(--blue-deep); font-size: .62rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
 .case-study-engineering-evidence-grid p { margin: 13px 0 0; color: var(--muted); font-size: .76rem; line-height: 1.55; }
 @media (max-width: 680px) { .case-study-engineering-evidence-grid { grid-template-columns: 1fr; } }
+.case-study-evaluation { margin: 38px 0; padding: clamp(22px, 3.5vw, 38px); border: 1px solid var(--ink); border-radius: 5px; background: #f7fadd; box-shadow: 5px 5px 0 var(--ink); }
+.case-study-evaluation-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
+.case-study-evaluation-heading h2 { margin: 16px 0 0; font: 800 clamp(1.75rem, 3.5vw, 3rem)/.98 Manrope, sans-serif; letter-spacing: -.07em; }
+.case-study-evaluation-heading h2 em { color: var(--blue-deep); font-style: normal; }
+.case-study-evaluation-heading p { max-width: 34ch; margin: 0; color: var(--muted); line-height: 1.6; }
+.case-study-evaluation-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+.case-study-evaluation-grid article { min-width: 0; padding: 16px 13px; border: 1px solid rgba(16,42,67,.2); border-radius: 4px; background: rgba(255,255,255,.68); }
+.case-study-evaluation-grid span { color: var(--blue-deep); font-size: .62rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.case-study-evaluation-grid p { margin: 13px 0 15px; color: var(--muted); font-size: .72rem; line-height: 1.55; }
+.case-study-evaluation-grid small { display: block; color: var(--ink); font-size: .64rem; font-weight: 800; line-height: 1.45; }
+@media (max-width: 1100px) { .case-study-evaluation-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .case-study-evaluation-heading { align-items: flex-start; flex-direction: column; }.case-study-evaluation-grid { grid-template-columns: 1fr; } }
 .case-study-nav { display: grid; gap: 5px; margin-top: 25px; padding: 18px 0; border-block: 1px solid var(--line); }
 .case-study-nav-label { margin-bottom: 5px; color: var(--blue-deep); font-size: .6rem; font-weight: 900; letter-spacing: .13em; }
 .case-study-nav a { padding: 5px 0; color: var(--muted); font-size: .75rem; font-weight: 700; transition: color .2s ease, translate .2s ease; }
