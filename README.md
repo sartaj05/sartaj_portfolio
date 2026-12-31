@@ -62,6 +62,8 @@ If SMTP variables are missing, the form intentionally reports that email deliver
 
 To enable automatic form delivery on Render Free, create a Web3Forms form, verify the receiving email address, and set its access key as `WEB3FORMS_ACCESS_KEY` in the Render service environment. The key is designed for client-side use. The Web3Forms free plan currently allows 250 submissions per month and stores free-plan submissions for up to 30 days. Some free hosting subdomains may be blocked; if `onrender.com` is rejected, connect a custom domain or use another provider that accepts it. See [Web3Forms setup](https://docs.web3forms.com/getting-started) and [troubleshooting](https://docs.web3forms.com/getting-started/troubleshooting).
 
+The Render Blueprint declares `WEB3FORMS_ACCESS_KEY` as a secret input. Enter it in the Render dashboard after creating the form; never commit the access key to this repository. A copyable local environment template is available at `.env.example`.
+
 `PLAUSIBLE_DOMAIN` is optional. Leave it blank to keep analytics disabled. If enabled, create the site in Plausible and use the exact public hostname, without `https://`.
 
 `SITE_LASTMOD` is optional and sets the fallback modification date for static pages in the sitemap. Project and blog URLs use their managed database update timestamps when available.

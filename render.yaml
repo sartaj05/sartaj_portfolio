@@ -20,6 +20,9 @@ services:
         value: https://sartaj-portfolio-2hb2.onrender.com
       - key: PLAUSIBLE_DOMAIN
         value: ""
+      # Create the Web3Forms form first, then enter its access key in Render.
+      - key: WEB3FORMS_ACCESS_KEY
+        sync: false
       - key: CONTENT_DB_ENABLED
         value: "False"
       # Render Free blocks outbound SMTP; leave these empty to use the form's email-draft fallback.
