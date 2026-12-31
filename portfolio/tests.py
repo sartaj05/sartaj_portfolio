@@ -40,6 +40,9 @@ class PortfolioPageTests(TestCase):
         self.assertContains(response, 'PYTHON AI APPLICATION ENGINEER')
         self.assertContains(response, 'Python AI application engineer')
         self.assertContains(response, 'Django, FastAPI')
+        self.assertContains(response, 'Application Engineer')
+        self.assertContains(response, '| Django, FastAPI')
+        self.assertContains(response, '&amp; LLM Systems')
 
     def test_home_and_ai_page_offer_ai_focused_resume_download(self):
         home = self.client.get('/')
