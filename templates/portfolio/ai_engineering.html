@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Engineering | Sartaj Ahamad{% endblock %}
+{% block og_title %}AI Engineering | Sartaj Ahamad{% endblock %}
+
+{% block content %}
+<section class="page-hero lab-page-hero ai-engineering-hero">
+    <div class="container page-hero-grid">
+        <div data-reveal><span class="section-number">01 / AI ENGINEERING</span><h1>Useful intelligence,<br><em>built like software.</em></h1><p>I build Python AI applications that connect models to real workflows: documents, approvals, retrieval, APIs, and human decisions.</p><div class="ai-engineering-hero-actions"><a class="btn btn-primary magnetic" href="{% url 'project_detail' 'docflow-ai-approval-platform' %}">Open DocFlow AI <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-secondary magnetic" href="{% url 'contact' %}">Discuss an AI role <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div>
+        <aside class="page-index-card" data-reveal><span>AI SYSTEMS / 008</span><strong>GROUND<br>VALIDATE<br>RECOVER</strong><small>Python · Django · FastAPI · LLMs</small></aside>
+    </div>
+</section>
+
+<section class="section section-soft lab-section">
+    <div class="container ai-engineering-grid">
+        <article class="surface ai-engineering-intro" data-reveal><span class="section-number">02 / THE POSITIONING</span><h2>AI application engineering with a production backbone.</h2><p>My strongest combination is product-grade Python engineering plus practical AI integration. I bring Django and REST experience, FastAPI service boundaries, PostgreSQL data design, Redis and Celery background work, and a clear path for uncertain model output.</p><p>I am interested in AI Software Engineer, Python AI Application Engineer, FastAPI Backend Engineer, and full-stack product roles where the intelligent feature must remain secure, testable, and useful after the demo.</p></article>
+        <aside class="ai-engineering-proof" data-reveal><div><span>PRODUCTION FOUNDATION</span><strong>25+ Django REST APIs</strong><p>Registration, examination, evaluation, and reporting workflows with PostgreSQL, Redis, Celery, RBAC, and audit logging.</p></div><div><span>AI APPLICATIONS</span><strong>Documents, retrieval, and generation</strong><p>DocFlow AI, Chat With Docs, OCR, FAISS/RAG, Gemini, Ollama, Groq, validation, and provider fallbacks.</p></div></aside>
+    </div>
+</section>
+
+<section class="section lab-section">
+    <div class="container">
+        <div class="section-heading section-heading-lab" data-reveal><div><span class="section-number">03 / WHAT I BUILD</span><h2>Model capability<br><em>inside a useful workflow.</em></h2></div><p>The model is one component. The product still needs contracts, data boundaries, retries, evaluations, and a human path when confidence is low.</p></div>
+        <div class="ai-engineering-capability-grid">
+            <article class="surface" data-reveal><span>01 / RETRIEVE</span><h3>Ground answers in evidence.</h3><p>OCR, document parsing, embeddings, vector search, source highlighting, and citation-aware retrieval.</p></article>
+            <article class="surface" data-reveal><span>02 / INTEGRATE</span><h3>Connect models to APIs.</h3><p>FastAPI services, structured request and response contracts, background jobs, provider boundaries, and secure application state.</p></article>
+            <article class="surface" data-reveal><span>03 / RECOVER</span><h3>Keep failure visible.</h3><p>Validation, retries, fallbacks, low-confidence review, audit trails, and honest status when a model or provider is uncertain.</p></article>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft lab-section" id="ai-role-cta">
+    <div class="container ai-engineering-cta surface" data-reveal><div><span class="section-number">04 / OPEN TO THE NEXT BUILD</span><h2>Looking for a Python AI<br><em>engineering team.</em></h2><p>I am open to roles where backend discipline and applied AI meet: AI product engineering, FastAPI services, document intelligence, RAG workflows, and reliable full-stack products.</p></div><a class="btn btn-primary magnetic" href="{% url 'contact' %}">Start a conversation <i class="fa-solid fa-arrow-right"></i></a></div>
+</section>
+{% endblock %}
+
+{% block extra_css %}<style>
+.ai-engineering-hero .page-hero-grid{align-items:center}.ai-engineering-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.ai-engineering-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:18px;align-items:stretch}.ai-engineering-intro{padding:clamp(26px,4vw,48px)}.ai-engineering-intro h2{max-width:12ch;margin:18px 0 22px;font:800 clamp(2rem,4vw,3.7rem)/.96 Manrope,sans-serif;letter-spacing:-.07em}.ai-engineering-intro p{max-width:66ch;color:var(--muted);line-height:1.75}.ai-engineering-proof{display:grid;gap:12px}.ai-engineering-proof>div{padding:26px;border:1px solid var(--ink);border-radius:5px;color:#fff;background:var(--ink);box-shadow:5px 5px 0 var(--lime)}.ai-engineering-proof>div+div{color:var(--ink);background:var(--lime);box-shadow:5px 5px 0 var(--ink)}.ai-engineering-proof span,.ai-engineering-capability-grid span{font-size:.62rem;font-weight:900;letter-spacing:.13em}.ai-engineering-proof strong{display:block;margin:18px 0 10px;font:800 1.25rem/1.1 Manrope,sans-serif;letter-spacing:-.05em}.ai-engineering-proof p{margin:0;color:#b7d5e2;font-size:.78rem;line-height:1.65}.ai-engineering-proof>div+div p{color:#35566c}.ai-engineering-capability-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ai-engineering-capability-grid article{min-height:245px;padding:25px}.ai-engineering-capability-grid article:nth-child(2){background:#e8f9ff}.ai-engineering-capability-grid article:nth-child(3){background:#f7fadd}.ai-engineering-capability-grid h3{margin:28px 0 12px;font:800 1.35rem/1.05 Manrope,sans-serif;letter-spacing:-.055em}.ai-engineering-capability-grid p{margin:0;color:var(--muted);line-height:1.65}.ai-engineering-cta{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(25px,4vw,46px);border-color:var(--ink);background:var(--ink);color:#fff;box-shadow:7px 7px 0 var(--lime)}.ai-engineering-cta h2{margin:18px 0 12px;color:#fff;font:800 clamp(2rem,4vw,3.6rem)/.95 Manrope,sans-serif;letter-spacing:-.07em}.ai-engineering-cta h2 em{color:var(--lime);font-style:normal}.ai-engineering-cta p{max-width:60ch;margin:0;color:#b7d5e2;line-height:1.7}.ai-engineering-cta .section-number{color:var(--cyan)}@media(max-width:850px){.ai-engineering-grid,.ai-engineering-capability-grid{grid-template-columns:1fr}.ai-engineering-capability-grid article{min-height:0}.ai-engineering-cta{align-items:flex-start;flex-direction:column}}@media(max-width:600px){.ai-engineering-hero-actions{display:grid}.ai-engineering-hero-actions .btn{width:100%}.ai-engineering-intro{padding:22px}.ai-engineering-proof>div{padding:22px}.ai-engineering-cta{padding:24px}}
+</style>{% endblock %}

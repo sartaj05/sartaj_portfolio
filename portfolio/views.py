@@ -899,6 +899,14 @@ def about(request):
     })
 
 
+def ai_engineering(request):
+    return render(request, 'portfolio/ai_engineering.html', {
+        'current_year': _current_year(),
+        'seo_title': 'AI Engineering | Sartaj Ahamad',
+        'seo_description': 'AI engineering work by Sartaj Ahamad: Python, Django, FastAPI, RAG, document intelligence, reliable LLM workflows, and production backend systems.',
+    })
+
+
 def projects(request):
     project_list = get_projects()
     for project in project_list:

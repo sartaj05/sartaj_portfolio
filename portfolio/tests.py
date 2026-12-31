@@ -80,6 +80,15 @@ class PortfolioPageTests(TestCase):
 
         self.assertContains(response, 'data-ai-lab-link')
 
+    def test_ai_engineering_page_has_role_positioning_and_cta(self):
+        response = self.client.get('/ai-engineering/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'AI ENGINEERING')
+        self.assertContains(response, '25+ Django REST APIs')
+        self.assertContains(response, 'DocFlow AI')
+        self.assertContains(response, 'Discuss an AI role')
+
     def test_project_case_study_page_renders_architecture(self):
         response = self.client.get('/projects/furnivo-furniture-operations-quotation-saas/')
 
