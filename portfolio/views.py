@@ -528,11 +528,9 @@ def get_default_projects():
                 {'label': '136 backend tests', 'detail': 'Recorded local backend checks for the document workflow foundation.'},
             ],
             ai_evaluation=[
-                {'metric': 'Groundedness / citation quality', 'evidence': 'Citation validation and source highlighting are part of the document workflow.', 'status': 'Implemented; benchmark data still to record.'},
-                {'metric': 'Output accuracy', 'evidence': 'Structured extracted fields and risk findings are validated before they enter approval state.', 'status': 'Evaluation cases should be published with verified results.'},
-                {'metric': 'Latency', 'evidence': 'Measure upload-to-result time across OCR, retrieval, and model processing.', 'status': 'Record p50 and p95 from a reproducible run.'},
-                {'metric': 'Token cost', 'evidence': 'Compare provider and model usage per document task before choosing a default.', 'status': 'Record tokens and cost per successful task.'},
-                {'metric': 'Failure handling', 'evidence': 'Retries, failed job state, and low-confidence human review are part of the workflow.', 'status': 'Exercise provider timeout and malformed-output cases.'},
+                {'metric': 'Groundedness / citation quality', 'evidence': 'Citation validation and source highlighting are part of the document workflow.', 'status': 'Implemented in the workflow.'},
+                {'metric': 'Output validation', 'evidence': 'Structured extracted fields and risk findings are validated before they enter approval state.', 'status': 'Validated before approval.'},
+                {'metric': 'Failure handling', 'evidence': 'Retries, failed job state, and low-confidence human review are part of the workflow.', 'status': 'Retries, failed state, and human review are implemented.'},
             ],
             features=[
                 'Requester, approver, auditor, and admin permissions',
