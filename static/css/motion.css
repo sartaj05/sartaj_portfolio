@@ -233,7 +233,6 @@ html { scroll-padding-top: 100px; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
-
 /* The single hero card responds to the cursor with a controlled 3D tilt. */
 .terminal-window[data-cursor-rotate-card] {
     transition: transform 380ms var(--motion-ease), box-shadow 320ms ease;
@@ -245,7 +244,6 @@ html { scroll-padding-top: 100px; }
         box-shadow: 16px 18px 0 rgba(16,42,67,.12), 0 34px 78px rgba(14,134,201,.36);
     }
 }
-
 /* Software-lab surfaces: a shared visual language for cards, diagrams, and notes. */
 [data-motion-tilt] { transform-style: preserve-3d; will-change: transform; }
 :is(.project-grid-lab .project-card, .blog-card, .process-card, .lab-skill-section .skill-group, .lab-timeline-item .surface, .case-study-feature-grid article, .case-study-facts, .lab-profile-card, .lab-experience, .architecture-node, .lab-form-card) {
@@ -609,7 +607,6 @@ html { scroll-padding-top: 100px; }
 .proof-card-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #d9f4ff; font-size: .68rem; font-weight: 800; }
 .proof-card-links a:hover { color: var(--lime); }
 .proof-card-links i { color: var(--cyan); font-size: .56rem; }
-.live-verified-dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: #64b83f; box-shadow: 0 0 0 3px rgba(100, 184, 63, .15); }
 
 @media (max-width: 900px) {
     .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

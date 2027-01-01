@@ -204,6 +204,14 @@ class PortfolioPageTests(TestCase):
                 self.assertContains(response, f'data-filter="{value}"')
                 self.assertContains(response, label)
 
+    @override_settings(CONTENT_DB_ENABLED=False)
+    def test_project_pages_do_not_advertise_unavailable_live_demos(self):
+        for path in ('/projects/', '/projects/docflow-ai-approval-platform/'):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertNotContains(response, 'Live demo')
+                self.assertNotContains(response, 'Verified live')
+
     def test_project_filters_are_rendered_from_project_data(self):
         response = self.client.get('/projects/')
         html = response.content.decode()
