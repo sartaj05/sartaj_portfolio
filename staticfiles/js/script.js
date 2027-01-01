@@ -47,12 +47,33 @@ document.addEventListener('DOMContentLoaded', () => {
         const target = document.getElementById(anchor.hash.slice(1));
         if (!target) return;
         event.preventDefault();
+        if (!anchor.classList.contains('skip-link')) history.replaceState({}, '', anchor.hash);
         target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         if (anchor.classList.contains('skip-link')) {
             target.setAttribute('tabindex', '-1');
             target.focus({ preventScroll: true });
         }
     }));
+
+    const aiLab = document.getElementById('ai-lab');
+    const aiLabLink = document.querySelector('[data-ai-lab-link]');
+    if (aiLab && aiLabLink) {
+        const setAiLabActive = active => {
+            aiLabLink.classList.toggle('active', active);
+            if (active) aiLabLink.setAttribute('aria-current', 'location');
+            else aiLabLink.removeAttribute('aria-current');
+        };
+        if (window.location.hash === '#ai-lab') setAiLabActive(true);
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                const entry = entries[0];
+                if (entry.isIntersecting) setAiLabActive(true);
+                else if (window.location.hash !== '#ai-lab') setAiLabActive(false);
+            }, { rootMargin: '-28% 0px -58% 0px', threshold: 0 });
+            observer.observe(aiLab);
+        }
+        window.addEventListener('hashchange', () => setAiLabActive(window.location.hash === '#ai-lab'));
+    }
 
     const filterButtons = [...document.querySelectorAll('.filter-btn')];
     const projectCards = [...document.querySelectorAll('[data-project-tags]')];
@@ -65,20 +86,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const projectShareStatus = document.querySelector('[data-project-share-status]');
     const normalizeProjectSearch = value => (value || '').toLowerCase().trim();
     const projectFilterValues = new Set(filterButtons.map(button => button.dataset.filter));
-    const projectFilterMatchers = {
-        react: /react|vite|expo|typescript/,
-        django: /django|drf/,
-        ai: /(^|[\s,/])ai([\s,/]|$)|openai|ollama|groq|gemini|faiss|rag|streamlit/,
-        postgresql: /postgresql|postgres|sqlalchemy|\bsql\b/,
-        api: /api|rest|fastapi|flask/
-    };
     const initialProjectParams = new URLSearchParams(window.location.search);
     const requestedProjectFilter = normalizeProjectSearch(initialProjectParams.get('stack'));
     let activeProjectFilter = projectFilterValues.has(requestedProjectFilter) ? requestedProjectFilter : 'all';
     if (projectSearch) projectSearch.value = initialProjectParams.get('q') || '';
     const projectMatchesFilter = (card, filter, query = '') => {
         const tags = card.dataset.projectTags || '';
-        const matchesCategory = filter === 'all' || projectFilterMatchers[filter]?.test(tags) || tags.includes(filter);
+            const matchesCategory = filter === 'all' || tags.split(/\s+/).includes(filter);
         const searchableText = `${card.textContent || ''} ${tags}`.toLowerCase();
         return matchesCategory && searchableText.includes(query);
     };
@@ -373,29 +387,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const formData = new FormData(form);
                 if (formData.get('website')) throw new Error('Your message could not be sent. Please email me directly.');
 
-                const accessKey = form.dataset.web3formsAccessKey;
-                let response;
-                if (accessKey) {
-                    const payload = Object.fromEntries(formData.entries());
-                    delete payload.csrfmiddlewaretoken;
-                    delete payload.form_started;
-                    delete payload.website;
-                    payload.access_key = accessKey;
-                    payload.from_name = 'Sartaj Ahamad Portfolio';
-                    payload.replyto = String(formData.get('email') || '').trim();
-                    payload.botcheck = '';
-                    response = await fetch('https://api.web3forms.com/submit', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                } else {
-                    response = await fetch(form.action, {
-                        method: 'POST',
-                        body: formData,
-                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
-                    });
-                }
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
                 const contentType = response.headers.get('content-type') || '';
                 if (!contentType.includes('application/json')) {
                     await response.text();

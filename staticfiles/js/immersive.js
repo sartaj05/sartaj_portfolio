@@ -482,7 +482,6 @@
             caseStudy: dialog.querySelector('[data-spotlight-case-study]'),
             code: dialog.querySelector('[data-spotlight-code]'),
             frontend: dialog.querySelector('[data-spotlight-frontend]'),
-            live: dialog.querySelector('[data-spotlight-live]'),
             count: dialog.querySelector('[data-spotlight-count]'),
             screenshotControls: dialog.querySelector('[data-spotlight-screenshot-controls]'),
             screenshotCount: dialog.querySelector('[data-spotlight-image-count]'),
@@ -516,7 +515,6 @@
             const caseStudy = card.querySelector('[data-project-link="case-study"]');
             const code = card.querySelector('[data-project-link="code"]');
             const frontend = card.querySelector('[data-project-link="frontend"]');
-            const live = card.querySelector('[data-project-link="live"]');
 
             fields.index.textContent = card.querySelector('.project-card-top > span')?.textContent.trim() || 'PROJECT / SELECTED';
             fields.title.textContent = title;
@@ -533,7 +531,7 @@
             currentScreenshotIndex = 0;
             showScreenshot();
             fields.caseStudy.href = caseStudy?.href || '#';
-            [[fields.code, code], [fields.frontend, frontend], [fields.live, live]].forEach(([target, source]) => {
+            [[fields.code, code], [fields.frontend, frontend]].forEach(([target, source]) => {
                 target.hidden = !source;
                 if (source) target.href = source.href;
             });
