@@ -160,7 +160,7 @@
                 <p>{{ recent_experience.description|truncatewords:40 }}</p>
                 <div class="tag-row">{% for tech in recent_experience.tech_list|slice:":5" %}<span class="tag">{{ tech }}</span>{% endfor %}</div>
             </div>
-            <div class="lab-experience-signal" aria-label="System activity visualization">
+            <div class="lab-experience-signal" aria-hidden="true">
                 <span></span><span></span><span></span><span></span><span></span>
             </div>
             <span class="lab-experience-scan" aria-hidden="true"></span>
